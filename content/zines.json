@@ -5,60 +5,187 @@
     "en": "The carousels I make for Instagram, as **digital zines**: open one and flip through the pages. Animations and videos still play. (Zines are in Portuguese.)"
   },
   "ui": {
-    "pages": { "pt": "páginas", "en": "pages" },
-    "open": { "pt": "abrir a zine", "en": "open zine" },
-    "close": { "pt": "fechar", "en": "close" },
-    "prev": { "pt": "anterior", "en": "previous" },
-    "next": { "pt": "próxima", "en": "next" },
-    "cover": { "pt": "capa", "en": "cover" },
-    "back": { "pt": "contracapa", "en": "back cover" },
-    "page": { "pt": "página", "en": "page" },
-    "instagram": { "pt": "ver no Instagram", "en": "view on Instagram" },
-    "hint": { "pt": "toque nas laterais, arraste ou use as setas", "en": "tap the sides, swipe or use the arrow keys" }
+    "pages": {
+      "pt": "páginas",
+      "en": "pages"
+    },
+    "open": {
+      "pt": "abrir a zine",
+      "en": "open zine"
+    },
+    "close": {
+      "pt": "fechar",
+      "en": "close"
+    },
+    "prev": {
+      "pt": "anterior",
+      "en": "previous"
+    },
+    "next": {
+      "pt": "próxima",
+      "en": "next"
+    },
+    "cover": {
+      "pt": "capa",
+      "en": "cover"
+    },
+    "back": {
+      "pt": "contracapa",
+      "en": "back cover"
+    },
+    "page": {
+      "pt": "página",
+      "en": "page"
+    },
+    "instagram": {
+      "pt": "ver no Instagram",
+      "en": "view on Instagram"
+    },
+    "hint": {
+      "pt": "toque nas laterais, arraste ou use as setas",
+      "en": "tap the sides, swipe or use the arrow keys"
+    }
   },
-  "shelf": [
+  "zines": [
     {
-      "title": "game design",
-      "zines": [
-        { "id": "teoria-do-flow", "pages": 7, "title": { "pt": "teoria do flow", "en": "flow theory" } },
-        { "id": "mario-kart-compensacao", "pages": 10, "title": { "pt": "mecânicas de compensação no Mario Kart", "en": "catch-up mechanics in Mario Kart" }, "date": "2026-11-29", "instagram": "https://www.instagram.com/baptixta/p/DgXdo_Kl3ci/" },
-        { "id": "gambonanza", "pages": 9, "title": { "pt": "Gambonanza: o xadrez que virou roguelike", "en": "Gambonanza: chess turned roguelike" } },
-        { "id": "a-short-hike", "pages": 10, "title": { "pt": "A Short Hike e a aula de escopo", "en": "A Short Hike and the scope lesson" }, "date": "2026-11-09", "instagram": "https://www.instagram.com/baptixta/p/Dfj9wiuHRfu/" },
-        { "id": "o-que-nao-te-falam-sobre-gd", "pages": 9, "title": { "pt": "o que não te falam sobre game design", "en": "what nobody tells you about game design" }, "date": "2026-11-16", "instagram": "https://www.instagram.com/baptixta/p/Df1_P6EltQW/" }
-      ]
+      "id": "gambonanza",
+      "pages": 9,
+      "title": {
+        "pt": "Gambonanza: o xadrez que virou roguelike",
+        "en": "Gambonanza: chess turned roguelike"
+      },
+      "date": "2026-12-01"
     },
     {
-      "title": "game feel",
-      "zines": [
-        { "id": "game-juice", "pages": 10, "title": { "pt": "5 truques de game juice", "en": "5 game juice tricks" }, "date": "2026-11-04", "instagram": "https://www.instagram.com/baptixta/p/DfXFrBuloz3/" },
-        { "id": "tecnicas-de-celeste", "pages": 10, "title": { "pt": "5 técnicas que Celeste usou", "en": "5 tricks Celeste used" }, "date": "2026-11-07", "instagram": "https://www.instagram.com/baptixta/p/DfhY4MqHZD1/" }
-      ]
+      "id": "cheatsheets-gamedev",
+      "pages": 5,
+      "title": {
+        "pt": "+100 cheatsheets de gamedev",
+        "en": "100+ gamedev cheatsheets"
+      },
+      "date": "2026-12-01"
     },
     {
-      "title": { "pt": "arte e tecnologia", "en": "art and tech" },
-      "zines": [
-        { "id": "vertex-painting", "pages": 10, "title": "vertex painting", "date": "2026-11-15", "instagram": "https://www.instagram.com/baptixta/p/DfzaceDFrDX/" },
-        { "id": "lod-e-culling", "pages": 13, "title": { "pt": "LOD e culling", "en": "LOD and culling" }, "date": "2026-11-17", "instagram": "https://www.instagram.com/baptixta/p/Df4kG_RHTJV/" }
-      ]
+      "id": "mario-kart-compensacao",
+      "pages": 10,
+      "title": {
+        "pt": "mecânicas de compensação no Mario Kart",
+        "en": "catch-up mechanics in Mario Kart"
+      },
+      "date": "2026-11-29",
+      "instagram": "https://www.instagram.com/baptixta/p/DgXdo_Kl3ci/"
     },
     {
-      "title": { "pt": "carreira e estudo", "en": "career and learning" },
-      "zines": [
-        { "id": "glossario-gamedev", "pages": 8, "title": { "pt": "glossário gamedev", "en": "gamedev glossary" } },
-        { "id": "cheatsheets-gamedev", "pages": 5, "title": { "pt": "+100 cheatsheets de gamedev", "en": "100+ gamedev cheatsheets" } },
-        { "id": "portfolios-gamedev", "pages": 15, "title": { "pt": "5 portfólios de gamedev", "en": "5 gamedev portfolios" }, "date": "2026-11-07", "instagram": "https://www.instagram.com/baptixta/p/Dfmigs1lyl8/" },
-        { "id": "tvph", "pages": 9, "title": { "pt": "tvPH, meu jornalista de games favorito", "en": "tvPH, my favorite games journalist" }, "date": "2026-11-10", "instagram": "https://www.instagram.com/baptixta/p/DfpHQlklh4Y/" }
-      ]
+      "id": "lod-e-culling",
+      "pages": 13,
+      "title": {
+        "pt": "LOD e culling",
+        "en": "LOD and culling"
+      },
+      "date": "2026-11-17",
+      "instagram": "https://www.instagram.com/baptixta/p/Df4kG_RHTJV/"
     },
     {
-      "title": { "pt": "bastidores", "en": "behind the scenes" },
-      "zines": [
-        { "id": "historia-do-pimbolas", "pages": 10, "title": { "pt": "a história do Pimbolas", "en": "the story of Pimbolas" }, "date": "2026-11-12", "instagram": "https://www.instagram.com/baptixta/p/DfrsJIgHQov/" }
-      ]
+      "id": "o-que-nao-te-falam-sobre-gd",
+      "pages": 9,
+      "title": {
+        "pt": "o que não te falam sobre game design",
+        "en": "what nobody tells you about game design"
+      },
+      "date": "2026-11-16",
+      "instagram": "https://www.instagram.com/baptixta/p/Df1_P6EltQW/"
+    },
+    {
+      "id": "vertex-painting",
+      "pages": 10,
+      "title": "vertex painting",
+      "date": "2026-11-15",
+      "instagram": "https://www.instagram.com/baptixta/p/DfzaceDFrDX/"
+    },
+    {
+      "id": "historia-do-pimbolas",
+      "pages": 10,
+      "title": {
+        "pt": "a história do Pimbolas",
+        "en": "the story of Pimbolas"
+      },
+      "date": "2026-11-12",
+      "instagram": "https://www.instagram.com/baptixta/p/DfrsJIgHQov/"
+    },
+    {
+      "id": "tvph",
+      "pages": 9,
+      "title": {
+        "pt": "tvPH, meu jornalista de games favorito",
+        "en": "tvPH, my favorite games journalist"
+      },
+      "date": "2026-11-10",
+      "instagram": "https://www.instagram.com/baptixta/p/DfpHQlklh4Y/"
+    },
+    {
+      "id": "a-short-hike",
+      "pages": 10,
+      "title": {
+        "pt": "A Short Hike e a aula de escopo",
+        "en": "A Short Hike and the scope lesson"
+      },
+      "date": "2026-11-09",
+      "instagram": "https://www.instagram.com/baptixta/p/Dfj9wiuHRfu/"
+    },
+    {
+      "id": "tecnicas-de-celeste",
+      "pages": 10,
+      "title": {
+        "pt": "5 técnicas que Celeste usou",
+        "en": "5 tricks Celeste used"
+      },
+      "date": "2026-11-07",
+      "instagram": "https://www.instagram.com/baptixta/p/DfhY4MqHZD1/"
+    },
+    {
+      "id": "portfolios-gamedev",
+      "pages": 15,
+      "title": {
+        "pt": "5 portfólios de gamedev",
+        "en": "5 gamedev portfolios"
+      },
+      "date": "2026-11-07",
+      "instagram": "https://www.instagram.com/baptixta/p/Dfmigs1lyl8/"
+    },
+    {
+      "id": "game-juice",
+      "pages": 10,
+      "title": {
+        "pt": "5 truques de game juice",
+        "en": "5 game juice tricks"
+      },
+      "date": "2026-11-04",
+      "instagram": "https://www.instagram.com/baptixta/p/DfXFrBuloz3/"
+    },
+    {
+      "id": "teoria-do-flow",
+      "pages": 7,
+      "title": {
+        "pt": "teoria do flow",
+        "en": "flow theory"
+      },
+      "date": "2026-10-29"
+    },
+    {
+      "id": "glossario-gamedev",
+      "pages": 8,
+      "title": {
+        "pt": "glossário gamedev",
+        "en": "gamedev glossary"
+      },
+      "date": "2026-10-29"
     }
   ],
   "seo": {
-    "title": { "pt": "Zines — Davi Baptixta", "en": "Zines — Davi Baptixta" },
+    "title": {
+      "pt": "Zines — Davi Baptixta",
+      "en": "Zines — Davi Baptixta"
+    },
     "description": {
       "pt": "Zines digitais de game design, game feel, arte e carreira em games: os carrosséis do @baptixta para folhear, com animações.",
       "en": "Digital zines on game design, game feel, art and games careers: @baptixta's carousels to flip through, with animations."
