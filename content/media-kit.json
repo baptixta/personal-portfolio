@@ -33,13 +33,13 @@
           "stats": [
             {
               "value": {
-                "pt": "7,9 mil",
-                "en": "7.9K"
+                "pt": "8,8 mil",
+                "en": "8.8K"
               },
               "label": "Instagram",
               "note": {
-                "pt": "seguidores · 288 posts",
-                "en": "followers · 288 posts"
+                "pt": "seguidores · +11,5% em 30 dias",
+                "en": "followers · +11.5% in 30 days"
               }
             },
             {
@@ -77,8 +77,8 @@
             },
             {
               "value": {
-                "pt": "29 mil+",
-                "en": "29K+"
+                "pt": "30 mil+",
+                "en": "30K+"
               },
               "label": {
                 "pt": "no total",
@@ -92,8 +92,153 @@
             }
           ],
           "note": {
-            "pt": "números dos perfis em 3 de novembro de 2026. a newsletter **bom dia, gedê** sai no Substack (1,4 mil+ assinantes) e no LinkedIn (3 mil inscritos).",
-            "en": "profile numbers as of November 3, 2026. the **bom dia, gedê** newsletter goes out on Substack (1.4K+ subscribers) and LinkedIn (3K subscribers)."
+            "pt": "números dos perfis em 30 de novembro de 2026. a newsletter **bom dia, gedê** sai no Substack (1,4 mil+ assinantes) e no LinkedIn (3 mil inscritos).",
+            "en": "profile numbers as of November 30, 2026. the **bom dia, gedê** newsletter goes out on Substack (1.4K+ subscribers) and LinkedIn (3K subscribers)."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "pt": "Instagram · últimos 30 dias",
+        "en": "Instagram · last 30 days"
+      },
+      "blocks": [
+        {
+          "stats": [
+            {
+              "value": {
+                "pt": "205 mil",
+                "en": "205K"
+              },
+              "label": {
+                "pt": "visualizações",
+                "en": "views"
+              },
+              "note": {
+                "pt": "+145% em relação ao mês anterior",
+                "en": "+145% vs. the previous month"
+              },
+              "accent": true
+            },
+            {
+              "value": {
+                "pt": "56 mil",
+                "en": "56K"
+              },
+              "label": {
+                "pt": "contas alcançadas",
+                "en": "accounts reached"
+              },
+              "note": {
+                "pt": "pessoas únicas · +244% no mês",
+                "en": "unique viewers · +244% month over month"
+              }
+            },
+            {
+              "value": "+899",
+              "label": {
+                "pt": "novos seguidores",
+                "en": "new followers"
+              },
+              "note": {
+                "pt": "+11,5% de crescimento no mês",
+                "en": "+11.5% growth in the month"
+              }
+            }
+          ]
+        },
+        {
+          "pt": "quem me acompanha **faz e joga jogos**: 86% homens, 68% entre 18 e 34 anos, mais ativos à noite. é um público de devs, estudantes de jogos e gamers que querem entender como os jogos são feitos.",
+          "en": "My audience **makes and plays games**: 86% men, 68% aged 18 to 34, most active at night. It's an audience of devs, game students and players who want to understand how games are made."
+        },
+        {
+          "charts": [
+            {
+              "title": {
+                "pt": "gênero",
+                "en": "gender"
+              },
+              "split": [
+                {
+                  "label": {
+                    "pt": "mulheres",
+                    "en": "women"
+                  },
+                  "pct": 13.8
+                },
+                {
+                  "label": {
+                    "pt": "homens",
+                    "en": "men"
+                  },
+                  "pct": 86.2
+                }
+              ]
+            },
+            {
+              "title": {
+                "pt": "views por formato",
+                "en": "views by format"
+              },
+              "bars": [
+                {
+                  "label": "posts",
+                  "pct": 74.1,
+                  "value": {
+                    "pt": "152 mil",
+                    "en": "152K"
+                  }
+                },
+                {
+                  "label": "stories",
+                  "pct": 19.5,
+                  "value": {
+                    "pt": "40 mil",
+                    "en": "40K"
+                  }
+                },
+                {
+                  "label": "reels",
+                  "pct": 6.3,
+                  "value": {
+                    "pt": "13 mil",
+                    "en": "13K"
+                  }
+                }
+              ]
+            },
+            {
+              "title": {
+                "pt": "faixa etária",
+                "en": "age range"
+              },
+              "bars": [
+                { "label": "13–17", "pct": 5.8 },
+                { "label": "18–24", "pct": 21.6 },
+                { "label": "25–34", "pct": 46.4 },
+                { "label": "35–44", "pct": 19.6 },
+                { "label": "45–54", "pct": 5.2 },
+                { "label": "55–64", "pct": 1.0 },
+                { "label": "65+", "pct": 0.4 }
+              ]
+            },
+            {
+              "title": {
+                "pt": "seguidores ativos por horário",
+                "en": "active followers by hour"
+              },
+              "cols": [253, 95, 185, 390, 452, 440, 469, 430],
+              "axis": ["0h", "3h", "6h", "9h", "12h", "15h", "18h", "21h"],
+              "note": {
+                "pt": "pico às 18h. mais ativos às segundas, quartas e quintas, das 18h às 21h (horário de Brasília).",
+                "en": "peak at 6pm. most active on Mondays, Wednesdays and Thursdays, 6–9pm (Brasília time)."
+              }
+            }
+          ],
+          "note": {
+            "pt": "dados do Instagram de 1 a 30 de novembro de 2026.",
+            "en": "Instagram data from November 1 to 30, 2026."
           }
         }
       ]
@@ -364,8 +509,8 @@
                   "stats": [
                     {
                       "value": {
-                        "pt": "7,9 mil",
-                        "en": "7.9K"
+                        "pt": "8,8 mil",
+                        "en": "8.8K"
                       },
                       "note": {
                         "pt": "seguidores",
@@ -373,8 +518,14 @@
                       }
                     },
                     {
-                      "value": "288",
-                      "note": "posts"
+                      "value": {
+                        "pt": "205 mil",
+                        "en": "205K"
+                      },
+                      "note": {
+                        "pt": "views nos últimos 30 dias",
+                        "en": "views in the last 30 days"
+                      }
                     },
                     {
                       "value": {
@@ -490,6 +641,35 @@
                   ]
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "pt": "marcas que já trabalharam comigo",
+        "en": "brands I've worked with"
+      },
+      "blocks": [
+        {
+          "pt": "publis e parcerias com marcas que querem falar com quem faz e joga jogos.",
+          "en": "Sponsored content and partnerships with brands that want to reach people who make and play games."
+        },
+        {
+          "color": true,
+          "logos": [
+            {
+              "name": "LinkedIn",
+              "img": "assets/logos/brands/linkedin.svg"
+            },
+            {
+              "name": "NOGAP Contabilidade",
+              "img": "assets/logos/brands/nogap.png"
+            },
+            {
+              "name": "Good Gamer Group",
+              "img": "assets/logos/brands/good-gamer.png"
             }
           ]
         }
@@ -628,8 +808,8 @@
       "en": "Media kit — Davi Baptixta"
     },
     "description": {
-      "pt": "Media kit de Davi Baptixta, game designer e criador de conteúdo: 29 mil+ seguidores, conteúdos em destaque, o jogo Pimbolas e contato.",
-      "en": "Media kit for Davi Baptixta, game designer and content creator: 29K+ followers, top content, the game Pimbolas and contact."
+      "pt": "Media kit de Davi Baptixta, game designer e criador de conteúdo: 30 mil+ seguidores, dados do público, conteúdos em destaque, o jogo Pimbolas e contato.",
+      "en": "Media kit for Davi Baptixta, game designer and content creator: 30K+ followers, audience data, top content, the game Pimbolas and contact."
     },
     "image": "assets/pimbolas.png"
   }
