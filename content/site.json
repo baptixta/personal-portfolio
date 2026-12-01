@@ -111,10 +111,6 @@
           "page": "guia-game-designer"
         },
         {
-          "label": "zines",
-          "page": "zines"
-        },
-        {
           "label": "Game Design Experience ↗",
           "url": "https://csjdigital.com.br/pv-gdx/"
         },
@@ -124,6 +120,10 @@
             "en": "BR game events radar"
           },
           "url": "/radar-de-eventos-games-br/"
+        },
+        {
+          "label": "zines",
+          "page": "zines"
         }
       ]
     },
