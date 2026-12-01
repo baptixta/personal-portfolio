@@ -57,10 +57,11 @@ export function createRenderer(D, lang) {
   };
 
   /* grid de logos: { img | src, alt | name, url? } — sem img (ou se a imagem falhar) mostra o nome */
-  const logos = list => {
+  // color: true mostra os logos maiores, em cinza sem inverter no tema escuro e com cantos arredondados (marcas do media kit)
+  const logos = (list, color) => {
     const g = arr(list).filter(Boolean);
     if (!g.length) return '';
-    return `<div class="gallery logos">${g.map(c => {
+    return `<div class="gallery logos${color ? ' color' : ''}">${g.map(c => {
       const name = esc(c.alt || c.name || ''), src = c.img || c.src;
       const inner = src
         ? `<img src="${esc(u(src))}" alt="${name}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))">`
@@ -131,6 +132,29 @@ export function createRenderer(D, lang) {
   const stats = b => `<div class="stats${b.small ? ' small' : ''}">${arr(b.stats).map(s =>
     `<div${s.accent ? ' class="on"' : ''}><b>${esc(s.value)}</b>${s.label ? `<span>${rich(s.label)}</span>` : ''}${s.note ? `<small>${rich(s.note)}</small>` : ''}</div>`).join('')}</div>${b.note ? `<p class="stats-note">${rich(b.note)}</p>` : ''}`;
 
+  // gráficos (público, horários): { charts: [painel], note? }
+  // painel: { title, note?, wide?, split: [{ label, pct }] }            → barra única dividida (ex.: gênero)
+  //       | { title, note?, wide?, bars: [{ label, pct, value? }] }    → barras horizontais (largura relativa ao maior)
+  //       | { title, note?, wide?, cols: [n], axis: [rótulo], peak? }  → colunas (ex.: horários de atividade)
+  const pct = n => new Intl.NumberFormat(htmlLang(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(+n) + '%';
+  const chart = c => {
+    let body = '';
+    if (c.split) {
+      const ps = arr(c.split);
+      body = `<div class="split" role="img" aria-label="${ps.map(p => `${esc(p.label)} ${pct(p.pct)}`).join(', ')}">${ps.map((p, i) => `<i class="c${i}" style="flex:${+p.pct}"></i>`).join('')}</div>`
+        + `<div class="split-l">${ps.map((p, i) => `<span class="c${i}"><b>${pct(p.pct)}</b>${rich(p.label)}</span>`).join('')}</div>`;
+    } else if (c.bars) {
+      const bs = arr(c.bars), max = Math.max(...bs.map(b => +b.pct)) || 1;
+      body = `<div class="bars">${bs.map(b => `<div class="bar${+b.pct === max ? ' on' : ''}"><span>${rich(b.label)}</span><i><s style="width:${(+b.pct / max * 100).toFixed(1)}%"></s></i><b>${b.value != null ? esc(b.value) : pct(b.pct)}</b></div>`).join('')}</div>`;
+    } else if (c.cols) {
+      const cs = arr(c.cols), max = Math.max(...cs) || 1, peak = c.peak ?? cs.indexOf(max);
+      body = `<div class="cols" aria-hidden="true">${cs.map((n, i) => `<i${i === peak ? ' class="on"' : ''} style="height:${(n / max * 100).toFixed(1)}%"></i>`).join('')}</div>`
+        + `<div class="axis" aria-hidden="true">${arr(c.axis).map(a => `<span>${esc(a)}</span>`).join('')}</div>`;
+    }
+    return `<div class="chart${c.wide ? ' wide' : ''}"><h3>${rich(c.title)}</h3>${body}${c.note ? `<small>${rich(c.note)}</small>` : ''}</div>`;
+  };
+  const charts = b => `<div class="charts">${arr(b.charts).map(chart).join('')}</div>${b.note ? `<p class="stats-note">${rich(b.note)}</p>` : ''}`;
+
   // legenda de vídeo/post: posição, número (opcional), título com link
   const cap = (c, i) => {
     const title = c.url ? `<a class="kit-title" href="${esc(c.url)}" target="_blank" rel="noopener">${rich(c.title)}</a>` : `<span class="kit-title">${rich(c.title)}</span>`;
@@ -188,9 +212,10 @@ export function createRenderer(D, lang) {
     const blk = b => isText(b) ? `<p>${nl(b)}</p>`
       : b.cards ? hand(b.cards)
       : b.list ? `<div class="resp list">${b.list.map(i => `<span>${rich(i)}</span>`).join('')}</div>`
-      : b.logos ? logos(b.logos)
+      : b.logos ? logos(b.logos, b.color)
       : b.gallery ? gallery(b.gallery)
       : b.stats ? stats(b)
+      : b.charts ? charts(b)
       : b.tabs ? tabs(b.tabs)
       : b.embeds ? embeds(b.embeds)
       : b.posts ? posts(b.posts)
