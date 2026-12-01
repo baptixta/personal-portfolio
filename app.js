@@ -156,6 +156,130 @@ if (!legacy && !redirecting) {
     raf = requestAnimationFrame(loop);
   }
 
+  /* ---------- zines: leitor em forma de livreto (adaptado do "Arquivo de zines") ----------
+     cada folha (.zr-leaf) tem frente e verso; virar a folha i mostra o verso dela à esquerda.
+     as páginas são iframes (com animação e vídeo), carregados só perto da página atual. */
+  const Z = { cur: null, s: 0, q: 0, L: 0, N: 0, pw: 0, ph: 0, single: false, timers: {}, ro: null };
+  const zr = () => $('.zr');
+  const sOf = k => k % 2 ? (k + 1) / 2 : k / 2;
+  function zLabel() {
+    const r = zr(), d = r.dataset, n = Z.cur.pages;
+    const pg = i => `${d.lPage} ${i}/${n}`;
+    let t;
+    if (Z.single) t = Z.q === 0 ? `${d.lCover} · 1/${n}` : Z.q >= n - 1 ? `${d.lBack} · ${n}/${n}` : pg(Z.q + 1);
+    else t = Z.s === 0 ? `${d.lCover} · 1/${n}` : Z.s === Z.L ? `${d.lBack} · ${n}/${n}` : `${d.lPage} ${2 * Z.s}–${Math.min(2 * Z.s + 1, n)}/${n}`;
+    $('.zr-where').textContent = t;
+    $('.zr-prev').disabled = Z.single ? Z.q === 0 : Z.s === 0;
+    $('.zr-next').disabled = Z.single ? Z.q >= Z.N - 1 : Z.s === Z.L;
+  }
+  // carrega as páginas visíveis e as vizinhas; descarrega as distantes (vídeos e animações param)
+  function zHydrate() {
+    const vis = Z.single ? [Z.q] : [2 * Z.s - 1, 2 * Z.s];
+    const lo = Math.min(...vis) - 2, hi = Math.max(...vis) + 2;
+    zr().querySelectorAll('.zr-face').forEach(f => {
+      const i = +f.dataset.i, src = f.dataset.src;
+      const want = src && i >= lo && i <= hi;
+      const fr = f.querySelector('iframe');
+      if (want && !fr) f.insertAdjacentHTML('beforeend', `<iframe src="${src}" title="${i + 1}" loading="eager" tabindex="-1" scrolling="no"></iframe>`);
+      else if (!want && fr) fr.remove();
+    });
+  }
+  function zLayout() {
+    [...$('.zr-book').children].forEach((leaf, i) => {
+      leaf.classList.toggle('flipped', i < Z.s);
+      if (!Z.timers[i]) leaf.style.zIndex = i < Z.s ? i + 1 : Z.L - i;
+    });
+  }
+  function zPlace() {
+    const shift = Z.single ? (Z.q % 2 === 0 ? -Z.pw / 2 : Z.pw / 2) : (Z.s === 0 ? -Z.pw / 2 : Z.s === Z.L ? Z.pw / 2 : 0);
+    $('.zr-book').style.transform = `translateX(${shift}px)`;
+  }
+  function zSize() {
+    if (!Z.cur) return;
+    const r = $('.zr-stage').getBoundingClientRect(), ratio = 1080 / 1350;
+    const was = Z.single;
+    Z.single = r.width < r.height * 1.1;
+    if (Z.single) { Z.pw = Math.min(r.width * .92, (r.height - 28) * ratio); Z.ph = Z.pw / ratio; }
+    else { Z.ph = Math.min(r.height - 36, (r.width - 32) / 2 / ratio); Z.pw = Z.ph * ratio; }
+    if (Z.single !== was) { if (Z.single) Z.q = Z.s === 0 ? 0 : 2 * Z.s - 1; else Z.s = sOf(Z.q); zLayout(); }
+    zr().classList.toggle('single', Z.single);
+    const b = $('.zr-book');
+    Object.assign(b.style, { width: Z.pw * 2 + 'px', height: Z.ph + 'px', marginLeft: -Z.pw + 'px', marginTop: -Z.ph / 2 + 'px' });
+    zPlace(); zLabel(); zHydrate();
+  }
+  function zTurn(i) {
+    const leaf = $('.zr-book').children[i];
+    if (!leaf) return;
+    clearTimeout(Z.timers[i]); leaf.style.zIndex = Z.L + 10; leaf.classList.add('turning');
+    Z.timers[i] = setTimeout(() => { delete Z.timers[i]; leaf.classList.remove('turning'); zLayout(); }, reduce ? 0 : 900);
+  }
+  function zGo(d) {
+    if (!Z.cur) return;
+    if (Z.single) {
+      const nq = Z.q + d; if (nq < 0 || nq > Z.N - 1) return;
+      const ns = sOf(nq); if (ns !== Z.s) zTurn(d > 0 ? Z.s : Z.s - 1);
+      Z.q = nq; Z.s = ns;
+    } else {
+      const ns = Z.s + d; if (ns < 0 || ns > Z.L) return;
+      zTurn(d > 0 ? Z.s : Z.s - 1); Z.s = ns; Z.q = Z.s === 0 ? 0 : 2 * Z.s - 1;
+    }
+    zLayout(); zPlace(); zLabel(); zHydrate();
+    $('.zr-hint').style.opacity = 0;
+  }
+  function zOpen(btn, push) {
+    const r = zr();
+    if (!r || !btn) return;
+    const d = btn.dataset, n = +d.pages;
+    Z.cur = { id: d.zine, pages: n };
+    const pages = Array.from({ length: n }, (_, i) => `/assets/zines/${d.zine}/${String(i + 1).padStart(2, '0')}.html`);
+    if (n % 2) pages.push('');
+    Z.N = pages.length; Z.L = Z.N / 2; Z.s = 0; Z.q = 0;
+    const face = (i, cls) => `<div class="zr-face ${cls}" data-i="${i}"${pages[i] ? ` data-src="${pages[i]}"` : ''}></div>`;
+    const b = $('.zr-book');
+    b.innerHTML = Array.from({ length: Z.L }, (_, k) => `<div class="zr-leaf">${face(2 * k, 'front')}${face(2 * k + 1, 'back')}</div>`).join('');
+    $('#zr-t').textContent = d.title;
+    const ig = $('.zr-ig');
+    ig.hidden = !d.ig; if (d.ig) ig.href = d.ig;
+    b.classList.add('still');
+    r.hidden = false;
+    document.body.classList.add('zr-open');
+    zLayout(); zSize();
+    requestAnimationFrame(() => requestAnimationFrame(() => b.classList.remove('still')));
+    $('.zr-hint').style.opacity = 1;
+    Z.opener = btn;
+    if (push !== false && location.hash !== '#' + d.zine) history.replaceState(history.state, '', '#' + d.zine);
+    $('.zr-close').focus({ preventScroll: true });
+    if (!Z.ro) { Z.ro = new ResizeObserver(zSize); }
+    Z.ro.observe($('.zr-stage'));
+  }
+  function zClose() {
+    const r = zr();
+    if (!r || r.hidden) return;
+    r.hidden = true;
+    document.body.classList.remove('zr-open');
+    $('.zr-book').innerHTML = ''; // descarrega todos os iframes
+    if (Z.ro) Z.ro.disconnect();
+    Z.cur = null;
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    if (Z.opener) Z.opener.focus({ preventScroll: true });
+  }
+  // abre direto pela URL (/zines/#a-short-hike)
+  function zines() {
+    Z.cur = null;
+    document.body.classList.remove('zr-open');
+    if (!zr() || !location.hash) return;
+    const btn = document.querySelector(`.zine[data-zine="${CSS.escape(location.hash.slice(1))}"]`);
+    if (btn) zOpen(btn, false);
+  }
+  // arrastar para virar
+  let zx = null, zMoved = false;
+  document.addEventListener('pointerdown', e => { if (Z.cur && e.target.closest('.zr-stage')) { zx = e.clientX; zMoved = false; } });
+  addEventListener('pointerup', e => {
+    if (zx === null) return;
+    const dx = e.clientX - zx; zx = null;
+    if (Math.abs(dx) > 40) { zMoved = true; zGo(dx < 0 ? 1 : -1); }
+  });
+
   /* ---------- troca de página ---------- */
   function paint(k, p) {
     key = k;
@@ -169,6 +293,7 @@ if (!legacy && !redirecting) {
     cards();
     tabs();
     guia();
+    zines();
   }
 
   /* transição: a página atual sai para a direita e a nova entra vindo da direita */
@@ -228,6 +353,22 @@ if (!legacy && !redirecting) {
       return;
     }
     if (e.target.closest('#burger')) { document.body.classList.toggle('menu'); return; }
+    // zines: abrir, fechar, virar (botões ou toque nas laterais do livreto)
+    const zb = e.target.closest('.zine');
+    if (zb) { zOpen(zb); return; }
+    if (Z.cur) {
+      if (e.target.closest('.zr-close')) { zClose(); return; }
+      if (e.target.closest('.zr-next')) { zGo(1); return; }
+      if (e.target.closest('.zr-prev')) { zGo(-1); return; }
+      if (e.target.closest('.zr-stage')) {
+        if (zMoved) { zMoved = false; return; }
+        let mid;
+        if (Z.single) { const r = $('.zr-stage').getBoundingClientRect(); mid = r.left + r.width / 2; }
+        else { const r = $('.zr-book').getBoundingClientRect(); mid = Z.s === 0 ? r.left : Z.s === Z.L ? r.right : r.left + r.width / 2; }
+        zGo(e.clientX >= mid ? 1 : -1);
+        return;
+      }
+    }
     const b = e.target.closest('#nav .t');
     if (b) {
       const g = b.parentElement, i = +g.dataset.i;
@@ -266,6 +407,12 @@ if (!legacy && !redirecting) {
   });
   // teclado: Enter/Espaço abrem a ficha, setas trocam de aba
   document.addEventListener('keydown', e => {
+    if (Z.cur) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); zGo(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); zGo(-1); }
+      else if (e.key === 'Escape') zClose();
+      return;
+    }
     const f = e.target.closest && e.target.closest('.ficha');
     if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openFicha(f); return; }
     const tb = e.target.closest && e.target.closest('.page [role=tab]');
@@ -297,4 +444,5 @@ if (!legacy && !redirecting) {
   cards(); // o conteúdo já está na página (pré-renderizado)
   tabs();
   guia();
+  zines();
 }

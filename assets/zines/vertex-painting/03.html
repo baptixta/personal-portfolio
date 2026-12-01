@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>o que é vertex painting</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#111111}
+a{color:#ff5a7a}a:hover{color:#ff2b58}
+</style>
+<style>html,body{margin:0;padding:0;overflow:hidden}body{width:1080px;height:1350px;transform-origin:0 0}</style>
+</head>
+<body>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px 96px; display: flex; flex-direction: column; gap: 40px; background: #111111; color: #f5f5f5; font-family: 'Archivo', system-ui, sans-serif; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3">
+<span>arte pra games</span>
+<span>3/10</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px">
+<p style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; color: #a3a3a3">a solução</p>
+<h2 style="margin: 0; font-size: 72px; line-height: 80px; font-weight: 800; letter-spacing: -0.02em">vertex painting é <span style="color: #ff2b58">pintar cor nos vértices</span> do modelo.</h2>
+<div style="background: #242424; border-radius: 24px; padding: 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<svg role="img" aria-label="triângulo com um vértice rosa, um amarelo e um azul; as cores se misturam num degradê suave dentro dele" width="808" height="290" viewBox="0 0 808 360" style="display: block">
+<defs>
+<linearGradient id="ga" gradientUnits="userSpaceOnUse" x1="404" y1="24" x2="404" y2="330"><stop offset="0" stop-color="#ff2b58" stop-opacity="1"></stop><stop offset="1" stop-color="#ff2b58" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="gb" gradientUnits="userSpaceOnUse" x1="140" y1="330" x2="560" y2="180"><stop offset="0" stop-color="#ffd23f" stop-opacity="1"></stop><stop offset="1" stop-color="#ffd23f" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="gc" gradientUnits="userSpaceOnUse" x1="668" y1="330" x2="248" y2="180"><stop offset="0" stop-color="#4f8bff" stop-opacity="1"></stop><stop offset="1" stop-color="#4f8bff" stop-opacity="0"></stop></linearGradient>
+</defs>
+<polygon points="404,24 140,330 668,330" fill="#8a6a7a"></polygon>
+<polygon points="404,24 140,330 668,330" fill="url(#gb)"></polygon>
+<polygon points="404,24 140,330 668,330" fill="url(#gc)"></polygon>
+<polygon points="404,24 140,330 668,330" fill="url(#ga)"></polygon>
+<polygon points="404,24 140,330 668,330" fill="none" stroke="#f5f5f5" stroke-width="3" stroke-linejoin="round"></polygon>
+<circle cx="404" cy="24" r="16" fill="#ff2b58" stroke="#f5f5f5" stroke-width="4"></circle>
+<circle cx="140" cy="330" r="16" fill="#ffd23f" stroke="#f5f5f5" stroke-width="4"></circle>
+<circle cx="668" cy="330" r="16" fill="#4f8bff" stroke="#f5f5f5" stroke-width="4"></circle>
+<text x="440" y="34" fill="#f5f5f5" font-family="Archivo, sans-serif" font-size="24" font-weight="700">vértice = rosa</text>
+<text x="0" y="300" fill="#f5f5f5" font-family="Archivo, sans-serif" font-size="24" font-weight="700">amarelo</text>
+<text x="700" y="300" fill="#f5f5f5" font-family="Archivo, sans-serif" font-size="24" font-weight="700">azul</text>
+</svg>
+<span style="font-size: 24px; line-height: 32px; font-weight: 400; color: #a3a3a3; text-align: center">o console mistura as cores sozinho, criando um degradê "de graça".</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 0px">
+<div style="display: flex; gap: 28px; padding: 18px 0; align-items: baseline"><span style="font-size: 30px; line-height: 40px; font-weight: 800; color: rgb(255, 43, 88); flex-shrink: 0">01</span><span style="font-size: 30px; line-height: 40px; font-weight: 400; color: rgb(217, 217, 217)">todo modelo 3D é feito de <b style="color: rgb(255, 255, 255)">triângulos</b>.<br>cada pontinha deles é um <b style="color: rgb(255, 255, 255)">vértice</b>.</span></div>
+<div style="height: 1px; background: #2e2e2e"></div>
+<div style="display: flex; gap: 28px; padding: 18px 0; align-items: baseline"><span style="font-size: 30px; line-height: 40px; font-weight: 800; color: rgb(255, 43, 88); flex-shrink: 0">02</span><span style="font-size: 30px; line-height: 40px; font-weight: 400; color: rgb(217, 217, 217)">além da posição, cada vértice pode guardar <b style="color: rgb(255, 255, 255)">uma cor</b>.<br>são só uns bytes, não uma imagem nova.</span></div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3">
+<span style="display: flex; align-items: center; gap: 14px"><img src="m/b110870113499fc7e28996ecea4c2e01.svg" alt="logo Baptixta" style="width: 37px; height: 36px; display: block; flex-shrink: 0"><span>@baptixta • gamedev • criatividade</span></span>
+</div>
+</div>
+<script>(function(){var b=document.body;function f(){var s=Math.min(innerWidth/1080,innerHeight/1350);b.style.transform='scale('+s+')'}addEventListener('resize',f);f()})()</script>
+</body>
+</html>

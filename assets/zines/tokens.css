@@ -1,0 +1,91 @@
+/* Baptixta — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #f5f5f5; /* Fundo da página. No escuro nunca preto puro. */
+  --surface-raised: #ffffff; /* Cards, slides em destaque, menus — um degrau acima do surface. */
+  --line: #e3e3e3; /* Divisores e bordas finas (1px). Prefira espaço a linhas. */
+  --ink: #111111; /* Texto principal, sobre surface e surface-raised. */
+  --ink-muted: #6b6b6b; /* Texto secundário, metadados, legendas, sobre surface e surface-raised. */
+  --quiet: #bababa; /* Ícones sociais em repouso e ornamentos. Decorativo apenas (1.8:1 no claro) — no hover vira accent; nunca para texto. */
+  --accent: #ff2b58; /* O rosa da marca. Preenchimentos, ícones ativos, texto grande (24px+). Como texto pequeno no claro use accent-text. */
+  --accent-text: #d10f3c; /* Links e destaques em texto pequeno, sobre surface e surface-raised (5:1+ nos dois temas). */
+  --accent-soft: #ffe3e9; /* Fundo tingido atrás de accent-text: tags, seleção, realce. */
+  --on-accent: #111111; /* Texto e ícones sobre preenchimento accent (rótulo do botão primário). Preto, não branco: branco fica em 3.7:1. */
+  --link: var(--accent-text); /* Links — alias de accent-text. */
+  --shadow-card: 0 1px 2px #1111110f, 0 2px 6px #11111114; /* Card de jogo em repouso. */
+  --shadow-card-hover: 0 8px 16px #1111111a, 0 18px 36px -6px #11111129; /* Card em hover, levantado e inclinado (estilo carta do Balatro). */
+  --focus-ring: 0 0 0 2px #f5f5f5, 0 0 12px 2px #ff2b58cc; /* Foco de teclado: 2px da cor da página, depois 2px de accent. */
+}
+[data-theme="dark"] {
+  --surface: #1a1a1a;
+  --surface-raised: #242424;
+  --line: #2e2e2e;
+  --ink: #ededed;
+  --ink-muted: #a3a3a3;
+  --quiet: #5c5c5c;
+  --accent: #ff2b58;
+  --accent-text: #ff5a7a;
+  --accent-soft: #3a1219;
+  --on-accent: #111111;
+  --link: var(--accent-text);
+  --shadow-card: 0 1px 3px #000000a6;
+  --shadow-card-hover: 0 14px 32px -4px #000000cc;
+  --focus-ring: 0 0 0 2px #1a1a1a, 0 0 12px 2px #ff2b58cc;
+}
+:root {
+  --space-1: 4px; /* Ícone ↔ rótulo. */
+  --space-2: 8px; /* Dentro de controles, entre tags. */
+  --space-3: 12px; /* Entre linhas relacionadas. */
+  --space-4: 16px; /* Padding de card, gutter mínimo no mobile. */
+  --space-6: 24px; /* Entre grupos dentro de uma seção. */
+  --space-8: 32px; /* Entre seções. */
+  --space-12: 48px; /* Margem de slide, margem da área de conteúdo. */
+  --space-16: 64px; /* Respiro de capa e hero. */
+  --radius-sm: 4px; /* Tags, inputs, botões. */
+  --radius-md: 8px; /* Imagens e blocos de conteúdo. */
+  --radius-lg: 12px; /* Cards de jogo (estilo carta). */
+  --radius-full: 9999px; /* Avatares e pílulas. */
+  --nav-width: 22.5%; /* Navbar lateral (324px em 1440). */
+  --content-width: 77.5%; /* Área de conteúdo (1116px em 1440). */
+  --toggle-size: 25px; /* Ícones de tema (sun/moon) e de idioma, fixos no canto superior direito. */
+  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-hero: 800 64px/64px var(--font-sans); /* Capas de slide, capas da newsletter, posts sociais. Uma vez por peça. */
+  --text-name: 700 32px/36px var(--font-sans); /* Nome no site e títulos de página. */
+  --text-title: 700 18px/24px var(--font-sans); /* Títulos de seção, nome de jogo no card, títulos da navbar. */
+  --text-body: 400 16px/24px var(--font-sans); /* Todo o resto. */
+  --text-caption: 500 13px/18px var(--font-sans); /* Metadados, tags, rótulos. Em ink-muted. */
+}
+.hero {
+  font-family: var(--font-sans);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.name {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}

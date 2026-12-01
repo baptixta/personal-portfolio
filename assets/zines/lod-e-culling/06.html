@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>frustum culling</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700;1,800&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#111111}
+a{color:#ff5a7a}a:hover{color:#ff2b58}
+
+</style>
+<style>html,body{margin:0;padding:0;overflow:hidden}body{width:1080px;height:1350px;transform-origin:0 0}</style>
+</head>
+<body>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px 96px; display: flex; flex-direction: column; gap: 36px; background: #111111; color: #f5f5f5; font-family: 'Archivo', system-ui, sans-serif; overflow: hidden">
+<div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3">
+<span>otimização em jogos</span>
+<span>6/13</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px; min-height: 0">
+<p style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; color: #a3a3a3">culling · frustum</p>
+<h2 style="margin: 0; font-size: 72px; line-height: 80px; font-weight: 800; letter-spacing: -0.02em">frustum: <span style="color: #ff2b58">só o que a câmera enxerga</span>.</h2>
+<p style="margin: 0; font-size: 30px; line-height: 42px; font-weight: 400; color: #d9d9d9">o <b style="color: #ffffff">frustum</b> é a “pirâmide” de visão da câmera. o jogo testa a caixa de cada objeto (a <b style="color: #ffffff">bounding box</b>) contra as bordas dessa pirâmide. é o primeiro teste de praticamente toda engine 3D.</p>
+<div style="background: #101114; border-radius: 24px; padding: 24px; display: flex; gap: 28px; align-items: center">
+<img src="m/baaa4fc127ace6760848aa632c259045.gif" alt="animação vista de cima: o cone da câmera gira e as caixas dentro dele ficam verdes, as que cruzam a borda laranjas e as de fora cinzas" style="width: 460px; height: 460px; display: block; flex-shrink: 0; border-radius: 16px; object-fit: cover">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; align-items: center; gap: 12px; font-size: 26px; line-height: 32px; font-weight: 800"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 4px; background: #7ac968; flex-shrink: 0"></span>dentro</span>
+<span style="font-size: 22px; line-height: 30px; font-weight: 400; color: #a3a3a3">desenha</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; align-items: center; gap: 12px; font-size: 26px; line-height: 32px; font-weight: 800"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 4px; background: #e8913f; flex-shrink: 0"></span>cruzando a borda</span>
+<span style="font-size: 22px; line-height: 30px; font-weight: 400; color: #a3a3a3">desenha também. na dúvida, o teste prefere desenhar a mais.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; align-items: center; gap: 12px; font-size: 26px; line-height: 32px; font-weight: 800"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 4px; background: #4a4f5a; flex-shrink: 0"></span>fora</span>
+<span style="font-size: 22px; line-height: 30px; font-weight: 400; color: #a3a3a3">descartado: nem chega na GPU</span>
+</div>
+</div>
+</div>
+<span style="font-size: 22px; line-height: 28px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3">animação: krupitskas.com</span>
+</div>
+<div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3">
+<span style="display: flex; align-items: center; gap: 14px"><img src="m/1316a293051213aacf832cd794c99387.svg" alt="logo Baptixta" style="width: 37px; height: 36px; display: block; flex-shrink: 0"><span>@baptixta • gamedev • criatividade</span></span>
+</div>
+</div>
+<script>(function(){var b=document.body;function f(){var s=Math.min(innerWidth/1080,innerHeight/1350);b.style.transform='scale('+s+')'}addEventListener('resize',f);f()})()</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>o que é</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700;1,800&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#111111}
+a{color:#ff5a7a}a:hover{color:#ff2b58}
+.bob{animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:perspective(600px) translateY(0) rotate(-3deg) rotateY(-10deg)}50%{transform:perspective(600px) translateY(-6px) rotate(3deg) rotateY(10deg)}}
+.cy{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px;opacity:0;animation:cyc 6s ease-in-out infinite;box-shadow:0 10px 22px rgba(0,0,0,.6)}
+@keyframes cyc{0%{opacity:0;transform:rotateY(90deg)}5%,30%{opacity:1;transform:rotateY(0)}35%,100%{opacity:0;transform:rotateY(-90deg)}}
+.tag{animation:tag 2.4s ease-in-out infinite;transform-origin:50% 0}
+@keyframes tag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.bob,.cy,.tag{animation:none}.cy:first-child{opacity:1}}
+</style>
+<style>html,body{margin:0;padding:0;overflow:hidden}body{width:1080px;height:1350px;transform-origin:0 0}</style>
+</head>
+<body>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px 96px; display: flex; flex-direction: column; gap: 36px; background: #111111; color: #f5f5f5; font-family: 'Archivo', system-ui, sans-serif; overflow: hidden">
+<div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3">
+<span>gamedev</span>
+<span>2/5</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 36px; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; color: #a3a3a3">o que é isso</p>
+<h2 style="margin: 0; font-size: 64px; line-height: 72px; font-weight: 800; letter-spacing: -0.02em">uma colinha visual pra <span style="color: #ff2b58">cada assunto</span> de gamedev.</h2>
+<p style="margin: 0; font-size: 32px; line-height: 44px; font-weight: 400; color: #d9d9d9">cheatsheet é uma folha de consulta rápida: um tema inteiro resumido num quadro só, pra bater o olho e lembrar.</p>
+</div>
+<div style="background: #242424; border-radius: 24px; padding: 36px 40px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 28px">
+<img src="m/3c7142d43a75991e7188235cf888dc1d.png" alt="foto do Anton Slashcev, em preto e branco sobre círculo vermelho" class="bob" style="width: 124px; height: 124px; border-radius: 62px; object-fit: cover; display: block; flex-shrink: 0">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 24px; line-height: 30px; font-weight: 700; color: #ff5a7a">quem fez</span>
+<span style="font-size: 44px; line-height: 50px; font-weight: 800">Anton Slashcev</span>
+</div>
+</div>
+<span style="font-size: 28px; line-height: 38px; font-weight: 400; color: #d9d9d9">consultor de jogos, com uns 10 anos entre product management, estratégia e narrative design. ele juntou tudo num arquivo aberto no Figma.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="background: #242424; border-radius: 24px; padding: 32px 32px 32px 36px; display: flex; align-items: center; gap: 16px"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 24px; line-height: 30px; font-weight: 700; color: rgb(255, 90, 122)">formato</span><span style="font-size: 36px; line-height: 42px; font-weight: 800">uma folha,<br>um tema</span></div><div class="bob" style="position: relative; width: 96px; height: 120px; flex-shrink: 0; perspective: 600px"><img class="cy" src="m/0408bf20c925ecd250f66ee77cf4e978.jpg" alt="exemplo de guia: 3 camadas de game design" style="animation-delay: 0s"><img class="cy" src="m/3d0ee3ba693d306e67a5cf6dd61ccab2.jpg" alt="exemplo de guia: loop de jogo mobile" style="animation-delay: -4s"><img class="cy" src="m/27f970dd80d07ee7dd160366225c2ff3.jpg" alt="exemplo de guia: iceberg do gamedev" style="animation-delay: -2s"></div></div>
+<div style="background: #242424; border-radius: 24px; padding: 32px 32px 32px 36px; display: flex; align-items: center; gap: 16px"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 24px; line-height: 30px; font-weight: 700; color: #ff5a7a">acesso</span><span style="font-size: 36px; line-height: 42px; font-weight: 800">aberto no Figma, de graça</span></div><span class="tag" style="flex-shrink: 0; background: #ff2b58; color: #111111; border-radius: 12px; padding: 14px 16px; font-size: 30px; line-height: 32px; font-weight: 800; letter-spacing: -0.02em; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5)">R$ 0</span></div>
+</div>
+</div>
+<div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3">
+<span style="display: flex; align-items: center; gap: 14px"><img src="m/7646d14a4bca23afa5914a800b546060.svg" alt="logo Baptixta" style="width: 37px; height: 36px; display: block; flex-shrink: 0"><span>@baptixta • gamedev • criatividade</span></span>
+<span style="font-size: 22px">cheatsheets: Anton Slashcev</span>
+</div>
+</div>
+<script>(function(){var b=document.body;function f(){var s=Math.min(innerWidth/1080,innerHeight/1350);b.style.transform='scale('+s+')'}addEventListener('resize',f);f()})()</script>
+</body>
+</html>

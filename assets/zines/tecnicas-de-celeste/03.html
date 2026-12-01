@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>técnica 1 — coyote time</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#d10f3c}a:hover{color:#ff2b58}
+.cx{animation:cx 3s linear infinite}
+@keyframes cx{0%{transform:translateX(0);opacity:1}75%{transform:translateX(300px);opacity:1}90%{transform:translateX(300px);opacity:1}94%{transform:translateX(300px);opacity:0}95%{transform:translateX(0);opacity:0}100%{transform:translateX(0);opacity:1}}
+.cy{animation:cy 3s infinite}
+@keyframes cy{0%,30%{transform:translateY(0);animation-timing-function:cubic-bezier(.55,0,1,.45)}37%{transform:translateY(10px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}56%{transform:translateY(-150px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}75%,100%{transform:translateY(0)}}
+.sx{animation:sx 3s linear infinite}
+@keyframes sx{0%{transform:translateX(0)}37%{transform:translateX(148px)}70%,100%{transform:translateX(230px)}}
+.sy{animation:sy 3s infinite}
+@keyframes sy{0%,30%{transform:translateY(0);animation-timing-function:cubic-bezier(.55,0,1,.45)}70%,100%{transform:translateY(440px)}}
+.csq{transform-origin:50% 100%;animation:csq 3s infinite}
+@keyframes csq{0%,33%{transform:scale(1,1)}36.9%{transform:scale(1.08,.92)}37%{transform:scale(1.3,.7)}41%{transform:scale(.78,1.28)}48%{transform:scale(.9,1.12)}56%{transform:scale(1.04,.97)}64%{transform:scale(.92,1.1)}74.9%{transform:scale(.86,1.16)}75%{transform:scale(1.35,.65)}79%{transform:scale(.9,1.12)}84%{transform:scale(1.04,.97)}88%,100%{transform:scale(1,1)}}
+.ssq{transform-origin:50% 100%;animation:ssq 3s infinite}
+@keyframes ssq{0%,30%{transform:scale(1,1)}50%,100%{transform:scale(.84,1.2)}}
+.pj{animation:pj 3s infinite}
+@keyframes pj{0%,36.9%{opacity:0;transform:translate(0,0) scale(0)}37%{opacity:1;transform:translate(0,0) scale(1);animation-timing-function:cubic-bezier(.2,.7,.3,1)}50%{opacity:.8;transform:translate(var(--x),var(--y)) scale(.6)}56%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(0)}}
+.pl{animation:pl 3s infinite}
+@keyframes pl{0%,74.9%{opacity:0;transform:translate(0,0) scale(0)}75%{opacity:1;transform:translate(0,0) scale(1);animation-timing-function:cubic-bezier(.2,.7,.3,1)}87%{opacity:.8;transform:translate(var(--x),var(--y)) scale(.6)}93%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(0)}}
+.kp{animation:kp 3s infinite}
+@keyframes kp{0%,36.9%{background:#3a3a3a}37%,47%{background:#ff2b58}48%,100%{background:#3a3a3a}}
+</style>
+<style>html,body{margin:0;padding:0;overflow:hidden}body{width:1080px;height:1350px;transform-origin:0 0}</style>
+</head>
+<body>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px 96px; display: flex; flex-direction: column; gap: 48px; background: #f5f5f5; color: #111111; font-family: 'Archivo', system-ui, sans-serif; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #6b6b6b">
+<span>game feel</span>
+<span>3/10</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 44px; line-height: 48px; font-weight: 800; color: #ff2b58">01</span>
+<h2 style="margin: 0; font-size: 76px; line-height: 80px; font-weight: 800; letter-spacing: -0.02em">coyote time</h2>
+<p style="margin: 8px 0 0; font-size: 36px; line-height: 50px; font-weight: 400">saiu da plataforma? por <b>uns instantes</b> o jogo ainda deixa você pular. igual o coiote do desenho: só cai quando olha pra baixo <i>(lembra disso?)</i>.</p>
+</div>
+<div style="flex: 1; background: #ffffff; border-radius: 24px; padding: 32px; box-sizing: border-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-content: center" aria-hidden="true">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #6b6b6b">sem: apertou tarde e caiu</span>
+<div style="position: relative; height: 440px; border-radius: 16px; background: #1a1a1a; overflow: hidden">
+<div style="position: absolute; left: 0; top: 380px; width: 150px; height: 60px; background: #3a3a3a"></div>
+<div style="position: absolute; left: 290px; top: 380px; width: 110px; height: 60px; background: #3a3a3a"></div>
+<div class="sx" style="position: absolute; left: 30px; top: 340px; width: 40px; height: 40px">
+<div class="sy" style="width: 40px; height: 40px">
+<div class="ssq" style="width: 40px; height: 40px; border-radius: 8px; background: #ededed"></div>
+</div>
+</div>
+<div class="kp" style="position: absolute; right: 16px; top: 16px; padding: 6px 14px; border-radius: 8px; background: #3a3a3a; color: #ffffff; font-size: 20px; line-height: 28px; font-weight: 700">pulo</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #6b6b6b">com coyote time</span>
+<div style="position: relative; height: 440px; border-radius: 16px; background: #1a1a1a; overflow: hidden">
+<div style="position: absolute; left: 150px; top: 0; width: 44px; height: 380px; box-sizing: border-box; background: rgba(255, 43, 88, 0.18); border-left: 2px dashed #ff2b58; border-right: 2px dashed #ff2b58"></div>
+<span style="position: absolute; left: 160px; top: 20px; writing-mode: vertical-rl; font-size: 20px; line-height: 24px; font-weight: 700; color: #ff8fa6">margem</span>
+<div style="position: absolute; left: 0; top: 380px; width: 150px; height: 60px; background: #3a3a3a"></div>
+<div style="position: absolute; left: 290px; top: 380px; width: 110px; height: 60px; background: #3a3a3a"></div>
+<div class="cx" style="position: absolute; left: 30px; top: 340px; width: 40px; height: 40px">
+<div class="cy" style="width: 40px; height: 40px">
+<div class="csq" style="width: 40px; height: 40px; border-radius: 8px; background: #ff2b58"></div>
+</div>
+</div>
+<div style="position: absolute; left: 198px; top: 390px; width: 0; height: 0">
+<div class="pj" style="--x: -46px; --y: 18px; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #ededed"></div>
+<div class="pj" style="--x: -28px; --y: 34px; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ff8fa6"></div>
+<div class="pj" style="--x: -8px; --y: 44px; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #ededed"></div>
+<div class="pj" style="--x: 12px; --y: 42px; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ff2b58"></div>
+<div class="pj" style="--x: 30px; --y: 32px; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #ededed"></div>
+<div class="pj" style="--x: 48px; --y: 16px; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #ff8fa6"></div>
+</div>
+<div style="position: absolute; left: 350px; top: 378px; width: 0; height: 0">
+<div class="pl" style="--x: -50px; --y: -18px; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #ededed"></div>
+<div class="pl" style="--x: -32px; --y: -30px; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ff8fa6"></div>
+<div class="pl" style="--x: -16px; --y: -10px; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ededed"></div>
+<div class="pl" style="--x: 16px; --y: -10px; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ededed"></div>
+<div class="pl" style="--x: 32px; --y: -30px; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ff8fa6"></div>
+<div class="pl" style="--x: 50px; --y: -18px; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #ededed"></div>
+</div>
+<div class="kp" style="position: absolute; right: 16px; top: 16px; padding: 6px 14px; border-radius: 8px; background: #3a3a3a; color: #ffffff; font-size: 20px; line-height: 28px; font-weight: 700">pulo</div>
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #6b6b6b">
+<span>@baptixta • gamedev • criatividade</span>
+</div>
+</div>
+<script>(function(){var b=document.body;function f(){var s=Math.min(innerWidth/1080,innerHeight/1350);b.style.transform='scale('+s+')'}addEventListener('resize',f);f()})()</script>
+</body>
+</html>
