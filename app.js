@@ -160,6 +160,7 @@ if (!legacy && !redirecting) {
      cada folha (.zr-leaf) tem frente e verso; virar a folha i mostra o verso dela à esquerda.
      as páginas são iframes (com animação e vídeo), carregados só perto da página atual. */
   const Z = { cur: null, s: 0, q: 0, L: 0, N: 0, pw: 0, ph: 0, single: false, timers: {}, ro: null };
+  const ZT = 420; // duração da virada em ms (igual à transição .zr-leaf no CSS)
   const zr = () => $('.zr');
   const sOf = k => k % 2 ? (k + 1) / 2 : k / 2;
   function zLabel() {
@@ -189,6 +190,13 @@ if (!legacy && !redirecting) {
       leaf.classList.toggle('flipped', i < Z.s);
       if (!Z.timers[i]) leaf.style.zIndex = i < Z.s ? i + 1 : Z.L - i;
     });
+    // só ficam visíveis as páginas na tela e a folha que está virando: as outras do bloco não vazam
+    // pelas bordas no celular, e no Safari do iPhone o iframe do verso não aparece por cima
+    const vis = new Set(Z.single ? [Z.q] : [2 * Z.s - 1, 2 * Z.s]);
+    zr().querySelectorAll('.zr-face').forEach(f => {
+      const i = +f.dataset.i;
+      f.classList.toggle('off', !vis.has(i) && !Z.timers[i >> 1]);
+    });
   }
   function zPlace() {
     const shift = Z.single ? (Z.q % 2 === 0 ? -Z.pw / 2 : Z.pw / 2) : (Z.s === 0 ? -Z.pw / 2 : Z.s === Z.L ? Z.pw / 2 : 0);
@@ -211,7 +219,7 @@ if (!legacy && !redirecting) {
     const leaf = $('.zr-book').children[i];
     if (!leaf) return;
     clearTimeout(Z.timers[i]); leaf.style.zIndex = Z.L + 10; leaf.classList.add('turning');
-    Z.timers[i] = setTimeout(() => { delete Z.timers[i]; leaf.classList.remove('turning'); zLayout(); }, reduce ? 0 : 900);
+    Z.timers[i] = setTimeout(() => { delete Z.timers[i]; leaf.classList.remove('turning'); zLayout(); }, reduce ? 0 : ZT);
   }
   function zGo(d) {
     if (!Z.cur) return;
@@ -277,7 +285,7 @@ if (!legacy && !redirecting) {
   addEventListener('pointerup', e => {
     if (zx === null) return;
     const dx = e.clientX - zx; zx = null;
-    if (Math.abs(dx) > 40) { zMoved = true; zGo(dx < 0 ? 1 : -1); }
+    if (Math.abs(dx) > 28) { zMoved = true; zGo(dx < 0 ? 1 : -1); }
   });
 
   /* ---------- troca de página ---------- */
