@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>técnica 2 — buffer de pulo</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#d10f3c}a:hover{color:#ff2b58}
+.by{animation:by 3s infinite}
+@keyframes by{0%{transform:translateY(-400px);opacity:1;animation-timing-function:cubic-bezier(.55,0,1,.45)}30%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.6,.4,1)}44%{transform:translateY(-200px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}58%{transform:translateY(0)}86%{transform:translateY(0);opacity:1}90%{transform:translateY(0);opacity:0}91%{transform:translateY(-400px);opacity:0}92%,100%{transform:translateY(-400px);opacity:1}}
+.bs{animation:bs 3s infinite}
+@keyframes bs{0%{transform:translateY(-400px);opacity:1;animation-timing-function:cubic-bezier(.55,0,1,.45)}30%{transform:translateY(0)}86%{transform:translateY(0);opacity:1}90%{transform:translateY(0);opacity:0}91%{transform:translateY(-400px);opacity:0}92%,100%{transform:translateY(-400px);opacity:1}}
+.bsq{transform-origin:50% 100%;animation:bsq 3s infinite}
+@keyframes bsq{0%{transform:scale(.88,1.14)}29.9%{transform:scale(.84,1.18)}30%{transform:scale(1.4,.6)}33%{transform:scale(.75,1.3)}40%{transform:scale(.92,1.08)}44%{transform:scale(1.05,.96)}50%{transform:scale(.92,1.1)}57.9%{transform:scale(.86,1.16)}58%{transform:scale(1.35,.65)}62%{transform:scale(.9,1.12)}66%{transform:scale(1.04,.97)}70%,90%{transform:scale(1,1)}91%,100%{transform:scale(.88,1.14)}}
+.pj{animation:pj 3s infinite}
+@keyframes pj{0%,29.9%{opacity:0;transform:translate(0,0) scale(0)}30%{opacity:1;transform:translate(0,0) scale(1);animation-timing-function:cubic-bezier(.2,.7,.3,1)}42%{opacity:.8;transform:translate(var(--x),var(--y)) scale(.6)}48%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(0)}}
+.pl{animation:pl 3s infinite}
+@keyframes pl{0%,57.9%{opacity:0;transform:translate(0,0) scale(0)}58%{opacity:1;transform:translate(0,0) scale(1);animation-timing-function:cubic-bezier(.2,.7,.3,1)}70%{opacity:.8;transform:translate(var(--x),var(--y)) scale(.6)}76%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(0)}}
+.kp{animation:kp 3s infinite}
+@keyframes kp{0%,26.9%{background:#3a3a3a}27%,37%{background:#ff2b58}38%,100%{background:#3a3a3a}}
+.miss{animation:miss 3s infinite}
+@keyframes miss{0%,33%{opacity:0}38%,84%{opacity:1}88%,100%{opacity:0}}
+</style>
+<style>html,body{margin:0;padding:0;overflow:hidden}body{width:1080px;height:1350px;transform-origin:0 0}</style>
+</head>
+<body>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px 96px; display: flex; flex-direction: column; gap: 48px; background: #f5f5f5; color: #111111; font-family: 'Archivo', system-ui, sans-serif; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #6b6b6b">
+<span>game feel</span>
+<span>4/10</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 44px; line-height: 48px; font-weight: 800; color: #ff2b58">02</span>
+<h2 style="margin: 0; font-size: 76px; line-height: 80px; font-weight: 800; letter-spacing: -0.02em">buffer de pulo</h2>
+<p style="margin: 8px 0 0; font-size: 36px; line-height: 50px; font-weight: 400">apertou pulo um pouquinho <b>antes</b> de tocar o chão? o jogo guarda esse comando e pula assim que você aterrissa.</p>
+</div>
+<div style="flex: 1; background: #ffffff; border-radius: 24px; padding: 32px; box-sizing: border-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-content: center" aria-hidden="true">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #6b6b6b">sem: o comando se perdeu</span>
+<div style="position: relative; height: 440px; border-radius: 16px; background: #1a1a1a; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; top: 380px; height: 60px; background: #3a3a3a"></div>
+<span class="miss" style="position: absolute; left: 0; right: 0; top: 280px; text-align: center; font-size: 26px; line-height: 32px; font-weight: 700; color: #ededed">cadê o pulo?</span>
+<div class="bs" style="position: absolute; left: 180px; top: 340px; width: 40px; height: 40px; border-radius: 8px; background: #ededed"></div>
+<div class="kp" style="position: absolute; right: 16px; top: 16px; padding: 6px 14px; border-radius: 8px; background: #3a3a3a; color: #ffffff; font-size: 20px; line-height: 28px; font-weight: 700">pulo</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #6b6b6b">com buffer de pulo</span>
+<div style="position: relative; height: 440px; border-radius: 16px; background: #1a1a1a; overflow: hidden">
+<span style="position: absolute; left: 0; right: 0; top: 232px; text-align: center; font-size: 20px; line-height: 28px; font-weight: 700; color: #ff8fa6">buffer</span>
+<div style="position: absolute; left: 150px; top: 270px; width: 100px; height: 110px; box-sizing: border-box; background: rgba(255, 43, 88, 0.18); border-top: 2px dashed #ff2b58"></div>
+<div style="position: absolute; left: 0; right: 0; top: 380px; height: 60px; background: #3a3a3a"></div>
+<div class="by" style="position: absolute; left: 180px; top: 340px; width: 40px; height: 40px">
+<div class="bsq" style="width: 40px; height: 40px; border-radius: 8px; background: #ff2b58"></div>
+</div>
+<div style="position: absolute; left: 200px; top: 378px; width: 0; height: 0">
+<div class="pj" style="--x: -60px; --y: -14px; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #ededed"></div>
+<div class="pj" style="--x: -40px; --y: -34px; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ff8fa6"></div>
+<div class="pj" style="--x: -22px; --y: -12px; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #ff2b58"></div>
+<div class="pj" style="--x: 22px; --y: -12px; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #ededed"></div>
+<div class="pj" style="--x: 40px; --y: -34px; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ff8fa6"></div>
+<div class="pj" style="--x: 60px; --y: -14px; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #ff2b58"></div>
+<div class="pl" style="--x: -54px; --y: -18px; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #ededed"></div>
+<div class="pl" style="--x: -32px; --y: -30px; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ff8fa6"></div>
+<div class="pl" style="--x: -16px; --y: -10px; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ededed"></div>
+<div class="pl" style="--x: 16px; --y: -10px; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ededed"></div>
+<div class="pl" style="--x: 32px; --y: -30px; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ff8fa6"></div>
+<div class="pl" style="--x: 54px; --y: -18px; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #ededed"></div>
+</div>
+<div class="kp" style="position: absolute; right: 16px; top: 16px; padding: 6px 14px; border-radius: 8px; background: #3a3a3a; color: #ffffff; font-size: 20px; line-height: 28px; font-weight: 700">pulo</div>
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #6b6b6b">
+<span>@baptixta • gamedev • criatividade</span>
+</div>
+</div>
+<script>(function(){var b=document.body;function f(){var s=Math.min(innerWidth/1080,innerHeight/1350);b.style.transform='scale('+s+')'}addEventListener('resize',f);f()})()</script>
+</body>
+</html>

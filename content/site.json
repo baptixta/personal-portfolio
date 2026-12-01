@@ -111,6 +111,10 @@
           "page": "guia-game-designer"
         },
         {
+          "label": "zines",
+          "page": "zines"
+        },
+        {
           "label": "Game Design Experience ↗",
           "url": "https://csjdigital.com.br/pv-gdx/"
         },
@@ -173,7 +177,8 @@
     "services": "content/services.json",
     "guia-game-designer": "guia/guia.json",
     "media-kit": "content/media-kit.json",
-    "newsletter": "content/newsletter/index.json"
+    "newsletter": "content/newsletter/index.json",
+    "zines": "content/zines.json"
   },
   "ui": {
     "resp": {

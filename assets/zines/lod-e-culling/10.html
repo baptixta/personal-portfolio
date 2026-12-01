@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PVS e portais</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700;1,800&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#111111}
+a{color:#ff5a7a}a:hover{color:#ff2b58}
+
+</style>
+<style>html,body{margin:0;padding:0;overflow:hidden}body{width:1080px;height:1350px;transform-origin:0 0}</style>
+</head>
+<body>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px 96px; display: flex; flex-direction: column; gap: 32px; background: #111111; color: #f5f5f5; font-family: 'Archivo', system-ui, sans-serif; overflow: hidden">
+<div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3">
+<span>otimização em jogos</span>
+<span>10/13</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px; min-height: 0">
+<p style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; color: #a3a3a3">culling · ambientes fechados</p>
+<h2 style="margin: 0; font-size: 68px; line-height: 76px; font-weight: 800; letter-spacing: -0.02em">PVS: <span style="color: #ff2b58">salas que você nem tem como ver</span>.</h2>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<img src="m/b457ed96a5d8dd6c68cb0aec1253338c.gif" alt="animação de seis salas vistas de cima: com a câmera na sala R1, só R1, R2 e R4 são desenhadas e as outras três ficam apagadas" style="width: 888px; height: 440px; object-fit: cover; display: block; border-radius: 24px">
+<span style="font-size: 22px; line-height: 28px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3">animação: krupitskas.com</span>
+</div>
+<p style="margin: 0; font-size: 26px; line-height: 36px; font-weight: 400; color: #d9d9d9"><b style="color: #ffffff">PVS</b> (Potentially Visible Set): ainda no editor, o jogo calcula quais salas conseguem ver quais. durante o jogo é só consultar uma tabela: da R1 dá pra ver R2 e R4, então o resto nem entra. ficou famoso com <b style="color: #ffffff">Quake</b>.</p>
+<p style="margin: 0; font-size: 24px; line-height: 33px; font-weight: 400; color: #a3a3a3"><b style="color: #ffffff">portal culling</b> faz parecido em tempo real, olhando através de portas e janelas. ótimo pra jogos de corredor em primeira pessoa.</p>
+</div>
+<div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3">
+<span style="display: flex; align-items: center; gap: 14px"><img src="m/1316a293051213aacf832cd794c99387.svg" alt="logo Baptixta" style="width: 37px; height: 36px; display: block; flex-shrink: 0"><span>@baptixta • gamedev • criatividade</span></span>
+</div>
+</div>
+<script>(function(){var b=document.body;function f(){var s=Math.min(innerWidth/1080,innerHeight/1350);b.style.transform='scale('+s+')'}addEventListener('resize',f);f()})()</script>
+</body>
+</html>

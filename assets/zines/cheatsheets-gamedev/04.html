@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>as 7 áreas</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700;1,800&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#111111}
+a{color:#ff5a7a}a:hover{color:#ff2b58}
+.bar{transform-origin:0 50%;animation:grow 7s cubic-bezier(.34,1.3,.64,1) infinite}
+@keyframes grow{0%{transform:scaleX(0)}16%,86%{transform:scaleX(1)}94%,100%{transform:scaleX(0)}}
+.pop{display:inline-block;animation:pop 7s ease-out infinite}
+@keyframes pop{0%,10%{transform:scale(.6);opacity:0}16%{transform:scale(1.25);opacity:1}22%,86%{transform:scale(1);opacity:1}94%,100%{transform:scale(.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.bar,.pop{animation:none}}
+</style>
+<style>html,body{margin:0;padding:0;overflow:hidden}body{width:1080px;height:1350px;transform-origin:0 0}</style>
+</head>
+<body>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px 96px; display: flex; flex-direction: column; gap: 36px; background: #111111; color: #f5f5f5; font-family: 'Archivo', system-ui, sans-serif; overflow: hidden">
+<div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3">
+<span>gamedev</span>
+<span>4/5</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 36px; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; color: #a3a3a3">o que tem dentro</p>
+<h2 style="margin: 0; font-size: 70px; line-height: 80px; font-weight: 800; letter-spacing: -0.02em">7 áreas, do <span style="color: #ff2b58">conceito ao liveops</span>.</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px">
+<span style="display: flex; align-items: baseline; gap: 16px; min-width: 0"><span style="font-size: 32px; line-height: 38px; font-weight: 800; white-space: nowrap">game design</span><span style="font-size: 22px; line-height: 28px; font-weight: 500; color: #a3a3a3">mecânicas, loops e progressão</span></span>
+<span class="pop" style="animation-delay: 0.00s; font-size: 32px; line-height: 38px; font-weight: 800; color: #ffd23f">~26</span>
+</div>
+<div style="height: 10px; border-radius: 5px; background: #242424"><div class="bar" style="animation-delay: 0.00s; width: 100%; height: 10px; border-radius: 5px; background: #ffd23f"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px">
+<span style="display: flex; align-items: baseline; gap: 16px; min-width: 0"><span style="font-size: 32px; line-height: 38px; font-weight: 800; white-space: nowrap">liveops</span><span style="font-size: 22px; line-height: 28px; font-weight: 500; color: #a3a3a3">eventos, temporadas e retenção</span></span>
+<span class="pop" style="animation-delay: 0.15s; font-size: 32px; line-height: 38px; font-weight: 800; color: #ff8fc8">~22</span>
+</div>
+<div style="height: 10px; border-radius: 5px; background: #242424"><div class="bar" style="animation-delay: 0.15s; width: 85%; height: 10px; border-radius: 5px; background: #ff8fc8"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px">
+<span style="display: flex; align-items: baseline; gap: 16px; min-width: 0"><span style="font-size: 32px; line-height: 38px; font-weight: 800; white-space: nowrap">game production</span><span style="font-size: 22px; line-height: 28px; font-weight: 500; color: #a3a3a3">processo, do conceito ao lançamento</span></span>
+<span class="pop" style="animation-delay: 0.30s; font-size: 32px; line-height: 38px; font-weight: 800; color: #ff5a7a">~21</span>
+</div>
+<div style="height: 10px; border-radius: 5px; background: #242424"><div class="bar" style="animation-delay: 0.30s; width: 81%; height: 10px; border-radius: 5px; background: #ff5a7a"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px">
+<span style="display: flex; align-items: baseline; gap: 16px; min-width: 0"><span style="font-size: 32px; line-height: 38px; font-weight: 800; white-space: nowrap">market research</span><span style="font-size: 22px; line-height: 28px; font-weight: 500; color: #a3a3a3">gêneros, público e concorrência</span></span>
+<span class="pop" style="animation-delay: 0.45s; font-size: 32px; line-height: 38px; font-weight: 800; color: #ffae7a">~19</span>
+</div>
+<div style="height: 10px; border-radius: 5px; background: #242424"><div class="bar" style="animation-delay: 0.45s; width: 73%; height: 10px; border-radius: 5px; background: #ffae7a"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px">
+<span style="display: flex; align-items: baseline; gap: 16px; min-width: 0"><span style="font-size: 32px; line-height: 38px; font-weight: 800; white-space: nowrap">breakdowns</span><span style="font-size: 22px; line-height: 28px; font-weight: 500; color: #a3a3a3">jogos de sucesso destrinchados</span></span>
+<span class="pop" style="animation-delay: 0.60s; font-size: 32px; line-height: 38px; font-weight: 800; color: #a9b4ff">~15</span>
+</div>
+<div style="height: 10px; border-radius: 5px; background: #242424"><div class="bar" style="animation-delay: 0.60s; width: 58%; height: 10px; border-radius: 5px; background: #a9b4ff"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px">
+<span style="display: flex; align-items: baseline; gap: 16px; min-width: 0"><span style="font-size: 32px; line-height: 38px; font-weight: 800; white-space: nowrap">monetização</span><span style="font-size: 22px; line-height: 28px; font-weight: 500; color: #a3a3a3">modelos, loja e economia</span></span>
+<span class="pop" style="animation-delay: 0.75s; font-size: 32px; line-height: 38px; font-weight: 800; color: #7ee0a0">~8</span>
+</div>
+<div style="height: 10px; border-radius: 5px; background: #242424"><div class="bar" style="animation-delay: 0.75s; width: 31%; height: 10px; border-radius: 5px; background: #7ee0a0"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px">
+<span style="display: flex; align-items: baseline; gap: 16px; min-width: 0"><span style="font-size: 32px; line-height: 38px; font-weight: 800; white-space: nowrap">recursos e ferramentas</span><span style="font-size: 22px; line-height: 28px; font-weight: 500; color: #a3a3a3">links e ferramentas pro dia a dia</span></span>
+<span class="pop" style="animation-delay: 0.90s; font-size: 32px; line-height: 38px; font-weight: 800; color: #8fd8ff">~8</span>
+</div>
+<div style="height: 10px; border-radius: 5px; background: #242424"><div class="bar" style="animation-delay: 0.90s; width: 31%; height: 10px; border-radius: 5px; background: #8fd8ff"></div></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 500; color: #a3a3a3">contagem aproximada de folhas por área.</p>
+</div>
+<div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3">
+<span style="display: flex; align-items: center; gap: 14px"><img src="m/7646d14a4bca23afa5914a800b546060.svg" alt="logo Baptixta" style="width: 37px; height: 36px; display: block; flex-shrink: 0"><span>@baptixta • gamedev • criatividade</span></span>
+<span style="font-size: 22px">cheatsheets: Anton Slashcev</span>
+</div>
+</div>
+<script>(function(){var b=document.body;function f(){var s=Math.min(innerWidth/1080,innerHeight/1350);b.style.transform='scale('+s+')'}addEventListener('resize',f);f()})()</script>
+</body>
+</html>

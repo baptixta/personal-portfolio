@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>truque 5 — reação em cadeia</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#d10f3c}a:hover{color:#ff2b58}
+.hero{animation:hero 5s infinite}
+@keyframes hero{
+0%{transform:translateX(0);animation-timing-function:ease-out}
+10%{transform:translateX(-26px)}
+14%{transform:translateX(-26px);animation-timing-function:cubic-bezier(.6,0,1,.6)}
+16%{transform:translateX(100px)}
+26%,33%{transform:translateX(96px)}
+36%{transform:translateX(90px)}
+60%{transform:translateX(90px);animation-timing-function:ease-in-out}
+74%,100%{transform:translateX(0)}
+}
+.enemy{transform-origin:50% 100%;animation:enemy 5s infinite}
+@keyframes enemy{
+0%,15.9%{transform:translateX(0) rotate(0deg);background:#5c5c5c}
+16%{transform:translateX(0) rotate(0deg);background:#ffffff}
+19%{transform:translateX(30px) rotate(6deg);background:#ffffff}
+26%,33%{transform:translateX(40px) rotate(9deg);background:#ffffff}
+36%{transform:translateX(54px) rotate(-3deg);background:#5c5c5c}
+40%{transform:translateX(50px) rotate(0deg)}
+60%{transform:translateX(50px) rotate(0deg);animation-timing-function:ease-in-out}
+74%,100%{transform:translateX(0) rotate(0deg);background:#5c5c5c}
+}
+.spk{animation:spk 5s infinite}
+@keyframes spk{
+0%,15.9%{opacity:0;transform:rotate(var(--a)) translateY(-10px) scaleY(.4)}
+16%{opacity:1;transform:rotate(var(--a)) translateY(-18px) scaleY(1)}
+26%,33%{opacity:1;transform:rotate(var(--a)) translateY(-52px) scaleY(.7)}
+42%,100%{opacity:0;transform:rotate(var(--a)) translateY(-80px) scaleY(.3)}
+}
+.shake{animation:shake 5s infinite}
+@keyframes shake{
+0%,21.9%{transform:translate(0,0)}
+22%{transform:translate(-10px,6px)}
+23.5%{transform:translate(9px,-7px)}
+25%,33%{transform:translate(-7px,5px)}
+34.5%{transform:translate(5px,-3px)}
+36%{transform:translate(-3px,2px)}
+38%,100%{transform:translate(0,0)}
+}
+.freeze{animation:freeze 5s infinite}
+@keyframes freeze{
+0%,25.9%{opacity:0}
+26%,33%{opacity:1}
+33.1%,100%{opacity:0}
+}
+.snd1{animation:snd1 5s infinite}
+@keyframes snd1{
+0%,33.9%{opacity:0;transform:scale(.3)}
+34%{opacity:1;transform:scale(.3)}
+48%,100%{opacity:0;transform:scale(2.6)}
+}
+.snd2{animation:snd2 5s infinite}
+@keyframes snd2{
+0%,37.9%{opacity:0;transform:scale(.3)}
+38%{opacity:1;transform:scale(.3)}
+52%,100%{opacity:0;transform:scale(3.2)}
+}
+.frag{animation:frag 5s infinite}
+@keyframes frag{
+0%,37.9%{opacity:0;transform:translate(0,0) rotate(0deg)}
+38%{opacity:1;transform:translate(0,0) rotate(0deg)}
+50%,100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(220deg)}
+}
+.chk1{animation:chk1 5s infinite}
+@keyframes chk1{0%,15.9%{transform:scale(0)}16%{transform:scale(1.35)}18%{transform:scale(.9)}20%{transform:scale(1)}88%{transform:scale(1)}93%,100%{transform:scale(0)}}
+.chk2{animation:chk2 5s infinite}
+@keyframes chk2{0%,18.9%{transform:scale(0)}19%{transform:scale(1.35)}21%{transform:scale(.9)}23%{transform:scale(1)}88%{transform:scale(1)}93%,100%{transform:scale(0)}}
+.chk3{animation:chk3 5s infinite}
+@keyframes chk3{0%,21.9%{transform:scale(0)}22%{transform:scale(1.35)}24%{transform:scale(.9)}26%{transform:scale(1)}88%{transform:scale(1)}93%,100%{transform:scale(0)}}
+.chk4{animation:chk4 5s infinite}
+@keyframes chk4{0%,25.9%{transform:scale(0)}26%{transform:scale(1.35)}28%{transform:scale(.9)}30%{transform:scale(1)}88%{transform:scale(1)}93%,100%{transform:scale(0)}}
+.chk5{animation:chk5 5s infinite}
+@keyframes chk5{0%,33.9%{transform:scale(0)}34%{transform:scale(1.35)}36%{transform:scale(.9)}38%{transform:scale(1)}88%{transform:scale(1)}93%,100%{transform:scale(0)}}
+.txt1{display:inline-block;animation:txt1 5s infinite}
+@keyframes txt1{0%,15.9%{color:#6b6b6b;transform:translateX(0)}16%{color:#111111;transform:translateX(10px)}20%{transform:translateX(0)}88%{color:#111111}93%,100%{color:#6b6b6b;transform:translateX(0)}}
+.txt2{display:inline-block;animation:txt2 5s infinite}
+@keyframes txt2{0%,18.9%{color:#6b6b6b;transform:translateX(0)}19%{color:#111111;transform:translateX(10px)}23%{transform:translateX(0)}88%{color:#111111}93%,100%{color:#6b6b6b;transform:translateX(0)}}
+.txt3{display:inline-block;animation:txt3 5s infinite}
+@keyframes txt3{0%,21.9%{color:#6b6b6b;transform:translateX(0)}22%{color:#111111;transform:translateX(10px)}26%{transform:translateX(0)}88%{color:#111111}93%,100%{color:#6b6b6b;transform:translateX(0)}}
+.txt4{display:inline-block;animation:txt4 5s infinite}
+@keyframes txt4{0%,25.9%{color:#6b6b6b;transform:translateX(0)}26%{color:#111111;transform:translateX(10px)}30%{transform:translateX(0)}88%{color:#111111}93%,100%{color:#6b6b6b;transform:translateX(0)}}
+.txt5{display:inline-block;animation:txt5 5s infinite}
+@keyframes txt5{0%,33.9%{color:#6b6b6b;transform:translateX(0)}34%{color:#111111;transform:translateX(10px)}38%{transform:translateX(0)}88%{color:#111111}93%,100%{color:#6b6b6b;transform:translateX(0)}}
+.lin1{animation:lin1 5s infinite}
+@keyframes lin1{0%,18.9%{background:#e3e3e3}19%,88%{background:#111111}93%,100%{background:#e3e3e3}}
+.lin2{animation:lin2 5s infinite}
+@keyframes lin2{0%,21.9%{background:#e3e3e3}22%,88%{background:#111111}93%,100%{background:#e3e3e3}}
+.lin3{animation:lin3 5s infinite}
+@keyframes lin3{0%,25.9%{background:#e3e3e3}26%,88%{background:#111111}93%,100%{background:#e3e3e3}}
+.lin4{animation:lin4 5s infinite}
+@keyframes lin4{0%,33.9%{background:#e3e3e3}34%,88%{background:#111111}93%,100%{background:#e3e3e3}}
+</style>
+<style>html,body{margin:0;padding:0;overflow:hidden}body{width:1080px;height:1350px;transform-origin:0 0}</style>
+</head>
+<body>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px 96px; display: flex; flex-direction: column; gap: 48px; background: #f5f5f5; color: #111111; font-family: 'Archivo', system-ui, sans-serif; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #6b6b6b">
+<span>game juice</span>
+<span>7/10</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 44px; line-height: 48px; font-weight: 800; color: #ff2b58">05</span>
+<h2 style="margin: 0; font-size: 76px; line-height: 80px; font-weight: 800; letter-spacing: -0.02em">uma ação, várias reações</h2>
+<p style="margin: 8px 0 0; font-size: 36px; line-height: 50px; font-weight: 400">uma ação principal dispara uma cadeia de efeitos menores <i>(cada um com seu som)</i>.</p>
+</div>
+<div style="flex: 1; background: #ffffff; border-radius: 24px; padding: 36px 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 28px">
+<div class="shake" aria-hidden="true" style="position: relative; height: 190px; border-radius: 16px; background: #1a1a1a; overflow: hidden; flex-shrink: 0">
+<div style="position: absolute; left: 24px; right: 24px; bottom: 32px; height: 3px; background: #3a3a3a"></div>
+<div class="enemy" style="position: absolute; left: 414px; bottom: 35px; width: 64px; height: 84px; border-radius: 10px; background: #5c5c5c"></div>
+<div class="hero" style="position: absolute; left: 250px; bottom: 35px; width: 64px; height: 84px; border-radius: 10px; background: #ff2b58"></div>
+<div class="snd1" style="position: absolute; left: 384px; top: 75px; width: 60px; height: 60px; border-radius: 50%; border: 3px solid #ff2b58; box-sizing: border-box"></div>
+<div class="snd2" style="position: absolute; left: 384px; top: 75px; width: 60px; height: 60px; border-radius: 50%; border: 3px solid #ededed; box-sizing: border-box"></div>
+<div style="position: absolute; left: 414px; top: 105px; width: 0; height: 0">
+<div class="spk" style="--a: 0deg; position: absolute; left: -3px; top: -11px; width: 6px; height: 22px; border-radius: 3px; background: #ffffff"></div>
+<div class="spk" style="--a: 45deg; position: absolute; left: -3px; top: -11px; width: 6px; height: 22px; border-radius: 3px; background: #ffd23f"></div>
+<div class="spk" style="--a: 90deg; position: absolute; left: -3px; top: -11px; width: 6px; height: 22px; border-radius: 3px; background: #ffffff"></div>
+<div class="spk" style="--a: 135deg; position: absolute; left: -3px; top: -11px; width: 6px; height: 22px; border-radius: 3px; background: #ffd23f"></div>
+<div class="spk" style="--a: 180deg; position: absolute; left: -3px; top: -11px; width: 6px; height: 22px; border-radius: 3px; background: #ffffff"></div>
+<div class="spk" style="--a: 225deg; position: absolute; left: -3px; top: -11px; width: 6px; height: 22px; border-radius: 3px; background: #ffd23f"></div>
+<div class="spk" style="--a: 270deg; position: absolute; left: -3px; top: -11px; width: 6px; height: 22px; border-radius: 3px; background: #ffffff"></div>
+<div class="spk" style="--a: 315deg; position: absolute; left: -3px; top: -11px; width: 6px; height: 22px; border-radius: 3px; background: #ffd23f"></div>
+<div class="frag" style="--x: 70px; --y: -60px; position: absolute; left: 40px; top: -10px; width: 10px; height: 10px; background: #5c5c5c"></div>
+<div class="frag" style="--x: 110px; --y: -20px; position: absolute; left: 40px; top: 10px; width: 8px; height: 8px; background: #8a8a8a"></div>
+<div class="frag" style="--x: 90px; --y: 30px; position: absolute; left: 40px; top: 20px; width: 12px; height: 12px; background: #5c5c5c"></div>
+<div class="frag" style="--x: 60px; --y: -90px; position: absolute; left: 40px; top: -20px; width: 8px; height: 8px; background: #8a8a8a"></div>
+</div>
+<div class="freeze" style="position: absolute; inset: 0; border-radius: 16px; border: 5px solid #ffffff; box-sizing: border-box"></div>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 28px">
+<div style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 4px solid #111111; box-sizing: border-box; flex-shrink: 0">
+<div class="chk1" style="position: absolute; left: -4px; top: -4px; width: 44px; height: 44px; border-radius: 50%; background: #ff2b58; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</div>
+</div>
+<span class="txt1" style="font-size: 32px; line-height: 42px; font-weight: 400">o golpe <b>acerta</b></span>
+</div>
+<div class="lin1" style="width: 3px; height: 14px; margin-left: 20px; background: #e3e3e3"></div>
+<div style="display: flex; align-items: center; gap: 28px">
+<div style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 4px solid #111111; box-sizing: border-box; flex-shrink: 0">
+<div class="chk2" style="position: absolute; left: -4px; top: -4px; width: 44px; height: 44px; border-radius: 50%; background: #ff2b58; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</div>
+</div>
+<span class="txt2" style="font-size: 30px; line-height: 40px; font-weight: 400"><b>faíscas</b><strong style="font-weight: 800">:</strong> saem de onde aconteceu o impacto</span>
+</div>
+<div class="lin2" style="width: 3px; height: 14px; margin-left: 20px; background: #e3e3e3"></div>
+<div style="display: flex; align-items: center; gap: 28px">
+<div style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 4px solid #111111; box-sizing: border-box; flex-shrink: 0">
+<div class="chk3" style="position: absolute; left: -4px; top: -4px; width: 44px; height: 44px; border-radius: 50%; background: #ff2b58; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</div>
+</div>
+<span class="txt3" style="font-size: 32px; line-height: 42px; font-weight: 800"><span style="font-weight: normal">a tela </span>treme</span>
+</div>
+<div class="lin3" style="width: 3px; height: 14px; margin-left: 20px; background: #e3e3e3"></div>
+<div style="display: flex; align-items: center; gap: 28px">
+<div style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 4px solid #111111; box-sizing: border-box; flex-shrink: 0">
+<div class="chk4" style="position: absolute; left: -4px; top: -4px; width: 44px; height: 44px; border-radius: 50%; background: #ff2b58; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</div>
+</div>
+<span class="txt4" style="font-size: 30px; line-height: 40px; font-weight: 400"><b>hit stop</b><strong style="font-weight: 800">:</strong> trava momentaneamente pra dar impacto</span>
+</div>
+<div class="lin4" style="width: 3px; height: 14px; margin-left: 20px; background: #e3e3e3"></div>
+<div style="display: flex; align-items: center; gap: 28px">
+<div style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 4px solid #111111; box-sizing: border-box; flex-shrink: 0">
+<div class="chk5" style="position: absolute; left: -4px; top: -4px; width: 44px; height: 44px; border-radius: 50%; background: #ff2b58; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</div>
+</div>
+<span class="txt5" style="font-size: 30px; line-height: 40px; font-weight: 400"><b>som em camadas</b><strong style="font-weight: 800">:</strong> impacto + estilhaços</span>
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #6b6b6b">
+<span>@baptixta • gamedev • criatividade</span>
+</div>
+</div>
+<script>(function(){var b=document.body;function f(){var s=Math.min(innerWidth/1080,innerHeight/1350);b.style.transform='scale('+s+')'}addEventListener('resize',f);f()})()</script>
+</body>
+</html>

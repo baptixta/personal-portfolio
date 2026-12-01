@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>cuidado com o exagero</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#d10f3c}a:hover{color:#ff2b58}
+/* 1 · falta de clareza */
+.cshake{animation:cshake .24s infinite}
+@keyframes cshake{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,3px)}50%{transform:translate(3px,-4px)}75%{transform:translate(-3px,-2px)}}
+.chaos{animation:chaos .6s infinite}
+@keyframes chaos{0%{opacity:1;transform:scale(0) rotate(0deg)}50%{opacity:1;transform:scale(1.5) rotate(90deg)}100%{opacity:0;transform:scale(.2) rotate(180deg)}}
+.cflash{animation:cflash .7s infinite}
+@keyframes cflash{0%,30%,100%{opacity:0}10%{opacity:.35}}
+.lost{animation:lost 2.4s ease-in-out infinite alternate}
+@keyframes lost{0%{transform:translate(0,0)}100%{transform:translate(120px,-30px)}}
+/* 2 · controles escorregadios */
+.key{animation:key 3s infinite}
+@keyframes key{0%,4.9%{background:#3a3a3a}5%,20%{background:#ff2b58}21%,100%{background:#3a3a3a}}
+.slip{animation:slip 3s infinite}
+@keyframes slip{
+0%,25%{transform:translateX(0);opacity:1;animation-timing-function:cubic-bezier(.5,0,.3,1)}
+62%{transform:translateX(250px)}
+80%,92%{transform:translateX(225px);opacity:1}
+96%{transform:translateX(225px);opacity:0}
+97%{transform:translateX(0);opacity:0}
+100%{transform:translateX(0);opacity:1}
+}
+.skid{animation:skid 3s infinite}
+@keyframes skid{0%,40%{opacity:0}50%,70%{opacity:.6}85%,100%{opacity:0}}
+/* 3 · proporcionalidade */
+.walk{animation:walk 3s infinite}
+@keyframes walk{0%{transform:translateX(0)}30%,90%{transform:translateX(120px)}100%{transform:translateX(0)}}
+.coin{animation:coin 3s infinite}
+@keyframes coin{0%,29.9%{opacity:1;transform:scale(1)}30%,100%{opacity:0;transform:scale(0)}}
+.boom{animation:boom 3s infinite}
+@keyframes boom{0%,29.9%{opacity:0;transform:scale(.2)}30%{opacity:1;transform:scale(.2)}50%,100%{opacity:0;transform:scale(5)}}
+.bpart{animation:bpart 3s infinite}
+@keyframes bpart{0%,29.9%{opacity:0;transform:rotate(var(--a)) translateY(0)}30%{opacity:1;transform:rotate(var(--a)) translateY(-10px)}55%,100%{opacity:0;transform:rotate(var(--a)) translateY(-200px)}}
+.bflash{animation:bflash 3s infinite}
+@keyframes bflash{0%,29.9%{opacity:0}30%{opacity:.8}40%,100%{opacity:0}}
+.bshake{animation:bshake 3s infinite}
+@keyframes bshake{0%,29.9%{transform:translate(0,0)}31%{transform:translate(-14px,9px)}33%{transform:translate(13px,-11px)}35%{transform:translate(-11px,8px)}37%{transform:translate(9px,-7px)}39%{transform:translate(-6px,5px)}41%{transform:translate(4px,-3px)}44%,100%{transform:translate(0,0)}}
+/* 4 · acessibilidade */
+.aflash{animation:aflash 4s infinite}
+@keyframes aflash{0%,4%,10%,16%,22%,28%,34%,40%,46%,100%{opacity:0;background:#ffffff}2%,14%,26%,38%{opacity:.6;background:#ffffff}8%,20%,32%,44%{opacity:.5;background:#ff2b58}}
+.ashake{animation:ashake 4s infinite}
+@keyframes ashake{0%{transform:translate(0,0)}3%{transform:translate(-9px,6px)}6%{transform:translate(8px,-7px)}9%{transform:translate(-7px,5px)}12%{transform:translate(9px,-4px)}15%{transform:translate(-8px,7px)}18%{transform:translate(6px,-8px)}21%{transform:translate(-9px,4px)}24%{transform:translate(7px,-6px)}27%{transform:translate(-6px,8px)}30%{transform:translate(9px,-5px)}33%{transform:translate(-8px,6px)}36%{transform:translate(7px,-7px)}39%{transform:translate(-7px,4px)}42%{transform:translate(6px,-5px)}45%{transform:translate(-4px,3px)}48%,100%{transform:translate(0,0)}}
+.tgl{animation:tgl 4s infinite}
+@keyframes tgl{0%,49.9%{background:#5c5c5c}50%,96%{background:#ff2b58}100%{background:#5c5c5c}}
+.knob{animation:knob 4s infinite}
+@keyframes knob{0%,49.9%{transform:translateX(0)}52%,96%{transform:translateX(24px)}100%{transform:translateX(0)}}
+.idle{animation:idle 1.6s ease-in-out infinite alternate}
+@keyframes idle{0%{transform:translateY(0)}100%{transform:translateY(-6px)}}
+</style>
+<style>html,body{margin:0;padding:0;overflow:hidden}body{width:1080px;height:1350px;transform-origin:0 0}</style>
+</head>
+<body>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px 96px; display: flex; flex-direction: column; gap: 44px; background: #f5f5f5; color: #111111; font-family: 'Archivo', system-ui, sans-serif; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #6b6b6b">
+<span>game juice</span>
+<span>8/10</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; color: #6b6b6b">tem um porém:</p>
+<h2 style="margin: 0; font-size: 80px; line-height: 84px; font-weight: 800; letter-spacing: -0.02em">suco demais <span style="color: #ff2b58">estraga</span> o jogo.</h2>
+</div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 24px">
+
+<div style="background: #ffffff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div class="cshake" aria-hidden="true" style="position: relative; height: 180px; flex-shrink: 0; border-radius: 14px; background: #1a1a1a; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; bottom: 30px; height: 3px; background: #3a3a3a"></div>
+<div class="lost" style="position: absolute; left: 90px; bottom: 33px; width: 30px; height: 30px; border-radius: 6px; background: #ff2b58"></div>
+<div class="chaos" style="position: absolute; left: 40px; top: 30px; width: 22px; height: 22px; border-radius: 50%; background: #ff2b58"></div>
+<div class="chaos" style="animation-delay: -.1s; position: absolute; left: 110px; top: 60px; width: 28px; height: 28px; border-radius: 4px; background: #ffffff"></div>
+<div class="chaos" style="animation-delay: -.2s; position: absolute; left: 170px; top: 20px; width: 18px; height: 18px; border-radius: 50%; background: #ffd23f"></div>
+<div class="chaos" style="animation-delay: -.3s; position: absolute; left: 230px; top: 90px; width: 30px; height: 30px; border-radius: 4px; background: #ff2b58"></div>
+<div class="chaos" style="animation-delay: -.4s; position: absolute; left: 300px; top: 40px; width: 24px; height: 24px; border-radius: 50%; background: #ffffff"></div>
+<div class="chaos" style="animation-delay: -.5s; position: absolute; left: 330px; top: 110px; width: 20px; height: 20px; border-radius: 4px; background: #ffd23f"></div>
+<div class="chaos" style="animation-delay: -.15s; position: absolute; left: 70px; top: 110px; width: 26px; height: 26px; border-radius: 4px; background: #ffd23f"></div>
+<div class="chaos" style="animation-delay: -.35s; position: absolute; left: 150px; top: 120px; width: 22px; height: 22px; border-radius: 50%; background: #ff2b58"></div>
+<div class="chaos" style="animation-delay: -.25s; position: absolute; left: 260px; top: 20px; width: 26px; height: 26px; border-radius: 50%; background: #ff2b58"></div>
+<div class="chaos" style="animation-delay: -.45s; position: absolute; left: 200px; top: 70px; width: 20px; height: 20px; border-radius: 4px; background: #ffffff"></div>
+<div class="chaos" style="animation-delay: -.05s; position: absolute; left: 20px; top: 80px; width: 18px; height: 18px; border-radius: 50%; background: #ffffff"></div>
+<div class="chaos" style="animation-delay: -.55s; position: absolute; left: 350px; top: 60px; width: 22px; height: 22px; border-radius: 4px; background: #ff2b58"></div>
+<div class="cflash" style="position: absolute; inset: 0; background: #ffffff"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 30px; line-height: 36px; font-weight: 700">falta de clareza</span>
+<span style="font-size: 24px; line-height: 32px; font-weight: 400; color: #6b6b6b">tanto efeito que o jogador some no meio da bagunça.</span>
+</div>
+</div>
+
+<div style="background: #ffffff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div aria-hidden="true" style="position: relative; height: 180px; flex-shrink: 0; border-radius: 14px; background: #1a1a1a; overflow: hidden">
+<div class="key" style="position: absolute; left: 20px; top: 20px; width: 44px; height: 44px; border-radius: 8px; background: #3a3a3a; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 30px; height: 3px; background: #a3d4ff"></div>
+<div style="position: absolute; left: 200px; bottom: 33px; width: 40px; height: 40px; border-radius: 8px; border: 3px dashed #5c5c5c; box-sizing: border-box"></div>
+<div class="slip" style="position: absolute; left: 40px; bottom: 33px; width: 40px; height: 40px">
+<div class="skid" style="position: absolute; right: 36px; bottom: 4px; width: 60px; height: 3px; border-radius: 2px; background: #a3d4ff"></div>
+<div class="skid" style="position: absolute; right: 36px; bottom: 16px; width: 40px; height: 3px; border-radius: 2px; background: #a3d4ff"></div>
+<div style="position: absolute; inset: 0; border-radius: 8px; background: #ff2b58"></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 30px; line-height: 36px; font-weight: 700">controle escorregadio</span><span style="font-size: 24px; line-height: 32px; font-weight: 400; color: rgb(107, 107, 107)">animação demais atrasa o input e o personagem pode passar do ponto.</span></div>
+</div>
+
+<div style="background: #ffffff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div class="bshake" aria-hidden="true" style="position: relative; height: 180px; flex-shrink: 0; border-radius: 14px; background: #1a1a1a; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; bottom: 30px; height: 3px; background: #3a3a3a"></div>
+<div class="coin" style="position: absolute; left: 196px; bottom: 40px; width: 24px; height: 24px; border-radius: 50%; background: #ffd23f"></div>
+<div class="walk" style="position: absolute; left: 60px; bottom: 33px; width: 36px; height: 36px; border-radius: 8px; background: #ff2b58"></div>
+<div class="boom" style="position: absolute; left: 178px; top: 88px; width: 60px; height: 60px; border-radius: 50%; border: 6px solid #ffd23f; box-sizing: border-box"></div>
+<div style="position: absolute; left: 208px; top: 118px; width: 0; height: 0">
+<div class="bpart" style="--a: 0deg; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #ffd23f"></div>
+<div class="bpart" style="--a: 30deg; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 3px; background: #ffffff"></div>
+<div class="bpart" style="--a: 60deg; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #ff2b58"></div>
+<div class="bpart" style="--a: 90deg; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 3px; background: #ffd23f"></div>
+<div class="bpart" style="--a: 120deg; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff"></div>
+<div class="bpart" style="--a: 150deg; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 3px; background: #ff2b58"></div>
+<div class="bpart" style="--a: 180deg; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #ffd23f"></div>
+<div class="bpart" style="--a: 210deg; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 3px; background: #ffffff"></div>
+<div class="bpart" style="--a: 240deg; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #ff2b58"></div>
+<div class="bpart" style="--a: 270deg; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 3px; background: #ffd23f"></div>
+<div class="bpart" style="--a: 300deg; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff"></div>
+<div class="bpart" style="--a: 330deg; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 3px; background: #ff2b58"></div>
+</div>
+<div class="bflash" style="position: absolute; inset: 0; background: #ffffff"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 30px; line-height: 36px; font-weight: 700">proporção na medida</span><span style="font-size: 24px; line-height: 32px; font-weight: 400; color: rgb(107, 107, 107)">pegar uma moeda não pode parecer uma explosão.</span></div>
+</div>
+
+<div style="background: #ffffff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div aria-hidden="true" style="position: relative; height: 180px; flex-shrink: 0; border-radius: 14px; background: #1a1a1a; overflow: hidden">
+<div class="ashake" style="position: absolute; inset: 0">
+<div style="position: absolute; left: 0; right: 0; bottom: 30px; height: 3px; background: #3a3a3a"></div>
+<div class="idle" style="position: absolute; left: 50%; bottom: 33px; width: 40px; height: 40px; margin-left: -20px; border-radius: 8px; background: #ff2b58"></div>
+</div>
+<div class="aflash" style="position: absolute; inset: 0"></div>
+<div style="position: absolute; right: 16px; top: 16px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: #242424">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ededed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
+<div class="tgl" style="position: relative; width: 52px; height: 28px; border-radius: 14px; background: #5c5c5c">
+<div class="knob" style="position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #ffffff"></div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 30px; line-height: 36px; font-weight: 700">acessibilidade</span><span style="font-size: 24px; line-height: 32px; font-weight: 400; color: rgb(107, 107, 107)">deixe o jogador reduzir o tremor de tela e os flashes <i>(pense nos outros)</i>.</span></div>
+</div>
+
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #6b6b6b">
+<span>@baptixta • gamedev • criatividade</span>
+</div>
+</div>
+<script>(function(){var b=document.body;function f(){var s=Math.min(innerWidth/1080,innerHeight/1350);b.style.transform='scale('+s+')'}addEventListener('resize',f);f()})()</script>
+</body>
+</html>
