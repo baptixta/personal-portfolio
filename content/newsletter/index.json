@@ -57,6 +57,38 @@
   },
   "posts": [
     {
+      "slug": "conhecendo-gamedevs-8-mariana-lima",
+      "title": "conhecendo gamedevs #8: Mariana Lima “Blue“",
+      "subtitle": "mais uma game designer que é referência pra mim.",
+      "date": "2026-11-18T11:08:29.351Z",
+      "cover": "https://substackcdn.com/image/fetch/$s_!7AqQ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F31b7b5a2-27af-4657-9eae-3dc2dbd24c11_1280x500.png",
+      "words": 1721
+    },
+    {
+      "slug": "coisas-que-eu-gosto",
+      "title": "coisas que eu gosto",
+      "subtitle": "inspirações e mais",
+      "date": "2026-11-13T11:08:31.320Z",
+      "cover": "https://substackcdn.com/image/fetch/$s_!ry5r!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc5ab2bb6-c5ca-4f17-9bc3-ef6031576d63_798x798.png",
+      "words": 292
+    },
+    {
+      "slug": "encontrando-jogos-e-amigos",
+      "title": "encontrando jogos e amigos",
+      "subtitle": "no fim é tudo sobre pessoas",
+      "date": "2026-11-06T11:08:28.610Z",
+      "cover": "https://substackcdn.com/image/fetch/$s_!dZqv!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1f1fbe20-5314-45d8-962d-becfe1ef68e4_1366x911.jpeg",
+      "words": 568
+    },
+    {
+      "slug": "conhecendo-gamedevs-7-sam-geraldini",
+      "title": "conhecendo gamedevs #7: Sam Geraldini",
+      "subtitle": "uma das minhas refs. em game design!",
+      "date": "2026-11-04T11:08:28.221Z",
+      "cover": "https://substackcdn.com/image/fetch/$s_!BHnS!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fccd6a3a6-f670-4e6c-9bb9-0edf3fb99fc0_699x1280.png",
+      "words": 1129
+    },
+    {
       "slug": "o-que-colocar-no-seu-portfolio",
       "title": "o que colocar no seu portfólio?",
       "subtitle": "um guia sem fórmulas mágicas",

@@ -134,10 +134,19 @@ function clean(html, post) {
 async function main() {
   fs.mkdirSync(POSTS, { recursive: true });
   const list = [];
-  for (let off = 0; ; off += 12) {
-    const page = await get(`${API}/archive?sort=new&limit=12&offset=${off}`);
-    if (!page.length) break;
-    list.push(...page);
+  // o arquivo agora pagina por cursor ({ posts, nextCursor }) e recusa offset=0 (dez/2026);
+  // se a resposta vier no formato antigo (lista simples), segue paginando por offset
+  for (let cursor = '', off = 0, n = 0; n < 200; n++) {
+    const q = cursor ? `&cursor=${encodeURIComponent(cursor)}` : off ? `&offset=${off}` : '';
+    const page = await get(`${API}/archive?sort=new&limit=12${q}`);
+    const items = Array.isArray(page) ? page : page.posts || [];
+    if (!items.length) break;
+    list.push(...items);
+    if (Array.isArray(page)) off += items.length;
+    else if (page.nextCursor) cursor = page.nextCursor;
+    else break;
+    // os posts são mais novos primeiro: depois do começo da newsletter não precisa ir mais longe
+    if (items[items.length - 1].post_date < DESDE) break;
     await sleep(400);
   }
   const posts = list.filter(p => p.audience === 'everyone' && p.type === 'newsletter' && p.post_date >= DESDE)
