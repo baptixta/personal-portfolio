@@ -2094,13 +2094,7 @@ a.kit-title:hover {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 34px 22px;
-  margin: 8px 0 20px
-}
-
-.sec h2.sub small {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted)
+  margin: 32px 0 40px
 }
 
 .zine {

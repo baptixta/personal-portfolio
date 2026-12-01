@@ -314,7 +314,7 @@ export function createRenderer(D, lang) {
   };
 
   /* ---------- zines: carrosséis do Instagram como livretos (páginas em assets/zines/<id>/NN.html) ---------- */
-  // cada zine: { id, pages, title, date?, instagram? } · a capa é assets/zines/<id>/capa.jpg
+  // { zines: [{ id, pages, title, date, instagram? }] } — uma grade só, da mais nova pra mais antiga · a capa é assets/zines/<id>/capa.jpg
   const zines = p => {
     const U = p.ui || {};
     const month = d => d ? day(d, { month: 'short', year: 'numeric' }) : '';
@@ -324,7 +324,7 @@ export function createRenderer(D, lang) {
     const L = k => esc(U[k]);
     return `<div class="page zines"><h1 class="back"><a href="${href()}" data-back>${arrow}<span>${rich(p.title)}</span></a></h1>
     ${p.intro ? `<p class="desc">${nl(p.intro)}</p>` : ''}
-    ${arr(p.shelf).map(g => `<section class="sec"><h2 class="sub">${rich(g.title)} <small>${arr(g.zines).length}</small></h2><ul class="z-grid">${arr(g.zines).map(zine).join('')}</ul></section>`).join('')}
+    <ul class="z-grid">${arr(p.zines).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).map(zine).join('')}</ul>
     <div class="zr" hidden role="dialog" aria-modal="true" aria-labelledby="zr-t" data-l-cover="${L('cover')}" data-l-back="${L('back')}" data-l-page="${L('page')}">
       <div class="zr-bar"><h2 id="zr-t"></h2><div class="zr-acts"><a class="zr-ig" target="_blank" rel="noopener" hidden>${rich(U.instagram)} ${ext}</a><button class="zr-close">${rich(U.close)}</button></div></div>
       <div class="zr-stage"><div class="zr-book" aria-live="polite"></div><span class="zr-hint">${rich(U.hint)}</span></div>
@@ -369,7 +369,7 @@ export function createRenderer(D, lang) {
     ${contact()}</div>`;
   };
 
-  const view = (key, p) => `<div class="view">${p ? (p.parent ? edition(p) : p.newsletter ? newsletter(p) : p.levels ? guia(p) : p.shelf ? zines(p) : page(p)) : home()}</div>`;
+  const view = (key, p) => `<div class="view">${p ? (p.parent ? edition(p) : p.newsletter ? newsletter(p) : p.levels ? guia(p) : Array.isArray(p.zines) ? zines(p) : page(p)) : home()}</div>`;
 
   /* ---------- SEO ---------- */
   const plain = x => String(t(x) ?? '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
