@@ -315,6 +315,15 @@ export function createRenderer(D, lang) {
 
   /* ---------- zines: carrosséis do Instagram como livretos (páginas em assets/zines/<id>/NN.html) ---------- */
   // { zines: [{ id, pages, title, date, instagram? }] } — uma grade só, da mais nova pra mais antiga · a capa é assets/zines/<id>/capa.jpg
+  // contagem automática (sai da própria lista): zines feitas, páginas e quantas já estão no Instagram
+  const zstats = p => {
+    const zs = arr(p.zines), U = p.ui || {};
+    return stats({ stats: [
+      { value: zs.length, note: U.count },
+      { value: zs.reduce((n, z) => n + (+z.pages || 0), 0), note: U.pagesTotal },
+      { value: zs.filter(z => z.instagram).length, note: U.posted }
+    ] });
+  };
   const zines = p => {
     const U = p.ui || {};
     const month = d => d ? day(d, { month: 'short', year: 'numeric' }) : '';
@@ -324,6 +333,7 @@ export function createRenderer(D, lang) {
     const L = k => esc(U[k]);
     return `<div class="page zines"><h1 class="back"><a href="${href()}" data-back>${arrow}<span>${rich(p.title)}</span></a></h1>
     ${p.intro ? `<p class="desc">${nl(p.intro)}</p>` : ''}
+    ${zstats(p)}
     <ul class="z-grid">${arr(p.zines).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).map(zine).join('')}</ul>
     <div class="zr" hidden role="dialog" aria-modal="true" aria-labelledby="zr-t" data-l-cover="${L('cover')}" data-l-back="${L('back')}" data-l-page="${L('page')}">
       <div class="zr-bar"><h2 id="zr-t"></h2><div class="zr-acts"><a class="zr-ig" target="_blank" rel="noopener" hidden>${rich(U.instagram)} ${ext}</a><button class="zr-close">${rich(U.close)}</button></div></div>
