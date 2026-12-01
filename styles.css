@@ -2424,3 +2424,9 @@ body.zr-open .ctrl {
     animation: none
   }
 }
+
+/* contagem das zines, entre o texto e a estante */
+.page.zines .stats {
+  margin: 28px 0 0;
+  max-width: 560px
+}

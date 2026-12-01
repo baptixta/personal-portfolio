@@ -44,6 +44,18 @@
     "hint": {
       "pt": "toque nas laterais, arraste ou use as setas",
       "en": "tap the sides, swipe or use the arrow keys"
+    },
+    "count": {
+      "pt": "zines feitas",
+      "en": "zines made"
+    },
+    "pagesTotal": {
+      "pt": "páginas no total",
+      "en": "pages in total"
+    },
+    "posted": {
+      "pt": "já no Instagram",
+      "en": "already on Instagram"
     }
   },
   "zines": [
