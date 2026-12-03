@@ -5,7 +5,28 @@
   --bg: #F5F5F5;
   --muted: #8a8a8a;
   --line: #d9d9d9;
-  --ph: #d9d9d9
+  --ph: #d9d9d9;
+  /* cursor do site: seta e mãozinha com cantos arredondados na cor de destaque */
+  --cur: url(/assets/cursor.svg) 6 3, auto;
+  --cur-p: url(/assets/cursor-pointer.svg) 12 3, pointer
+}
+
+html {
+  cursor: var(--cur)
+}
+
+a[href],
+button:not(:disabled),
+label[for],
+summary,
+select,
+[role="button"] {
+  cursor: var(--cur-p)
+}
+
+input:not([type="button"], [type="submit"], [type="checkbox"], [type="radio"], [type="range"]),
+textarea {
+  cursor: text
 }
 
 * {
@@ -105,7 +126,7 @@ img {
   background: none;
   border: 0;
   font-size: 26px;
-  cursor: pointer;
+  cursor: var(--cur-p);
   color: var(--text)
 }
 
@@ -220,7 +241,7 @@ h2.sub {
   width: var(--w);
   margin-left: calc(-.16 * var(--w));
   will-change: transform;
-  cursor: pointer;
+  cursor: var(--cur-p);
   -webkit-tap-highlight-color: transparent
 }
 
@@ -229,7 +250,7 @@ h2.sub {
 }
 
 .card.nolink {
-  cursor: default
+  cursor: var(--cur)
 }
 
 .card img {
@@ -449,7 +470,7 @@ h2 {
   border: 0;
   background: none;
   padding: 0;
-  cursor: pointer;
+  cursor: var(--cur-p);
   display: grid;
   place-items: center
 }
@@ -522,7 +543,7 @@ main {
   margin-bottom: 6px;
   font: 700 18px/1.2 'Archivo', sans-serif;
   color: var(--text);
-  cursor: pointer
+  cursor: var(--cur-p)
 }
 
 .grp .t svg {
@@ -591,7 +612,7 @@ main {
     padding: 0;
     font: 500 15px 'Archivo', sans-serif;
     color: var(--muted);
-    cursor: pointer
+    cursor: var(--cur-p)
   }
 
   .ctrl {
@@ -818,7 +839,7 @@ h2.sub {
   border-radius: 999px;
   padding: 7px 16px;
   font: 500 15px 'Archivo', sans-serif;
-  cursor: pointer;
+  cursor: var(--cur-p);
   transition: background .2s, color .2s
 }
 
@@ -854,7 +875,7 @@ h2.sub {
   gap: 12px;
   padding: 12px 0;
   font: 700 18px/1.2 'Archivo', sans-serif;
-  cursor: pointer;
+  cursor: var(--cur-p);
   transition: color .2s
 }
 
@@ -962,7 +983,7 @@ h2.sub {
   border-radius: 999px;
   padding: 5px 12px;
   font: 500 14px 'Archivo', sans-serif;
-  cursor: pointer;
+  cursor: var(--cur-p);
   transition: border-color .2s, color .2s, background .2s
 }
 
@@ -1003,7 +1024,7 @@ h2.sub {
   background: var(--card);
   border-radius: 12px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 2px 6px rgba(0, 0, 0, .08);
-  cursor: pointer;
+  cursor: var(--cur-p);
   transform: perspective(700px) translateY(var(--lift, 0)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform .25s ease-out, box-shadow .25s ease-out;
   animation: ficha-idle 6s ease-in-out infinite
@@ -1109,7 +1130,7 @@ h2.sub {
   gap: 9px;
   background: none;
   border: 0;
-  cursor: pointer;
+  cursor: var(--cur-p);
   font: italic 700 18px 'Archivo', sans-serif;
   color: var(--accent)
 }
@@ -1193,7 +1214,7 @@ h2.sub {
   margin-top: 14px;
   font: 500 14px 'Archivo', sans-serif;
   color: var(--muted);
-  cursor: pointer
+  cursor: var(--cur-p)
 }
 
 .tagbox summary::-webkit-details-marker {
@@ -1234,7 +1255,7 @@ h2.sub {
   gap: 12px;
   padding: 16px 0 14px;
   border-bottom: 1px solid var(--line);
-  cursor: pointer
+  cursor: var(--cur-p)
 }
 
 .nivel > details > summary::-webkit-details-marker {
@@ -1429,7 +1450,7 @@ h2.sub {
 .play {
   border: 0;
   padding: 0;
-  cursor: pointer;
+  cursor: var(--cur-p);
   background: #111
 }
 
@@ -2108,7 +2129,7 @@ a.kit-title:hover {
   color: inherit;
   font: inherit;
   text-align: left;
-  cursor: pointer
+  cursor: var(--cur-p)
 }
 
 /* capa por cima, folhas de papel por baixo; no hover a capa abre um pouco */
@@ -2227,7 +2248,7 @@ body.zr-open .ctrl {
   background: none;
   color: inherit;
   font: 700 14px/1 'Archivo', sans-serif;
-  cursor: pointer;
+  cursor: var(--cur-p);
   display: inline-flex;
   align-items: center;
   gap: 6px
@@ -2245,7 +2266,7 @@ body.zr-open .ctrl {
 
 .zr button:disabled {
   opacity: .3;
-  cursor: default
+  cursor: var(--cur)
 }
 
 .zr-stage {
@@ -2253,7 +2274,7 @@ body.zr-open .ctrl {
   overflow: hidden;
   perspective: 2400px;
   touch-action: pan-y;
-  cursor: pointer;
+  cursor: var(--cur-p);
   user-select: none
 }
 
