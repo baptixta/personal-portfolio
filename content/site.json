@@ -509,9 +509,26 @@
       "pt": "contato",
       "en": "contact"
     },
+    "headline": {
+      "pt": "precisa de um {roles} pro seu jogo?",
+      "en": "need a {roles} for your game?"
+    },
+    "roles": {
+      "pt": ["game designer", "consultor"],
+      "en": ["game designer", "consultant"]
+    },
     "text": {
-      "pt": "precisa de um game designer/consultor pro seu jogo? vamos conversar.\nescolha o lugar que você preferir e é só me mandar uma mensagem.",
-      "en": "need a game designer/consultant for your game? let's talk.\npick the place you prefer and just send me a message."
+      "pt": "vamos conversar. escolha o lugar que você preferir e é só me mandar uma mensagem.",
+      "en": "let's talk. pick the place you prefer and just send me a message."
+    },
+    "links": ["Email", "LinkedIn", "Instagram"],
+    "email": {
+      "pt": "mandar e-mail",
+      "en": "send an e-mail"
+    },
+    "top": {
+      "pt": "voltar ao topo",
+      "en": "back to top"
     }
   }
 }

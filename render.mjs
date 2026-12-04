@@ -72,7 +72,30 @@ export function createRenderer(D, lang) {
     }).join('')}</div>`;
   };
 
-  const contact = () => `<section class="sec"><h2>${rich(D.contact.title)}</h2><p>${nl(D.contact.text)}</p><div class="social big">${social()}</div></section>`;
+  // título do contato com palavra que troca sozinha: "{roles}" vira uma pilha de palavras (app.js anima).
+  // leitores de tela e buscadores leem a primeira; as outras ficam aria-hidden
+  const ctTitle = C => {
+    const h = String(t(C.headline || C.title)), roles = arr(t(C.roles));
+    if (!h.includes('{roles}') || !roles.length) return rich(h.replace('{roles}', roles[0] || ''));
+    const [a, b] = h.split('{roles}');
+    const words = roles.map((r, i) => `<span class="ct-role${i ? '' : ' is-on'}"${i ? ' aria-hidden="true"' : ''}>${esc(r)}</span>`).join('');
+    return `${esc(a)}<span class="ct-roles">${words}</span>${esc(b)}`;
+  };
+  // contato em bloco: e-mail como ação principal, redes como botões secundários, rodapé com nome e "voltar ao topo"
+  const contact = () => {
+    const C = D.contact, mail = site.social.find(s => /^mailto:/.test(s.url));
+    // quais redes aparecem no bloco (content/site.json → contact.links); sem a lista, todas
+    const shown = s => !C.links || C.links.includes(s.name);
+    const ext = s => `<a class="ct-btn" href="${esc(s.url)}" target="_blank" rel="me noopener"><i style="--i:url(${esc(u('assets/' + s.icon))})" aria-hidden="true"></i>${esc(s.name)} <span aria-hidden="true">↗</span></a>`;
+    const handle = (site.social.find(s => /instagram\.com/.test(s.url)) || {}).url;
+    return `<section class="sec contact" aria-labelledby="ct-t">
+      <p class="ct-eyebrow">${rich(C.title)}</p>
+      <h2 id="ct-t" class="ct-title">${ctTitle(C)}</h2>
+      ${C.text ? `<p class="ct-text">${nl(C.text)}</p>` : ''}
+      <div class="ct-actions">${mail ? `<a class="ct-btn ct-main" href="${esc(mail.url)}"><i style="--i:url(${esc(u('assets/' + mail.icon))})" aria-hidden="true"></i>${rich(C.email || mail.name)}</a>` : ''}${site.social.filter(s => s !== mail && shown(s)).map(ext).join('')}</div>
+      <div class="ct-foot"><span>${esc(fullName)}${handle ? ` · @${esc(handle.replace(/\/$/, '').split('/').pop())}` : ''}</span><button type="button" class="ct-top">${rich(C.top || '↑')} <span aria-hidden="true">↑</span></button></div>
+    </section>`;
+  };
   const arrow = '<svg viewBox="0 0 10 14" width="10" height="14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const chevron = '<svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -200,6 +223,10 @@ export function createRenderer(D, lang) {
 
   const shotsOf = (list, T) => arr(list).map((s, i) => `<a href="${esc(u(s))}" target="_blank" rel="noopener"><img src="${esc(u(s))}" alt="${T} — ${lang === 'pt' ? 'captura de tela' : 'screenshot'} ${i + 1}" loading="lazy"></a>`).join('');
 
+  // cartões da página de serviços: { features | plans: [{ title, text }] } (features ganham número)
+  const svcCards = (cls, list, num) => `<div class="${cls}">${arr(list).map((c, i) =>
+    `<article class="svc-card">${num ? `<span class="svc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>` : ''}<h3>${rich(c.title)}</h3><p>${nl(c.text)}</p></article>`).join('')}</div>`;
+
   const page = p => {
     const T = esc(p.title);
     const vid = id => id ? `<div class="video"><iframe src="${/^https?:/.test(id) ? esc(id) : 'https://www.youtube-nocookie.com/embed/' + esc(id)}" allowfullscreen loading="lazy" title="${T} — video"></iframe></div>` : '';
@@ -219,6 +246,10 @@ export function createRenderer(D, lang) {
       : b.tabs ? tabs(b.tabs)
       : b.embeds ? embeds(b.embeds)
       : b.posts ? posts(b.posts)
+      : b.features ? svcCards('svc-grid', b.features, true)
+      : b.plans ? svcCards('svc-plans', b.plans)
+      : b.steps ? `<div class="svc-steps" role="list">${b.steps.map((s, i) => `<div class="svc-step" role="listitem"><span class="svc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${rich(s.title)}</h3><p>${nl(s.text)}</p></div></div>`).join('')}</div>`
+      : b.note ? `<p class="svc-note">${nl(b.note)}</p>`
       : b.rows ? rows(b.rows)
       : b.links ? pills(b.links)
       : b.shots ? `<div class="shots">${shotsOf(b.shots, T)}</div>`

@@ -8,6 +8,171 @@ const store = {
 };
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+/* ---------- efeitos de rolagem ----------
+   1. o conteúdo central começa um pouco menor e cresce até o tamanho real nos primeiros pixels de rolagem
+   2. o texto corrido fica apagado e as palavras acendem conforme passam pela linha de leitura */
+const FX = { page: null, words: [], lines: [], raf: 0, ro: null, measured: false };
+const FX_MIN = .9;                 // escala do conteúdo no topo da página
+const FX_LINE = .62;  // linha de leitura (fração da altura da tela)
+const FX_BAND = .7;   // quanto se rola para uma palavra acender, em alturas de linha
+// todo texto de leitura: parágrafos, listas, títulos de seção e de bloco, itens de responsabilidades
+const FX_TEXT = ['p:not(figcaption p)', 'li', '.sec > h2', 'h3:not(.chart h3)', '.resp > span', '.resp > strong']
+  .map(s => '#main .page ' + s).join(', ');
+const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+
+// quebra o texto dos parágrafos em palavras (<span class="rw">), mantendo negrito, links etc.
+function fxSplit(el) {
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) if (walk.currentNode.nodeValue.trim()) nodes.push(walk.currentNode);
+  nodes.forEach(n => {
+    const frag = document.createDocumentFragment();
+    n.nodeValue.split(/(\s+)/).forEach(t => {
+      if (!t) return;
+      if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+      const s = document.createElement('span');
+      s.className = 'rw';
+      s.textContent = t;
+      frag.appendChild(s);
+    });
+    n.parentNode.replaceChild(frag, n);
+  });
+}
+// ponto de cada palavra na ordem de leitura: a linha dela + quanto ela anda para a direita na linha.
+// assim, ao rolar a altura de uma linha, as palavras dessa linha acendem uma a uma, da esquerda pra direita
+function fxMeasure() {
+  const y = scrollY, tr = FX.page.style.transform;
+  FX.page.style.transform = ''; // mede no tamanho real, sem a escala do efeito 1
+  const boxes = new Map();
+  FX.lines = [];
+  FX.words.forEach(w => {
+    const r = w.getBoundingClientRect();
+    if (!r.height) return;
+    const p = w.closest('.fx-read');
+    const pb = boxes.get(p) || boxes.set(p, p.getBoundingClientRect()).get(p);
+    const frac = clamp01((r.left - pb.left) / Math.max(1, pb.width));
+    FX.lines.push({ top: r.top + y + frac * r.height, h: r.height, ws: [w], v: -1 });
+  });
+  FX.page.style.transform = tr;
+  FX.measured = true;
+  // espaço extra no fim da página para a última linha conseguir chegar à linha de leitura
+  const main = $('#main');
+  main.style.paddingBottom = '';
+  const vh = innerHeight, l = FX.lines[FX.lines.length - 1];
+  const max = document.documentElement.scrollHeight - vh;
+  const extra = l ? Math.ceil(l.top + l.h * FX_BAND - vh * FX_LINE - max) : 0;
+  if (extra > 0) main.style.paddingBottom = parseFloat(getComputedStyle(main).paddingBottom) + extra + 'px';
+}
+function fxFrame() {
+  FX.raf = 0;
+  if (!FX.page || !FX.page.isConnected) return;
+  const vh = innerHeight, y = scrollY;
+  // 1. crescimento: de FX_MIN até 1 ao longo de ~40% da altura da tela
+  const g = easeOut(clamp01(y / (vh * .4)));
+  const s = FX_MIN + (1 - FX_MIN) * g;
+  FX.page.style.transform = s > .9995 || document.body.classList.contains('zr-open') ? '' : `scale(${s.toFixed(4)})`;
+  // 2. leitura: as palavras acendem ao passar pela linha de leitura (FX_LINE da altura da tela)
+  if (!FX.lines.length) return;
+  if (!FX.measured) fxMeasure();
+  const line = y + vh * FX_LINE;
+  FX.lines.forEach(l => {
+    const v = Math.round(easeOut(clamp01((line - l.top) / (l.h * FX_BAND))) * 50) / 50;
+    if (v === l.v) return;
+    l.v = v;
+    const o = (.22 + .78 * v).toFixed(2);
+    l.ws.forEach(w => { w.style.opacity = o; w.classList.toggle('lit', v > .7); });
+  });
+}
+const fxTick = () => { if (!FX.raf) FX.raf = requestAnimationFrame(fxFrame); };
+function fxInit() {
+  if (FX.ro) FX.ro.disconnect();
+  if ($('#main')) $('#main').style.paddingBottom = '';
+  FX.page = null; FX.words = []; FX.lines = []; FX.measured = false;
+  if (reduce) return;
+  const page = $('#main .view > *');
+  if (!page) return;
+  FX.page = page;
+  page.classList.add('fx-grow');
+  document.querySelectorAll(FX_TEXT).forEach(p => {
+    if (p.closest('.embeds, .z-grid, .zr, .card, .alm-dlg, .ficha, .contact') || !p.textContent.trim()) return;
+    if (!p.querySelector('.rw')) fxSplit(p);
+    p.classList.add('fx-read');
+    FX.words.push(...p.querySelectorAll('.rw'));
+  });
+  if (FX.words.length) FX.lines = [{ top: 0, ws: [], v: -1 }]; // marca para medir no primeiro quadro
+  // imagens carregando ou mudança de largura mexem nas linhas: mede de novo
+  FX.ro = new ResizeObserver(() => { FX.measured = false; FX.lines.forEach(l => l.v = -1); fxTick(); });
+  FX.ro.observe(page);
+  fxFrame();
+}
+addEventListener('scroll', fxTick, { passive: true });
+addEventListener('resize', () => { FX.measured = false; fxTick(); }, { passive: true });
+
+/* ---------- rolagem suave da roda do mouse ----------
+   a página persegue um alvo com interpolação rápida: começa na hora e assenta em ~0,3 s (suave, mas não "molenga").
+   só a roda/trackpad passa por aqui; teclado, barra de rolagem, toque e scrollTo continuam nativos. */
+const SS = { y: 0, target: 0, raf: 0, last: 0, wrote: -1 };
+const SS_EASE = .18;  // fração da distância percorrida por quadro (60 fps); maior = mais "snappy"
+const ssMax = () => document.documentElement.scrollHeight - innerHeight;
+// a roda deve rolar um elemento interno (modal, lista com scroll próprio)? então não mexe
+function ssInner(el, dy) {
+  for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+    if (el.nodeType !== 1) continue;
+    const s = getComputedStyle(el), oy = s.overflowY;
+    if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) {
+      if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+    }
+  }
+  return false;
+}
+function ssStep(t) {
+  const dt = SS.last ? Math.min(64, t - SS.last) : 16.7;
+  SS.last = t;
+  const k = 1 - Math.pow(1 - SS_EASE, dt / 16.7);
+  SS.y += (SS.target - SS.y) * k;
+  if (Math.abs(SS.target - SS.y) < .5) SS.y = SS.target;
+  SS.wrote = Math.round(SS.y);
+  window.scrollTo(0, SS.y);
+  if (SS.y !== SS.target) SS.raf = requestAnimationFrame(ssStep);
+  else { SS.raf = 0; SS.last = 0; }
+}
+function ssStop() { if (SS.raf) cancelAnimationFrame(SS.raf); SS.raf = 0; SS.last = 0; }
+if (!reduce && matchMedia('(pointer: fine)').matches) {
+  addEventListener('wheel', e => {
+    if (e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (document.body.classList.contains('zr-open') || document.querySelector('dialog[open]')) return;
+    if (ssInner(e.target, e.deltaY)) return;
+    e.preventDefault();
+    const d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+    if (!SS.raf) SS.y = SS.target = scrollY;
+    SS.target = Math.max(0, Math.min(ssMax(), SS.target + d));
+    if (!SS.raf) SS.raf = requestAnimationFrame(ssStep);
+  }, { passive: false });
+  // rolagem vinda de outro lugar (teclado, barra, scrollTo da troca de página): para a animação e segue dali
+  addEventListener('scroll', () => {
+    if (SS.raf && Math.abs(scrollY - SS.wrote) > 2) { ssStop(); SS.y = SS.target = scrollY; }
+  }, { passive: true });
+}
+
+/* ---------- contato: a palavra do título troca a cada CT_EVERY ms ----------
+   a atual some num fade enquanto a próxima já aparece no lugar (sem tela vazia),
+   e a largura desliza até o tamanho da nova */
+const CT_EVERY = 2000;
+function ctRoles() {
+  const box = $('.ct-roles');
+  if (!box || document.hidden) return;
+  const ws = [...box.querySelectorAll('.ct-role')];
+  const cur = ws.find(w => w.classList.contains('is-on'));
+  const next = ws[(ws.indexOf(cur) + 1) % ws.length];
+  if (!cur || cur === next) return;
+  box.style.width = cur.offsetWidth + 'px';       // trava a largura atual para animar até a nova
+  cur.classList.remove('is-on');                  // sai e entra ao mesmo tempo
+  next.classList.add('is-on');
+  box.style.width = next.offsetWidth + 'px';
+}
+if (!reduce) setInterval(ctRoles, CT_EVERY);
+
 /* links antigos (/#/pimbolas) -> URLs novas (/pimbolas/) */
 const legacy = location.hash.match(/^#\/(.*)$/);
 if (legacy) location.replace('/' + (legacy[1] ? legacy[1].replace(/\/$/, '') + '/' : ''));
@@ -250,7 +415,7 @@ if (!legacy && !redirecting) {
     ig.hidden = !d.ig; if (d.ig) ig.href = d.ig;
     b.classList.add('still');
     r.hidden = false;
-    document.body.classList.add('zr-open');
+    document.body.classList.add('zr-open'); fxFrame(); // tira a escala do efeito de rolagem enquanto o leitor está aberto
     zLayout(); zSize();
     requestAnimationFrame(() => requestAnimationFrame(() => b.classList.remove('still')));
     $('.zr-hint').style.opacity = 1;
@@ -264,7 +429,7 @@ if (!legacy && !redirecting) {
     const r = zr();
     if (!r || r.hidden) return;
     r.hidden = true;
-    document.body.classList.remove('zr-open');
+    document.body.classList.remove('zr-open'); fxTick();
     $('.zr-book').innerHTML = ''; // descarrega todos os iframes
     if (Z.ro) Z.ro.disconnect();
     Z.cur = null;
@@ -302,6 +467,7 @@ if (!legacy && !redirecting) {
     tabs();
     guia();
     zines();
+    fxInit();
   }
 
   /* transição: a página atual sai para a direita e a nova entra vindo da direita */
@@ -361,6 +527,7 @@ if (!legacy && !redirecting) {
       return;
     }
     if (e.target.closest('#burger')) { document.body.classList.toggle('menu'); return; }
+    if (e.target.closest('.ct-top')) { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
     // zines: abrir, fechar, virar (botões ou toque nas laterais do livreto)
     const zb = e.target.closest('.zine');
     if (zb) { zOpen(zb); return; }
@@ -453,4 +620,5 @@ if (!legacy && !redirecting) {
   tabs();
   guia();
   zines();
+  fxInit();
 }

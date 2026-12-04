@@ -28,20 +28,36 @@
       },
       "blocks": [
         {
-          "pt": "→ **game feel & gameplay**\n\nanálise das mecânicas e interações do jogo para identificar oportunidades de tornar a experiência mais satisfatória, responsiva e divertida.",
-          "en": "→ **Game Feel & Gameplay**\n\nAnalyzing game mechanics and interactions to identify opportunities to make the experience more satisfying, responsive, and fun."
-        },
-        {
-          "pt": "→ **onboarding & ux**\n\nmelhorias na forma como o jogador aprende, entende e interage com as mecânicas e sistemas do jogo.",
-          "en": "→ **onboarding & UX**\n\nimproving how players learn, understand, and interact with the game's mechanics and systems."
-        },
-        {
-          "pt": "→ **systems & balance**\n\nanálise de sistemas, progressão, economia, balanceamento e interações entre mecânicas.",
-          "en": "→ **Systems & Balance**\n\nAnalyzing systems, progression, economy, balance, and interactions between mechanics."
-        },
-        {
-          "pt": "→ **game design geral**\n\numa segunda opinião sobre decisões de design, identificação de problemas e sugestões para melhorar a experiência do jogador.",
-          "en": "→ **General Game Design**\n\nA second opinion on design decisions, identifying problems, and suggesting ways to improve the player experience."
+          "features": [
+            {
+              "title": { "pt": "game feel & gameplay", "en": "game feel & gameplay" },
+              "text": {
+                "pt": "análise das mecânicas e interações do jogo para identificar oportunidades de tornar a experiência mais satisfatória, responsiva e divertida.",
+                "en": "Analyzing game mechanics and interactions to identify opportunities to make the experience more satisfying, responsive, and fun."
+              }
+            },
+            {
+              "title": { "pt": "onboarding & ux", "en": "onboarding & UX" },
+              "text": {
+                "pt": "melhorias na forma como o jogador aprende, entende e interage com as mecânicas e sistemas do jogo.",
+                "en": "Improving how players learn, understand, and interact with the game's mechanics and systems."
+              }
+            },
+            {
+              "title": { "pt": "systems & balance", "en": "systems & balance" },
+              "text": {
+                "pt": "análise de sistemas, progressão, economia, balanceamento e interações entre mecânicas.",
+                "en": "Analyzing systems, progression, economy, balance, and interactions between mechanics."
+              }
+            },
+            {
+              "title": { "pt": "game design geral", "en": "general game design" },
+              "text": {
+                "pt": "uma segunda opinião sobre decisões de design, identificação de problemas e sugestões para melhorar a experiência do jogador.",
+                "en": "A second opinion on design decisions, identifying problems, and suggesting ways to improve the player experience."
+              }
+            }
+          ]
         }
       ]
     },
@@ -59,20 +75,36 @@
       },
       "blocks": [
         {
-          "pt": "**01. conversa inicial**\n\ncomeçamos entendendo o projeto, o estágio de desenvolvimento e os principais desafios do estúdio. a partir disso, definimos onde a consultoria pode gerar mais valor.",
-          "en": "**01. Initial conversation**\n\nWe start by understanding the project, its stage of development, and the studio's main challenges. From there, we define where consulting can provide the most value."
-        },
-        {
-          "pt": "**02. análise do jogo**\n\njogo e analiso o projeto para entender suas mecânicas, sistemas e experiência atual. o objetivo é identificar problemas, oportunidades e pontos que merecem mais atenção.",
-          "en": "**02. Game analysis**\n\nI play and analyze the project to understand its mechanics, systems, and current player experience. The goal is to identify problems, opportunities, and areas that deserve closer attention."
-        },
-        {
-          "pt": "**03. feedback & documentação**\n\norganizo as observações em feedbacks e sugestões de melhoria, utilizando documentação escrita e visual para facilitar a compreensão, discussão e implementação das ideias pela equipe.",
-          "en": "**03. Feedback & Documentation**\n\nI organize observations into feedback and improvement suggestions, using written and visual documentation to help the team understand, discuss, and implement ideas."
-        },
-        {
-          "pt": "**04. acompanhamento**\n\ndiscutimos as recomendações com a equipe e, dependendo do modelo de contratação, acompanhamos as mudanças implementadas, revisamos novas versões e exploramos outras oportunidades de melhoria.",
-          "en": "**04. Follow-up**\n\nWe discuss recommendations with the team and, depending on the engagement model, review implemented changes, assess new builds, and explore further opportunities for improvement."
+          "steps": [
+            {
+              "title": { "pt": "conversa inicial", "en": "initial conversation" },
+              "text": {
+                "pt": "começamos entendendo o projeto, o estágio de desenvolvimento e os principais desafios do estúdio. a partir disso, definimos onde a consultoria pode gerar mais valor.",
+                "en": "We start by understanding the project, its stage of development, and the studio's main challenges. From there, we define where consulting can provide the most value."
+              }
+            },
+            {
+              "title": { "pt": "análise do jogo", "en": "game analysis" },
+              "text": {
+                "pt": "jogo e analiso o projeto para entender suas mecânicas, sistemas e experiência atual. o objetivo é identificar problemas, oportunidades e pontos que merecem mais atenção.",
+                "en": "I play and analyze the project to understand its mechanics, systems, and current player experience. The goal is to identify problems, opportunities, and areas that deserve closer attention."
+              }
+            },
+            {
+              "title": { "pt": "feedback & documentação", "en": "feedback & documentation" },
+              "text": {
+                "pt": "organizo as observações em feedbacks e sugestões de melhoria, utilizando documentação escrita e visual para facilitar a compreensão, discussão e implementação das ideias pela equipe.",
+                "en": "I organize observations into feedback and improvement suggestions, using written and visual documentation to help the team understand, discuss, and implement ideas."
+              }
+            },
+            {
+              "title": { "pt": "acompanhamento", "en": "follow-up" },
+              "text": {
+                "pt": "discutimos as recomendações com a equipe e, dependendo do modelo de contratação, acompanhamos as mudanças implementadas, revisamos novas versões e exploramos outras oportunidades de melhoria.",
+                "en": "We discuss recommendations with the team and, depending on the engagement model, review implemented changes, assess new builds, and explore further opportunities for improvement."
+              }
+            }
+          ]
         }
       ]
     },
@@ -90,20 +122,35 @@
       },
       "blocks": [
         {
-          "pt": "**consultoria pontual**\n\npara discutir questões específicas, analisar mecânicas ou obter uma segunda opinião sobre decisões de game design.",
-          "en": "**One-off consulting**\n\nFor discussing specific issues, reviewing mechanics, or getting a second opinion on game design decisions."
+          "plans": [
+            {
+              "title": { "pt": "consultoria pontual", "en": "one-off consulting" },
+              "text": {
+                "pt": "para discutir questões específicas, analisar mecânicas ou obter uma segunda opinião sobre decisões de game design.",
+                "en": "For discussing specific issues, reviewing mechanics, or getting a second opinion on game design decisions."
+              }
+            },
+            {
+              "title": { "pt": "pacote de horas", "en": "hourly packages" },
+              "text": {
+                "pt": "para realizar uma análise mais estruturada do jogo, documentar feedbacks e trabalhar nas principais oportunidades de melhoria.",
+                "en": "For a more structured game review, documented feedback, and work on the most important opportunities for improvement."
+              }
+            },
+            {
+              "title": { "pt": "acompanhamento contínuo", "en": "ongoing consulting" },
+              "text": {
+                "pt": "para acompanhar o desenvolvimento, discutir decisões de design e revisar as melhorias implementadas ao longo do tempo.",
+                "en": "For ongoing development support, discussing design decisions, and reviewing improvements over time."
+              }
+            }
+          ]
         },
         {
-          "pt": "**pacote de horas**\n\npara realizar uma análise mais estruturada do jogo, documentar feedbacks e trabalhar nas principais oportunidades de melhoria.",
-          "en": "**Hourly packages**\n\nFor a more structured game review, documented feedback, and work on the most important opportunities for improvement."
-        },
-        {
-          "pt": "**acompanhamento contínuo**\n\npara acompanhar o desenvolvimento, discutir decisões de design e revisar as melhorias implementadas ao longo do tempo.",
-          "en": "**Ongoing consulting**\n\nFor ongoing development support, discussing design decisions, and reviewing improvements over time."
-        },
-        {
-          "pt": "o formato, o escopo e o investimento são definidos em conjunto, de acordo com as necessidades do projeto.",
-          "en": "The format, scope, and investment are agreed upon together, according to the project's needs."
+          "note": {
+            "pt": "o formato, o escopo e o investimento são definidos em conjunto, de acordo com as necessidades do projeto.",
+            "en": "The format, scope, and investment are agreed upon together, according to the project's needs."
+          }
         }
       ]
     },
