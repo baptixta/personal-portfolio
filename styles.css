@@ -2849,3 +2849,241 @@ body.zr-open .ctrl {
   margin: 28px 0 0;
   max-width: 560px
 }
+
+/* ===== intro "conecte o controle" (intro.js) ===== */
+/* enquanto html.intro existir, o site fica escondido; ao sair, ele aparece suavemente */
+html.intro body,
+html.intro-lock body {
+  overflow: hidden
+}
+
+.layout,
+.bg-logo,
+.ctrl {
+  transition: opacity .6s ease
+}
+
+html.intro .layout,
+html.intro .bg-logo,
+html.intro .ctrl {
+  opacity: 0
+}
+
+.intro-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  opacity: 0;
+  transition: opacity .35s ease
+}
+
+.intro-ov.is-in {
+  opacity: 1
+}
+
+.intro-ov.is-out {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: .5s
+}
+
+/* com o mouse, o próprio plugue faz o papel de cursor */
+.intro-ov.is-follow {
+  cursor: none
+}
+
+.intro-ov .intro-skip {
+  cursor: var(--cur-p)
+}
+
+.intro-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible
+}
+
+/* monitor: tela escura com o recado; ao ligar, pisca e vira a cor do fundo do site */
+/* a cor troca de uma vez, no pico do flash (sem passar por um tom intermediário) */
+.intro-scr {
+  fill: #220007;
+  transition: fill 0s .09s
+}
+
+.intro-frame {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  transition: opacity .3s
+}
+
+.intro-flash {
+  fill: #fff;
+  opacity: 0;
+  pointer-events: none
+}
+
+.intro-txt {
+  fill: #fff;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  transition: opacity .15s
+}
+
+.intro-logo {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(.55) rotate(-25deg)
+}
+
+.intro-ov.is-on .intro-scr {
+  fill: var(--bg)
+}
+
+.intro-ov.is-on .intro-txt {
+  opacity: 0
+}
+
+.intro-ov.is-on .intro-flash {
+  animation: intro-flash .45s ease-out
+}
+
+.intro-ov.is-on .intro-logo {
+  opacity: 1;
+  transform: none;
+  transition: opacity .3s ease .25s, transform .9s cubic-bezier(.34, 1.56, .64, 1) .25s
+}
+
+@keyframes intro-flash {
+  0% { opacity: 0 }
+  20% { opacity: .9 }
+  100% { opacity: 0 }
+}
+
+/* console */
+.intro-con {
+  transform-box: fill-box;
+  transform-origin: center
+}
+
+.intro-con-body {
+  fill: var(--accent)
+}
+
+.intro-led {
+  fill: #fff;
+  opacity: .35;
+  transition: opacity .2s
+}
+
+.intro-port {
+  fill: var(--bg)
+}
+
+.intro-ov.is-plugged .intro-con {
+  animation: intro-bump .3s ease-out
+}
+
+.intro-ov.is-plugged .intro-led {
+  opacity: 1
+}
+
+.intro-ov.is-plugged .intro-led:nth-of-type(2) { transition-delay: .08s }
+.intro-ov.is-plugged .intro-led:nth-of-type(3) { transition-delay: .16s }
+
+@keyframes intro-bump {
+  40% { transform: translateY(2px) scale(1.015) }
+}
+
+/* fio, controle e plugue */
+.intro-cable {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.intro-ctl path,
+.intro-plug rect {
+  fill: var(--accent)
+}
+
+/* textos e botões */
+.intro-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 700 14px/1 'Archivo', sans-serif;
+  color: var(--muted);
+  pointer-events: none;
+  transition: opacity .3s
+}
+
+.intro-hint.is-hidden {
+  opacity: 0
+}
+
+.intro-skip {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font: 700 12px/1 'Archivo', sans-serif;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  transition: color .2s, border-color .2s, opacity .25s
+}
+
+.intro-skip:hover,
+.intro-skip:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent)
+}
+
+/* atalho de teclado em cima do plugue: só aparece (um anel) quando recebe foco pelo teclado */
+.intro-kb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 0;
+  background: none;
+  opacity: 0;
+  pointer-events: none
+}
+
+.intro-kb:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px
+}
+
+/* saída: a tela cresce (intro.js: enter) e todo o resto some */
+.intro-ov.is-zoom .intro-frame,
+.intro-ov.is-zoom .intro-con,
+.intro-ov.is-zoom .intro-cable,
+.intro-ov.is-zoom .intro-ctl,
+.intro-ov.is-zoom .intro-plug,
+.intro-ov.is-zoom .intro-skip {
+  opacity: 0;
+  transition: opacity .25s
+}
+
+.intro-ov.is-zoom .intro-logo {
+  opacity: 0;
+  transform: scale(1.25);
+  transition: opacity .3s ease, transform .6s ease
+}
