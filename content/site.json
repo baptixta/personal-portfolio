@@ -523,8 +523,12 @@
     },
     "links": ["Email", "LinkedIn", "Instagram"],
     "email": {
-      "pt": "mandar e-mail",
-      "en": "send an e-mail"
+      "pt": "copiar e-mail",
+      "en": "copy e-mail"
+    },
+    "copied": {
+      "pt": "e-mail copiado!",
+      "en": "e-mail copied!"
     },
     "top": {
       "pt": "voltar ao topo",

@@ -86,13 +86,15 @@ export function createRenderer(D, lang) {
     const C = D.contact, mail = site.social.find(s => /^mailto:/.test(s.url));
     // quais redes aparecem no bloco (content/site.json → contact.links); sem a lista, todas
     const shown = s => !C.links || C.links.includes(s.name);
-    const ext = s => `<a class="ct-btn" href="${esc(s.url)}" target="_blank" rel="me noopener"><i style="--i:url(${esc(u('assets/' + s.icon))})" aria-hidden="true"></i>${esc(s.name)} <span aria-hidden="true">↗</span></a>`;
+    const ext = s => `<a class="ct-btn" href="${esc(s.url)}" target="_blank" rel="me noopener"><i style="--i:url(${esc(u('assets/' + s.icon))})" aria-hidden="true"></i>${esc(s.name)} <span class="ct-ext" aria-hidden="true">↗</span></a>`;
+    // e-mail: botão que copia o endereço (app.js: ctCopy); os dois rótulos ocupam o mesmo lugar, então a largura não pula
+    const copy = m => `<button type="button" class="ct-btn ct-main ct-copy" data-email="${esc(m.url.replace(/^mailto:/, ''))}"><i style="--i:url(${esc(u('assets/' + m.icon))})" aria-hidden="true"></i><span class="ct-lbl"><span class="ct-l">${rich(C.email || m.name)}</span><span class="ct-ok" aria-hidden="true">${rich(C.copied || '✓')}</span></span><span class="sr-only" aria-live="polite"></span></button>`;
     const handle = (site.social.find(s => /instagram\.com/.test(s.url)) || {}).url;
     return `<section class="sec contact" aria-labelledby="ct-t">
       <p class="ct-eyebrow">${rich(C.title)}</p>
       <h2 id="ct-t" class="ct-title">${ctTitle(C)}</h2>
       ${C.text ? `<p class="ct-text">${nl(C.text)}</p>` : ''}
-      <div class="ct-actions">${mail ? `<a class="ct-btn ct-main" href="${esc(mail.url)}"><i style="--i:url(${esc(u('assets/' + mail.icon))})" aria-hidden="true"></i>${rich(C.email || mail.name)}</a>` : ''}${site.social.filter(s => s !== mail && shown(s)).map(ext).join('')}</div>
+      <div class="ct-actions">${mail ? copy(mail) : ''}${site.social.filter(s => s !== mail && shown(s)).map(ext).join('')}</div>
       <div class="ct-foot"><span>${esc(fullName)}${handle ? ` · @${esc(handle.replace(/\/$/, '').split('/').pop())}` : ''}</span><button type="button" class="ct-top">${rich(C.top || '↑')} <span aria-hidden="true">↑</span></button></div>
     </section>`;
   };

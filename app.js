@@ -173,6 +173,24 @@ function ctRoles() {
 }
 if (!reduce) setInterval(ctRoles, CT_EVERY);
 
+/* contato: copia o e-mail e troca o rótulo por "e-mail copiado!" por alguns segundos */
+async function ctCopy(btn) {
+  const mail = btn.dataset.email;
+  try { await navigator.clipboard.writeText(mail); }
+  catch {                                         // navegador sem a API (ou sem permissão): cópia à moda antiga
+    const t = Object.assign(document.createElement('textarea'), { value: mail });
+    t.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(t); t.select();
+    const ok = document.execCommand('copy');
+    t.remove();
+    if (!ok) { location.href = 'mailto:' + mail; return; } // não deu para copiar: abre o e-mail
+  }
+  btn.classList.add('is-copied');
+  btn.querySelector('[aria-live]').textContent = btn.querySelector('.ct-ok').textContent + ' ' + mail;
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => { btn.classList.remove('is-copied'); btn.querySelector('[aria-live]').textContent = ''; }, 2200);
+}
+
 /* links antigos (/#/pimbolas) -> URLs novas (/pimbolas/) */
 const legacy = location.hash.match(/^#\/(.*)$/);
 if (legacy) location.replace('/' + (legacy[1] ? legacy[1].replace(/\/$/, '') + '/' : ''));
@@ -527,6 +545,8 @@ if (!legacy && !redirecting) {
       return;
     }
     if (e.target.closest('#burger')) { document.body.classList.toggle('menu'); return; }
+    const cp = e.target.closest('.ct-copy');
+    if (cp) { ctCopy(cp); return; }
     if (e.target.closest('.ct-top')) { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
     // zines: abrir, fechar, virar (botões ou toque nas laterais do livreto)
     const zb = e.target.closest('.zine');
