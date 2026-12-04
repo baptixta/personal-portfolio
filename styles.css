@@ -544,8 +544,36 @@ main {
   margin-bottom: 14px
 }
 
+/* o tamanho do título acompanha a largura do cartão, para "precisa de um game designer" caber sempre numa linha */
+.contact {
+  container-type: inline-size
+}
+
+.ct-l1 {
+  white-space: nowrap
+}
+
+/* no celular: três linhas fixas (a palavra numa linha só dela), em tamanho normal */
+@media (max-width: 560px) {
+  .contact h2.ct-title {
+    font-size: 26px
+  }
+
+  .ct-title .ct-l1 {
+    white-space: normal
+  }
+
+  .ct-title .ct-roles {
+    display: block
+  }
+
+  .ct-title br {
+    display: none
+  }
+}
+
 .contact .ct-title {
-  font: 800 clamp(26px, 2.6vw, 36px)/1.08 'Archivo', sans-serif;
+  font: 800 min(36px, 7.2cqi)/1.08 'Archivo', sans-serif;
   letter-spacing: -.02em;
   color: var(--text);
   border: 0;

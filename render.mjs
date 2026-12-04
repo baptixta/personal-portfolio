@@ -79,7 +79,8 @@ export function createRenderer(D, lang) {
     if (!h.includes('{roles}') || !roles.length) return rich(h.replace('{roles}', roles[0] || ''));
     const [a, b] = h.split('{roles}');
     const words = roles.map((r, i) => `<span class="ct-role${i ? '' : ' is-on'}"${i ? ' aria-hidden="true"' : ''}>${esc(r)}</span>`).join('');
-    return `${esc(a)}<span class="ct-roles">${words}</span>${esc(b)}`;
+    // linhas fixas: "precisa de um [palavra]" sempre na 1ª, o resto sempre na 2ª — a troca não muda a quebra
+    return `<span class="ct-l1">${esc(a)}<span class="ct-roles">${words}</span></span>${b.trim() ? `<br>${esc(b.trim())}` : ''}`;
   };
   // contato em bloco: e-mail como ação principal, redes como botões secundários, rodapé com nome e "voltar ao topo"
   const contact = () => {
