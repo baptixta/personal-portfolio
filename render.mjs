@@ -424,7 +424,7 @@ export function createRenderer(D, lang) {
     const ss = site.seo || {};
     const firstText = () => { if (p && p.intro) return plain(p.intro); for (const s of arr(p && p.sections)) for (const b of arr(s.blocks)) if (isText(b)) return plain(b); return ''; };
     const ed = p && p.parent; // edição da newsletter: o original fica no Substack (canonical aponta para lá)
-    const title = ed ? `${plain(p.title)} — ${plain(ed.title)}` : plain(S.title) || (key ? `${plain(p.title)} | ${fullName}` : fullName);
+    const title = ed ? `${plain(p.title)} - ${plain(ed.title)}` : plain(S.title) || (key ? `${plain(p.title)} | ${fullName}` : fullName);
     const desc = clip(ed ? plain(p.subtitle) || plain(String(p.html).replace(/<[^>]+>/g, ' ')) : plain(S.description) || plain(p && p.description) || firstText() || plain(site.bio));
     const url = ed ? p.url : base + href(key);
     const card = D.home.cards.find(c => c.page === key);

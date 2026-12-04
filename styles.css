@@ -2931,9 +2931,7 @@ html.intro .ctrl {
 
 .intro-txt {
   fill: #fff;
-  font-family: 'Archivo', sans-serif;
-  font-weight: 700;
-  letter-spacing: -.01em;
+  font: 300 18px 'Archivo', sans-serif;
   transition: opacity .15s
 }
 
@@ -2985,7 +2983,33 @@ html.intro .ctrl {
 }
 
 .intro-port {
-  fill: var(--bg)
+  fill: var(--bg);
+  transition: fill .12s
+}
+
+/* encaixado: o plugue ocupa a porta e o console fica todo da cor de destaque */
+.intro-ov.is-plugged .intro-port {
+  fill: var(--accent)
+}
+
+/* brilho sutil em volta da porta até o controle ser encaixado */
+#intro-glow-g stop {
+  stop-color: var(--accent)
+}
+
+.intro-glow {
+  opacity: .35;
+  animation: intro-glow 2.4s ease-in-out infinite;
+  transition: opacity .3s
+}
+
+.intro-ov.is-plugged .intro-glow {
+  animation: none;
+  opacity: 0
+}
+
+@keyframes intro-glow {
+  50% { opacity: .6 }
 }
 
 .intro-ov.is-plugged .intro-con {
