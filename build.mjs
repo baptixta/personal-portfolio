@@ -32,7 +32,7 @@ const base = D.site.url.replace(/\/$/, '');
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ['assets', 'content', 'styles.css', 'app.js', 'render.mjs', 'CNAME'])
+for (const f of ['assets', 'content', 'styles.css', 'app.js', 'intro.js', 'render.mjs', 'CNAME'])
   if (fs.existsSync(f)) fs.cpSync(f, path.join(OUT, f), { recursive: true });
 // do guia, só os dados e as imagens (o resto do repo não vai para o site)
 for (const f of ['guia.json', 'almanaque.json', 'images/cover.png'])
@@ -58,6 +58,15 @@ ${R.headHTML(key, p)}
 <script>
 /* tema inicial: escolha salva ou padrão do sistema (evita "flash") */
 try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light') } catch (e) { }
+/* intro "conecte o controle" (intro.js): toca sempre que o site é aberto; fora para movimento reduzido e robôs.
+   html.intro esconde o site até a intro cobrir a tela; se ela não montar em 4s, o site aparece mesmo assim */
+try {
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches
+    && !navigator.webdriver && !/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) {
+    document.documentElement.classList.add('intro');
+    setTimeout(() => { if (!window.__intro) document.documentElement.classList.remove('intro') }, 4000);
+  }
+} catch (e) { }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

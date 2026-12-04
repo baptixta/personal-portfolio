@@ -8,6 +8,13 @@ const store = {
 };
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+// intro "conecte o controle": só carrega quando o <head> decidiu mostrar (html.intro)
+if (document.documentElement.classList.contains('intro')) {
+  window.__intro = true;
+  import('./intro.js').then(m => m.startIntro())
+    .catch(() => document.documentElement.classList.remove('intro'));
+}
+
 /* ---------- efeitos de rolagem ----------
    1. o conteúdo central começa um pouco menor e cresce até o tamanho real nos primeiros pixels de rolagem
    2. o texto corrido fica apagado e as palavras acendem conforme passam pela linha de leitura */
@@ -141,7 +148,7 @@ function ssStop() { if (SS.raf) cancelAnimationFrame(SS.raf); SS.raf = 0; SS.las
 if (!reduce && matchMedia('(pointer: fine)').matches) {
   addEventListener('wheel', e => {
     if (e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    if (document.body.classList.contains('zr-open') || document.querySelector('dialog[open]')) return;
+    if (document.body.classList.contains('zr-open') || document.querySelector('dialog[open], .intro-ov')) return;
     if (ssInner(e.target, e.deltaY)) return;
     e.preventDefault();
     const d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
