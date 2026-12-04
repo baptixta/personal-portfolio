@@ -40,6 +40,11 @@ export function startIntro() {
   txt.textContent = T.screen;
   const logo = el('image', { class: 'intro-logo', href: '/assets/logo.svg' }, mon);
   const frame = el('rect', { class: 'intro-frame' }, mon);
+  // brilho suave em volta da porta: mostra onde encaixar o controle
+  const grad = el('radialGradient', { id: 'intro-glow-g' }, el('defs', {}, svg));
+  el('stop', { offset: '0' }, grad);
+  el('stop', { offset: '1', 'stop-opacity': '0' }, grad);
+  const glow = el('ellipse', { class: 'intro-glow', fill: 'url(#intro-glow-g)' }, scene);
   // console: barra com leds e a porta embaixo, no meio
   const con = el('g', { class: 'intro-con' }, scene);
   const conBody = el('rect', { class: 'intro-con-body' }, con);
@@ -81,7 +86,6 @@ export function startIntro() {
       n.setAttribute('rx', G.r);
     }
     txt.setAttribute('x', vw / 2); txt.setAttribute('y', my + H / 2);
-    txt.style.fontSize = Math.max(15, W * .062) + 'px';
     const ls = H * .62;
     logo.setAttribute('width', ls); logo.setAttribute('height', ls);
     logo.setAttribute('x', vw / 2 - ls / 2); logo.setAttribute('y', my + H / 2 - ls / 2);
@@ -94,20 +98,23 @@ export function startIntro() {
       l.setAttribute('cx', cx + ch * .45 + i * ch * .36); l.setAttribute('cy', cy + ch * .42);
       l.setAttribute('r', ch * .1);
     });
-    const pw = W * .06, ph = W * .02;
-    port.setAttribute('x', vw / 2 - pw / 2); port.setAttribute('y', cy + ch - ph);
-    port.setAttribute('width', pw); port.setAttribute('height', ph); port.setAttribute('rx', ph * .3);
     // plugue: corpo + dois pinos, apontando para +x a partir da ponta do fio
     G.pl = W * .075; G.pt = W * .048; G.pr = W * .028;
+    // a porta tem a largura do plugue: encaixado, o corpo dele a preenche por inteiro
+    const pw = G.pt, ph = W * .022, py = cy + ch - ph;
+    port.setAttribute('x', vw / 2 - pw / 2); port.setAttribute('y', py);
+    port.setAttribute('width', pw); port.setAttribute('height', ph); port.setAttribute('rx', ph * .3);
+    glow.setAttribute('cx', vw / 2); glow.setAttribute('cy', cy + ch);
+    glow.setAttribute('rx', W * .13); glow.setAttribute('ry', W * .09);
     plugBody.setAttribute('x', 0); plugBody.setAttribute('y', -G.pt / 2);
     plugBody.setAttribute('width', G.pl); plugBody.setAttribute('height', G.pt); plugBody.setAttribute('rx', G.pt * .22);
     prongs.forEach((p, i) => {
       p.setAttribute('x', G.pl - 1); p.setAttribute('y', (i ? 1 : -1) * G.pt * .2 - G.pt * .07);
       p.setAttribute('width', G.pr + 1); p.setAttribute('height', G.pt * .14); p.setAttribute('rx', G.pt * .05);
     });
-    // onde o plugue fica encaixado: apontando para cima, com os pinos dentro da porta
-    G.port = { x: vw / 2, y: cy + ch - ph * .2 };
-    G.dock = { x: vw / 2, y: G.port.y + G.pr + G.pl };
+    // onde o plugue fica encaixado: apontando para cima, com o corpo entrando até o topo da porta
+    // (os pinos somem dentro do console e o espaço da porta fica todo da cor do console)
+    G.dock = { x: vw / 2, y: py + G.pl };
     // controle no "chão"
     const ctw = W * .24, cth = ctw * 44 / 64;
     G.floor = vh - Math.max(10, vh * .02);
