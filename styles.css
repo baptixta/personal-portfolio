@@ -610,9 +610,43 @@ main {
   mask: var(--i) center/contain no-repeat
 }
 
-.ct-btn span {
+.ct-btn .ct-ext {
   font-weight: 400;
   opacity: .6
+}
+
+/* copiar e-mail: rótulo normal e "copiado!" empilhados no mesmo lugar */
+.ct-copy {
+  cursor: var(--cur-p)
+}
+
+.ct-lbl {
+  display: grid
+}
+
+.ct-l,
+.ct-ok {
+  grid-area: 1 / 1;
+  transition: opacity .2s, transform .25s cubic-bezier(.22, 1, .36, 1)
+}
+
+.ct-ok {
+  opacity: 0;
+  transform: translateY(6px)
+}
+
+.ct-copy.is-copied .ct-l {
+  opacity: 0;
+  transform: translateY(-6px)
+}
+
+.ct-copy.is-copied .ct-ok {
+  opacity: 1;
+  transform: none
+}
+
+.ct-copy.is-copied i {
+  --i: url(/assets/check.svg) !important
 }
 
 .ct-btn:hover {
