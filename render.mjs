@@ -122,11 +122,56 @@ export function createRenderer(D, lang) {
     `<a class="flag${lang === l ? ' on' : ''}" data-lang="${l}" href="${href(key, l)}" hreflang="${htmlLang(l)}" lang="${htmlLang(l)}" aria-label="${l === 'pt' ? 'Português' : 'English'}"${lang === l ? ' aria-current="true"' : ''}><img src="/assets/flag-${l === 'pt' ? 'br' : 'us'}.svg" alt=""></a>`).join('')
     + '<button id="theme" aria-label="tema / theme"><i></i></button>';
 
+  /* ---------- linha do tempo (participações) ----------
+     seção com "timeline": true e rows { cols: [onde, o quê, data], url, kind: podcast | interview | event }
+     agrupa por ano (o ano sai do fim da data, ex.: "Nov 2026"), na ordem do arquivo; chips filtram por tipo */
+  const TL = {
+    podcast: { pt: ['podcast', 'podcasts'], en: ['podcast', 'podcasts'] },
+    interview: { pt: ['entrevista', 'entrevistas'], en: ['interview', 'interviews'] },
+    event: { pt: ['evento', 'eventos'], en: ['event', 'events'] },
+  };
+  const TL_ICON = {
+    podcast: '<path d="M8 1.5a2.5 2.5 0 0 0-2.5 2.5v4a2.5 2.5 0 0 0 5 0V4A2.5 2.5 0 0 0 8 1.5ZM3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5"/>',
+    interview: '<path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/>',
+    event: '<path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8Z"/><circle cx="8" cy="6.7" r="1.6"/>',
+  };
+  const tlIcon = k => `<svg class="tl-ic" viewBox="0 0 16 16" aria-hidden="true">${TL_ICON[k]}</svg>`;
+  const timeline = s => {
+    const items = s.rows.map(r => {
+      const [src, title, date] = r.cols.map(x => String(t(x) ?? ''));
+      const m = date.match(/^(.*?)\s*(\d{4})$/) || [, date, ''];
+      return { src, title, month: m[1].toLowerCase(), year: m[2], url: r.url, kind: TL[r.kind] ? r.kind : 'podcast' };
+    });
+    const years = [];
+    for (const it of items) {
+      const y = years.at(-1);
+      if (y && y.year === it.year) y.items.push(it); else years.push({ year: it.year, items: [it] });
+    }
+    const L = lang === 'en' ? 'en' : 'pt';
+    const count = k => items.filter(i => i.kind === k).length;
+    const chip = (k, label, n, on) => `<button type="button" class="chip tl-f" data-tl="${k}" aria-pressed="${on}">${label} <small>${n}</small></button>`;
+    const chips = `<div class="chips tl-chips" role="group" aria-label="${L === 'pt' ? 'filtrar por tipo' : 'filter by type'}">`
+      + chip('all', L === 'pt' ? 'tudo' : 'all', items.length, true)
+      + Object.keys(TL).filter(count).map(k => chip(k, TL[k][L][1], count(k), false)).join('') + '</div>';
+    const card = it => {
+      const inner = `<span class="tl-meta"><span class="tl-kind">${tlIcon(it.kind)}${TL[it.kind][L][0]}</span><span class="tl-when">${esc(it.month)}</span></span>`
+        + `<strong class="tl-t">${esc(it.title)}</strong><span class="tl-src">${esc(it.src)}</span>`;
+      const body = it.url
+        ? `<a class="tl-card" href="${esc(it.url)}" target="_blank" rel="noopener">${inner}<span class="tl-go" aria-hidden="true">${ext}</span></a>`
+        : `<div class="tl-card">${inner}</div>`;
+      return `<div class="tl-it k-${it.kind}" role="listitem" data-kind="${it.kind}">${body}</div>`;
+    };
+    const body = years.map(y =>
+      `<div class="tl-year"><div class="tl-y"><b>${esc(y.year)}</b></div><div class="tl-list" role="list">${y.items.map(card).join('')}</div></div>`).join('');
+    return `<section class="sec tl-sec"><h2>${rich(s.title)}</h2>${chips}<div class="tl">${body}</div></section>`;
+  };
+
   /* ---------- páginas ---------- */
   const home = () => {
     const h = D.home;
     // logo quadrado ao lado do nome: por linha ("logo") ou pelo nome da empresa em home.logos
     const secs = h.sections.map(s => {
+      if (s.timeline) return timeline(s);
       const rows = s.rows.map(r => {
         r = Array.isArray(r) ? { cols: r } : r;
         const name = String(t(r.cols[0]) ?? '');
