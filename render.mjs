@@ -203,7 +203,28 @@ export function createRenderer(D, lang) {
       }).join('');
       return `<section class="sec${has ? ' has-logo' : ''}"><h2>${rich(s.title)}</h2>${body}</section>`;
     }).join('');
-    return `<div class="page"><h1 class="sr-only">${esc((h.seo && h.seo.h1) || fullName)}</h1>${hand(h.cards)}${secs}${contact()}</div>`;
+    return `<div class="page"><h1 class="sr-only">${esc((h.seo && h.seo.h1) || fullName)}</h1>${hero(h.hero)}${hand(h.cards)}${secs}${contact()}</div>`;
+  };
+
+  /* ---------- hero do início: "eu crio e desenvolvo jogos" + segunda linha que troca de frase ----------
+     home.hero: { line, words: [{ pt/en com {i} no lugar do ícone, icon }] }
+     todas as frases ficam empilhadas no mesmo lugar (a linha tem a largura da maior, sem pular);
+     cada letra é um <span class="ch"> com atraso e giro próprios — app.js (heroInit) troca a frase da vez */
+  const hero = H => {
+    if (!H) return '';
+    const words = arr(H.words);
+    const phrase = (w, n) => {
+      let d = 0;
+      const ch = c => `<span class="ch" style="--d:${d};--r:${((d++ * 37) % 13) - 6}deg">${esc(c)}</span>`;
+      const html = String(t(w)).split(/(\{i\})/).map(part => part === '{i}'
+        ? `<i class="ch hi" style="--d:${d++};--i:url(${esc(u(w.icon))})"></i>`
+        : part.split(/(\s+)/).map(s => /^\s+$/.test(s) ? ' ' : `<span class="hw">${[...s].map(ch).join('')}</span>`).join('')).join('');
+      return `<span class="hero-w${n ? '' : ' on'}">${html}</span>`;
+    };
+    const plain = words.map(w => String(t(w)).replace(/\s*\{i\}\s*/, ' ').trim());
+    return `<div class="hero"><span class="sr-only">${esc(H.line)} ${esc(plain.join(', '))}</span>
+    <div class="hero-1" aria-hidden="true">${esc(H.line)}</div>
+    <div class="hero-2" aria-hidden="true">${words.map(phrase).join('')}</div></div>`;
   };
 
   /* ---------- blocos do media kit ---------- */

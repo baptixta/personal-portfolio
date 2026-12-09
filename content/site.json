@@ -234,6 +234,19 @@
     "menu": "menu"
   },
   "home": {
+    "hero": {
+      "line": {
+        "pt": "eu crio e desenvolvo jogos",
+        "en": "I design and develop games"
+      },
+      "words": [
+        { "pt": "que são {i} divertidos", "en": "that are {i} fun", "icon": "assets/nav/star.svg" },
+        { "pt": "que impactam {i}", "en": "that make an impact {i}", "icon": "assets/hero/burst.svg" },
+        { "pt": "com sistemas {i} equilibrados", "en": "with {i} balanced systems", "icon": "assets/hero/scale.svg" },
+        { "pt": "que são {i} acessíveis", "en": "that are {i} accessible", "icon": "assets/hero/hug.svg" },
+        { "pt": "pra jogar com {i} amigos", "en": "to play with {i} friends", "icon": "assets/hero/handshake.svg" }
+      ]
+    },
     "cards": [
       {
         "title": "Pimbolas",
