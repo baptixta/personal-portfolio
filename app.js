@@ -92,7 +92,27 @@ function fxFrame() {
   });
 }
 const fxTick = () => { if (!FX.raf) FX.raf = requestAnimationFrame(fxFrame); };
+/* ---------- hero do início: a segunda linha troca de frase ----------
+   as letras da frase atual caem (.out) e as da próxima entram quicando (.on); o CSS faz o movimento */
+const HERO_MS = 2600;
+let heroTimer = 0;
+function heroInit() {
+  clearInterval(heroTimer);
+  const ws = [...document.querySelectorAll('.hero-w')];
+  if (ws.length < 2) return;
+  let i = 0;
+  heroTimer = setInterval(() => {
+    if (!ws[0].isConnected) { clearInterval(heroTimer); return; }
+    if (document.hidden) return;
+    const cur = ws[i], next = ws[i = (i + 1) % ws.length];
+    cur.classList.replace('on', 'out');
+    next.classList.add('on');
+    setTimeout(() => cur.classList.remove('out'), 900);
+  }, HERO_MS);
+}
+
 function fxInit() {
+  heroInit();
   if (FX.ro) FX.ro.disconnect();
   if ($('#main')) $('#main').style.paddingBottom = '';
   FX.page = null; FX.words = []; FX.lines = []; FX.measured = false;

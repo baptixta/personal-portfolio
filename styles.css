@@ -3833,3 +3833,98 @@ main {
     grid-template-columns: 1fr
   }
 }
+
+/* ===== hero do início: "eu crio e desenvolvo jogos" + frase que troca (render.mjs: hero, app.js: heroInit) ===== */
+.hero {
+  /* mais largo que a coluna de conteúdo, centralizado na tela */
+  position: relative;
+  left: 50%;
+  width: min(calc(100vw - 32px), 1100px);
+  translate: -50% 0;
+  margin: 8px 0 56px;
+  text-align: center;
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(30px, 6.4vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  color: var(--text)
+}
+
+.hero-1 {
+  font-weight: 700
+}
+
+/* as frases ficam empilhadas na mesma célula: a linha tem a altura e a largura da maior */
+.hero-2 {
+  display: grid;
+  grid-template-columns: max-content;
+  justify-content: center;
+  justify-items: center;
+  font-weight: 800;
+  font-style: italic;
+  white-space: nowrap
+}
+
+.hero-w {
+  grid-area: 1 / 1;
+  padding: .08em .1em .14em
+}
+
+.hero-w .hw {
+  display: inline-block
+}
+
+/* cada letra: escondida acima; entra quicando (.on); sai caindo e girando (.out) */
+.hero-w .ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-.7em) rotate(var(--r, 0deg))
+}
+
+.hero-w.on .ch {
+  opacity: 1;
+  transform: none;
+  transition: transform .6s cubic-bezier(.34, 1.7, .5, 1) calc(var(--d) * 28ms + 120ms), opacity .2s calc(var(--d) * 28ms + 120ms)
+}
+
+.hero-w.out .ch {
+  opacity: 0;
+  transform: translateY(.8em) rotate(calc(var(--r, 0deg) * 3));
+  transition: transform .45s cubic-bezier(.5, 0, .75, 0) calc(var(--d) * 18ms), opacity .3s calc(var(--d) * 18ms + 120ms)
+}
+
+/* ícone no lugar do emoji, na cor de destaque: entra girando */
+.hero .hi {
+  width: .86em;
+  height: .86em;
+  margin: 0 .06em;
+  vertical-align: -.1em;
+  background: var(--accent);
+  -webkit-mask: var(--i) center/contain no-repeat;
+  mask: var(--i) center/contain no-repeat;
+  transform: scale(.2) rotate(-200deg)
+}
+
+.hero-w.on .hi {
+  transition: transform .8s cubic-bezier(.34, 1.7, .5, 1) calc(var(--d) * 28ms + 120ms), opacity .2s calc(var(--d) * 28ms + 120ms)
+}
+
+.hero-w.out .hi {
+  transform: scale(.2) rotate(200deg)
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-w .ch,
+  .hero-w.on .ch,
+  .hero-w.out .ch {
+    transform: none;
+    transition: opacity .4s
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    font-size: clamp(20px, 6.4vw, 40px);
+    margin-bottom: 40px
+  }
+}
