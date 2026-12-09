@@ -330,11 +330,38 @@
         "rows": [
           {
             "cols": [
+              "GDV Festival (Brasília)",
+              "Game Feel/Juice: Como deixar seu jogo irresistível",
+              "Nov 2026"
+            ],
+            "url": "https://gdvfestival.com.br/"
+          },
+          {
+            "cols": [
               "FIAPCAST",
               "#34 - BASTIDORES DOS INDIE GAMES",
               "Jul 2026"
             ],
             "url": "https://youtu.be/HGwBcW7H90c?si=0ifAxHISaQZYnfkv"
+          },
+          {
+            "cols": [
+              "FIAP Decode",
+              "#102 - Algoritmo do Instagram, Duolingo no LinkedIn, Android para PC",
+              {
+                "pt": "Out 2025",
+                "en": "Oct 2025"
+              }
+            ],
+            "url": "https://podcasters.spotify.com/pod/show/fiapoficial/episodes/FIAP-DECODE-102-Algoritmo-do-Instagram--Duolingo-no-LinkedIn-e-Android-para-PC-e390l6g"
+          },
+          {
+            "cols": [
+              "Papinho Tech",
+              "#109 - Game Design com Baptixta",
+              "Jul 2025"
+            ],
+            "url": "https://podcasters.spotify.com/pod/show/papinhotech/episodes/GAME-DESIGN-com-Baptixta---Papinho-Tech-109-e35m72n"
           },
           {
             "cols": [
@@ -349,11 +376,19 @@
           },
           {
             "cols": [
+              "Game Design de Bolso",
+              "#83 - Quem é meu público-alvo?",
+              "Mar 2025"
+            ],
+            "url": "https://podcasters.spotify.com/pod/show/game-design-de-bolso/episodes/83---Quem--meu-pblico-alvo-e300hp3"
+          },
+          {
+            "cols": [
               "Hipsters.Tech",
               "#438 - Dev. de Jogos",
               "Nov 2024"
             ],
-            "url": "https://open.spotify.com/episode/1jQKave3FqHcbe1Sx2tXm7?si=1943a457545c4291"
+            "url": "https://www.hipsters.tech/desenvolvimento-de-jogos-hipsters-ponto-tech-438/"
           },
           {
             "cols": [
@@ -376,6 +411,25 @@
               }
             ],
             "url": "https://www.youtube.com/live/x4wTBaHlyfo?si=L-0FcPMwn7_ojCah&t=5666"
+          },
+          {
+            "cols": [
+              "Edson Kallyl",
+              "Podcast #010 - Como eu faço game design?",
+              {
+                "pt": "Set 2024",
+                "en": "Sep 2024"
+              }
+            ],
+            "url": "https://www.youtube.com/watch?v=at13ZJktSdA"
+          },
+          {
+            "cols": [
+              "Campus Party Brasil (CPBR16)",
+              "Como construir sua carreira na indústria de games",
+              "Jul 2024"
+            ],
+            "url": "https://app.4.events/palestrante-davi-baptista-5055-c18443"
           },
           {
             "cols": [
