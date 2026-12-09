@@ -541,9 +541,22 @@ if (!legacy && !redirecting) {
     go();
   };
 
+  function menuOpen(on) {
+    document.body.classList.toggle('menu', on);
+    const b = $('#menu-btn');
+    if (b) b.setAttribute('aria-expanded', on);
+  }
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu')) { menuOpen(false); $('#menu-btn')?.focus(); }
+  });
+
   /* ---------- eventos (delegados, funcionam depois de cada troca de página) ---------- */
   document.addEventListener('click', e => {
-    const theme = e.target.closest('#theme');
+    // menu do celular: o botão abre e fecha o painel; tocar fora dele fecha
+    const mb = e.target.closest('#menu-btn');
+    if (mb) { menuOpen(!document.body.classList.contains('menu')); return; }
+    if (document.body.classList.contains('menu') && !e.target.closest('#nav')) menuOpen(false);
+    const theme = e.target.closest('.theme-btn');
     if (theme) {
       const r = document.documentElement;
       const n = r.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -551,7 +564,6 @@ if (!legacy && !redirecting) {
       store.set('theme', n);
       return;
     }
-    if (e.target.closest('#burger')) { document.body.classList.toggle('menu'); return; }
     const cp = e.target.closest('.ct-copy');
     if (cp) { ctCopy(cp); return; }
     if (e.target.closest('.ct-top')) { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }

@@ -166,7 +166,53 @@
       ]
     }
   ],
+  "dock": [
+    {
+      "icon": "assets/nav/home.svg",
+      "label": {
+        "pt": "início",
+        "en": "home"
+      },
+      "page": ""
+    },
+    {
+      "icon": "assets/nav/star.svg",
+      "label": {
+        "pt": "coisas que eu trabalhei",
+        "en": "things I've worked on"
+      },
+      "page": "jogos",
+      "match": ["pimbolas", "cobra-kai-2", "chico-bento", "avalon", "rasek", "atlas-wars"]
+    },
+    {
+      "icon": "assets/logo.svg",
+      "label": {
+        "pt": "coisas que eu fiz",
+        "en": "things I've done"
+      },
+      "page": "projetos",
+      "match": ["guia-game-designer", "zines"]
+    },
+    {
+      "icon": "assets/nav/briefcase.svg",
+      "label": {
+        "pt": "serviços que eu presto",
+        "en": "services I offer"
+      },
+      "page": "services"
+    },
+    {
+      "icon": "assets/nav/calendar.svg",
+      "label": {
+        "pt": "agende uma chamada",
+        "en": "book a call"
+      },
+      "url": "https://calendly.com/davibaptixta"
+    }
+  ],
   "pages": {
+    "jogos": "content/jogos.json",
+    "projetos": "content/projetos.json",
     "pimbolas": "content/games/pimbolas.json",
     "cobra-kai-2": "content/games/cobra-kai-2.json",
     "chico-bento": "content/games/chico-bento.json",

@@ -102,25 +102,36 @@ export function createRenderer(D, lang) {
   const arrow = '<svg viewBox="0 0 10 14" width="10" height="14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const chevron = '<svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  /* ---------- estrutura fixa: barra lateral e controles ---------- */
-  // closed: Set com os índices dos grupos fechados (sem Set = todos fechados)
-  const shell = (key, closed) => `<div class="side-top"><a class="brand" href="${href()}"><img id="avatar" src="${esc(u(site.avatar))}" alt="${esc(fullName)}"><span id="name">${esc(site.name[0])} <b>${rich(site.name[1])}</b></span></a></div>
-    <p id="bio">${nl(site.bio)}</p><div class="social" id="social-top">${social()}</div>
-    <button id="burger">☰ ${esc(D.ui.menu)}</button>
-    <nav id="nav" aria-label="${esc(D.ui.menu)}">${D.nav.map((g, i) => {
-    const shut = closed ? closed.has(i) : true;
-    return `<div class="grp${shut ? ' closed' : ''}" data-i="${i}"><button class="t" aria-expanded="${!shut}"><span>${rich(g.title)}</span>${chevron}</button>
-      <div class="items"><div>${g.items.map(it => it.page
-      ? `<a href="${href(it.page)}"${it.page && (it.page === key || key.startsWith(it.page + '/')) ? ' class="active"' : ''}>${rich(it.label)}</a>`
-      // url começando com "/" é página à parte do site (ex.: o radar): abre na mesma guia, fora da navegação do app.js
-      : it.url.startsWith('/')
-      ? `<a href="${esc(it.url)}" data-full>${rich(it.label)}</a>`
-      : `<a href="${esc(it.url)}" target="_blank" rel="noopener">${rich(it.label)}</a>`).join('')}</div></div></div>`;
-  }).join('')}</nav>`;
+  /* ---------- estrutura fixa: cabeça (leva ao "sobre") e menu de ícones no topo ----------
+     menu: content/site.json → dock: [{ icon, label, page | url, match?: [páginas que também acendem o ícone] }]
+     com página, o ícone mostra o nome num balão ao passar o mouse; com url (agendar chamada), abre uma pílula com o nome */
+  const dockOn = (it, key) => {
+    if (it.page == null) return false;
+    const root = key.split('/')[0];
+    return it.page === '' ? key === '' : root === it.page || arr(it.match).includes(root);
+  };
+  // no celular (como no poulo.site): botão de menu + pílula de agendar no topo; o menu abre um painel
+  // com ícone e nome de cada página, e idioma e tema no fim. No desktop o painel é a fileira de ícones
+  const shell = key => {
+    const about = lang === 'pt' ? 'sobre mim' : 'about me';
+    const icon = it => `<i style="--i:url(${esc(u(it.icon))})" aria-hidden="true"></i>`;
+    const pages = arr(D.dock).filter(it => !it.url).map(it => {
+      const on = dockOn(it, key), label = esc(it.label);
+      return `<a class="dk${on ? ' on' : ''}" href="${href(it.page)}" aria-label="${label}"${on ? ' aria-current="page"' : ''}>${icon(it)}<span class="dk-tip" aria-hidden="true">${label}</span></a>`;
+    }).join('');
+    // agendar: a pílula cresce para a direita por cima do espaço do link, sem empurrar os outros ícones
+    const cta = arr(D.dock).filter(it => it.url).map(it =>
+      `<a class="dk dk-cta" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.label)}"><span class="dk-pill">${icon(it)}<span class="dk-l">${esc(it.label)}</span></span></a>`).join('');
+    const menu = lang === 'pt' ? 'abrir menu' : 'open menu';
+    return `<a class="head${key === 'sobre' ? ' on' : ''}" href="${href('sobre')}" aria-label="${about}"><img id="avatar" src="${esc(u(site.avatar))}" alt=""><span class="dk-tip" aria-hidden="true">${about}</span></a>
+    <button type="button" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="${menu}"><span></span><span></span></button>
+    <nav id="nav" class="dock" aria-label="${esc(D.ui.menu)}">${pages}<div class="dk-ctrl">${ctrl(key, true)}</div></nav>${cta}`;
+  };
 
-  const ctrl = key => ['pt', 'en'].map(l =>
+  // idioma e tema; inPanel: a cópia de dentro do painel do celular (sem id, para não repetir o do canto)
+  const ctrl = (key, inPanel) => ['pt', 'en'].map(l =>
     `<a class="flag${lang === l ? ' on' : ''}" data-lang="${l}" href="${href(key, l)}" hreflang="${htmlLang(l)}" lang="${htmlLang(l)}" aria-label="${l === 'pt' ? 'Português' : 'English'}"${lang === l ? ' aria-current="true"' : ''}><img src="/assets/flag-${l === 'pt' ? 'br' : 'us'}.svg" alt=""></a>`).join('')
-    + '<button id="theme" aria-label="tema / theme"><i></i></button>';
+    + `<button ${inPanel ? 'class="theme-btn"' : 'id="theme" class="theme-btn"'} aria-label="tema / theme"><i></i></button>`;
 
   /* ---------- linha do tempo (participações) ----------
      seção com "timeline": true e rows { cols: [onde, o quê, data], url, kind: podcast | interview | event }
@@ -275,6 +286,32 @@ export function createRenderer(D, lang) {
   const svcCards = (cls, list, num) => `<div class="${cls}">${arr(list).map((c, i) =>
     `<article class="svc-card">${num ? `<span class="svc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>` : ''}<h3>${rich(c.title)}</h3><p>${nl(c.text)}</p></article>`).join('')}</div>`;
 
+  /* biblioteca de jogos (estilo grid da Steam): { library: [{ page, title, img, crop? }] }
+     capa vertical que leva à página do jogo; crop: true recorta um print na vertical e escreve o nome por cima */
+  const library = list => {
+    const gs = arr(list);
+    if (!gs.length) return '';
+    return `<div class="lib-head"><span>${lang === 'pt' ? 'jogos' : 'games'} <small>(${gs.length})</small></span></div>
+    <div class="lib" role="list">${gs.map(g => `<a class="lib-card${g.crop ? ' crop' : ''}" role="listitem" href="${href(g.page)}" aria-label="${esc(g.title)}">
+      <img src="${esc(u(g.img))}" alt="" loading="lazy" draggable="false">${g.crop ? `<span class="lib-t" aria-hidden="true">${esc(g.title)}</span>` : ''}</a>`).join('')}</div>`;
+  };
+
+  /* projetos ("coisas que eu fiz"): { projects: [{ title, text, img? | mark?, page | url }] }
+     sem imagem, o cartão mostra "mark" em letras grandes; url de fora abre em nova aba, "/..." é página à parte do site */
+  const projects = list => {
+    const ps = arr(list);
+    if (!ps.length) return '';
+    return `<div class="proj" role="list">${ps.map(c => {
+      const media = c.img
+        ? `<span class="proj-m"><img src="${esc(u(c.img))}" alt="" loading="lazy" draggable="false"></span>`
+        : `<span class="proj-m mark" aria-hidden="true">${esc(c.mark || c.title)}</span>`;
+      const out = c.url && !c.url.startsWith('/');
+      const body = `${media}<span class="proj-b"><strong class="proj-t">${rich(c.title)}${out ? ` <span class="proj-x">${ext}</span>` : ''}</strong><span class="proj-d">${rich(c.text)}</span></span>`;
+      const attrs = c.page != null ? `href="${href(c.page)}"` : out ? `href="${esc(c.url)}" target="_blank" rel="noopener"` : `href="${esc(c.url)}" data-full`;
+      return `<a class="proj-card" role="listitem" ${attrs}>${body}</a>`;
+    }).join('')}</div>`;
+  };
+
   const page = p => {
     const T = esc(p.title);
     const vid = id => id ? `<div class="video"><iframe src="${/^https?:/.test(id) ? esc(id) : 'https://www.youtube-nocookie.com/embed/' + esc(id)}" allowfullscreen loading="lazy" title="${T} — video"></iframe></div>` : '';
@@ -306,7 +343,7 @@ export function createRenderer(D, lang) {
     const links = arr(p.links).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${rich(l.label)} ↗</a>`).join('');
     const shots = shotsOf(p.screenshots, T);
     const resp = arr(p.responsabilidades).map(r => `<div class="resp">${rich(r.title)}${r.items.map(i => `<span>${rich(i)}</span>`).join('')}</div>`).join('');
-    return `<div class="page"><h1 class="back"><a href="${href()}" data-back>${arrow}<span>${rich(p.title)}</span></a></h1>${hand(p.cards)}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}
+    return `<div class="page"><h1 class="back"><span>${rich(p.title)}</span></h1>${library(p.library)}${projects(p.projects)}${hand(p.cards)}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}
     ${links ? `<div class="links">${links}</div>` : ''}
     ${shots ? `<div class="shots">${shots}</div>` : ''}
     ${p.description ? `<p class="desc">${nl(p.description)}</p>` : ''}
@@ -384,7 +421,7 @@ export function createRenderer(D, lang) {
       <dialog class="alm-dlg" aria-label="${esc(L.almanaque)}"><div class="alm-bar"><button class="alm-close">${arrow}<span>${rich(L.close)}</span></button></div><div class="alm-body"></div></dialog></div>`;
 
     const tab = (id, label, on) => `<button role="tab" id="tab-${id}" aria-controls="aba-${id}" aria-selected="${on}" data-tab="${id}"${on ? '' : ' tabindex="-1"'}>${rich(label)}</button>`;
-    return `<div class="page guia"><h1 class="back"><a href="${href()}" data-back>${arrow}<span>${rich(p.title)}</span></a></h1>
+    return `<div class="page guia"><h1 class="back"><span>${rich(p.title)}</span></h1>
     ${p.intro ? `<p class="desc">${nl(p.intro)}</p>` : ''}
     <div class="tabs" role="tablist">${tab('guia', L.guia, true)}${refs.length ? tab('almanaque', L.almanaque, false) : ''}</div>
     <div class="aba" id="aba-guia" role="tabpanel" aria-labelledby="tab-guia">${levels}${cta}</div>
@@ -410,7 +447,7 @@ export function createRenderer(D, lang) {
       <span class="z-cover" aria-hidden="true"><span class="z-under"></span><img class="z-top" src="${u(`assets/zines/${z.id}/capa.jpg`)}" alt="" loading="lazy" width="540" height="675"></span>
       <span class="z-meta"><span class="z-t">${rich(z.title)}</span><small>${+z.pages} ${rich(U.pages)}${z.date ? ` · ${month(z.date)}` : ''}</small></span></button></li>`;
     const L = k => esc(U[k]);
-    return `<div class="page zines"><h1 class="back"><a href="${href()}" data-back>${arrow}<span>${rich(p.title)}</span></a></h1>
+    return `<div class="page zines"><h1 class="back"><span>${rich(p.title)}</span></h1>
     ${p.intro ? `<p class="desc">${nl(p.intro)}</p>` : ''}
     ${zstats(p)}
     <ul class="z-grid">${arr(p.zines).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).map(zine).join('')}</ul>
@@ -433,7 +470,7 @@ export function createRenderer(D, lang) {
     const years = new Map();
     arr(N.posts).forEach(e => { const y = e.date.slice(0, 4); years.has(y) || years.set(y, []); years.get(y).push(e); });
     const row = e => `<a class="row c2 nl-row" href="${href('newsletter/' + e.slug)}" data-q="${esc(norm(e.title + ' ' + e.subtitle))}"><span>${esc(e.title)}${e.subtitle ? `<small>${esc(e.subtitle)}</small>` : ''}</span><span>${day(e.date, { day: 'numeric', month: 'short' })}</span></a>`;
-    return `<div class="page nl"><h1 class="back"><a href="${href()}" data-back>${arrow}<span>${rich(N.title)}</span></a></h1>
+    return `<div class="page nl"><h1 class="back"><span>${rich(N.title)}</span></h1>
     <p class="desc">${nl(N.intro)}</p>${subscribe(N)}
     <input class="nl-q" type="search" placeholder="${esc(N.ui.search)}" aria-label="${esc(N.ui.search)}">
     ${[...years].map(([y, es]) => `<section class="sec nl-year"><h2>${y} <small>${es.length}</small></h2>${es.map(row).join('')}</section>`).join('')}

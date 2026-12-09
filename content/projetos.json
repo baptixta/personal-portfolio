@@ -1,0 +1,50 @@
+{
+  "title": {
+    "pt": "coisas que eu fiz",
+    "en": "things I've done"
+  },
+  "seo": {
+    "description": {
+      "pt": "Projetos de Davi Baptixta: Guia do Game Designer, zines de game design, o curso Game Design Experience e o radar de eventos de games do Brasil.",
+      "en": "Projects by Davi Baptixta: the Game Designer's Guide, game design zines, the Game Design Experience course and the Brazilian game events radar."
+    }
+  },
+  "projects": [
+    {
+      "title": { "pt": "Guia do Game Designer", "en": "Game Designer's Guide" },
+      "text": {
+        "pt": "guia gratuito para aprender game design em níveis, com um almanaque de referências.",
+        "en": "A free guide to learning game design level by level, with an almanac of references."
+      },
+      "img": "guia/images/cover.png",
+      "page": "guia-game-designer"
+    },
+    {
+      "title": "zines",
+      "text": {
+        "pt": "os carrosséis que eu faço pro Instagram, em formato de zine digital pra folhear.",
+        "en": "The carousels I make for Instagram, as digital zines to flip through."
+      },
+      "img": "assets/zines/gambonanza/capa.jpg",
+      "page": "zines"
+    },
+    {
+      "title": "Game Design Experience",
+      "text": {
+        "pt": "meu curso de game design, todo em português.",
+        "en": "My game design course, fully in Portuguese."
+      },
+      "mark": "GDX",
+      "url": "https://csjdigital.com.br/pv-gdx/"
+    },
+    {
+      "title": { "pt": "radar de eventos de games br", "en": "BR game events radar" },
+      "text": {
+        "pt": "eventos de games no Brasil inteiro, atualizados toda semana.",
+        "en": "Game events all over Brazil, updated every week."
+      },
+      "mark": "radar",
+      "url": "/radar-de-eventos-games-br/"
+    }
+  ]
+}
