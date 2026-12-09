@@ -123,7 +123,10 @@ export function createRenderer(D, lang) {
     const cta = arr(D.dock).filter(it => it.url).map(it =>
       `<a class="dk dk-cta" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.label)}"><span class="dk-pill">${icon(it)}<span class="dk-l">${esc(it.label)}</span></span></a>`).join('');
     const menu = lang === 'pt' ? 'abrir menu' : 'open menu';
-    return `<a class="head${key === 'sobre' ? ' on' : ''}" href="${href('sobre')}" aria-label="${about}"><img id="avatar" src="${esc(u(site.avatar))}" alt=""><span class="dk-tip" aria-hidden="true">${about}</span></a>
+    // no celular, o "início" sai do painel e fica ao lado da cabeça (no desktop continua na fileira de ícones)
+    const homeIt = arr(D.dock).find(it => it.page === '');
+    const homeM = homeIt ? `<a class="home-m${key === '' ? ' on' : ''}" href="${href('')}" aria-label="${esc(homeIt.label)}"${key === '' ? ' aria-current="page"' : ''}>${icon(homeIt)}</a>` : '';
+    return `<a class="head${key === 'sobre' ? ' on' : ''}" href="${href('sobre')}" aria-label="${about}"><img id="avatar" src="${esc(u(site.avatar))}" alt=""><span class="dk-tip" aria-hidden="true">${about}</span></a>${homeM}
     <button type="button" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="${menu}"><span></span><span></span></button>
     <nav id="nav" class="dock" aria-label="${esc(D.ui.menu)}">${pages}<div class="dk-ctrl">${ctrl(key, true)}</div></nav>${cta}`;
   };
