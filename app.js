@@ -111,8 +111,27 @@ function heroInit() {
   }, HERO_MS);
 }
 
+/* ---------- balão de fala do "sobre mim": troca de frase; o balão encolhe, troca o texto e volta pulando ---------- */
+const BUBBLE_MS = 3800;
+let bubbleTimer = 0;
+function bubbleInit() {
+  clearInterval(bubbleTimer);
+  const b = document.querySelector('.ab-bubble[data-lines]');
+  if (!b) return;
+  let lines; try { lines = JSON.parse(b.dataset.lines); } catch { return; }
+  if (lines.length < 2) return;
+  let i = 0;
+  bubbleTimer = setInterval(() => {
+    if (!b.isConnected) { clearInterval(bubbleTimer); return; }
+    if (document.hidden) return;
+    b.classList.add('swap');
+    setTimeout(() => { b.textContent = lines[i = (i + 1) % lines.length]; b.classList.remove('swap'); }, 220);
+  }, BUBBLE_MS);
+}
+
 function fxInit() {
   heroInit();
+  bubbleInit();
   if (FX.ro) FX.ro.disconnect();
   if ($('#main')) $('#main').style.paddingBottom = '';
   FX.page = null; FX.words = []; FX.lines = []; FX.measured = false;
@@ -122,7 +141,7 @@ function fxInit() {
   FX.page = page;
   page.classList.add('fx-grow');
   document.querySelectorAll(FX_TEXT).forEach(p => {
-    if (p.closest('.embeds, .z-grid, .zr, .card, .alm-dlg, .ficha, .contact') || !p.textContent.trim()) return;
+    if (p.closest('.ab-top, .embeds, .z-grid, .zr, .card, .alm-dlg, .ficha, .contact') || !p.textContent.trim()) return;
     if (!p.querySelector('.rw')) fxSplit(p);
     p.classList.add('fx-read');
     FX.words.push(...p.querySelectorAll('.rw'));

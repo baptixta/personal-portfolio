@@ -3,8 +3,59 @@
     "pt": "sobre mim",
     "en": "about me"
   },
+  "hello": {
+    "bubble": [
+      { "pt": "hobby favorito: andar de skate", "en": "favorite hobby: skateboarding" },
+      { "pt": "recomendação de banda: Terno Rei", "en": "band recommendation: Terno Rei" },
+      { "pt": "nada melhor que um cafézinho de tarde", "en": "nothing beats an afternoon coffee" },
+      { "pt": "eu amo jogos brasileiros", "en": "I love Brazilian games" }
+    ],
+    "name": {
+      "pt": "oi, eu sou o Davi.",
+      "en": "hi, I'm Davi."
+    },
+    "line": {
+      "pt": "game designer, cofundador da Nano Knight Studio, professor na FIAP. atualmente em SP.",
+      "en": "game designer, co-founder of Nano Knight Studio, professor at FIAP. currently in São Paulo."
+    }
+  },
+  "strengths": {
+    "title": { "pt": "pontos fortes", "en": "strengths" },
+    "items": [
+      { "pt": "design de sistemas", "en": "systems design" },
+      { "pt": "game feel e combate", "en": "game feel and combat" },
+      { "pt": "mecânicas e core loop", "en": "mechanics and core loop" },
+      { "pt": "level design", "en": "level design" },
+      { "pt": "balanceamento e economia", "en": "balancing and economy" },
+      { "pt": "onboarding e UX", "en": "onboarding and UX" },
+      { "pt": "prototipagem rápida", "en": "rapid prototyping" },
+      { "pt": "documentação de design", "en": "design documentation" },
+      { "pt": "ensino e mentoria", "en": "teaching and mentoring" }
+    ]
+  },
+  "tools": {
+    "title": { "pt": "ferramentas", "en": "tools" },
+    "items": [
+      { "name": "Unity", "icon": "assets/tools/unity.svg" },
+      { "name": "Unreal", "icon": "assets/tools/unrealengine.svg" },
+      { "name": "Godot", "icon": "assets/tools/godotengine.svg" },
+      { "name": "Roblox Studio", "icon": "assets/tools/robloxstudio.svg" },
+      { "name": "Machinations" },
+      { "name": "Figma", "icon": "assets/tools/figma.svg" },
+      { "name": "Diagrams.net", "icon": "assets/tools/diagramsdotnet.svg" },
+      { "name": "Notion", "icon": "assets/tools/notion.svg" },
+      { "name": "Git / GitHub", "icon": "assets/tools/github.svg" },
+      { "name": "Jira", "icon": "assets/tools/jira.svg" },
+      { "name": "Trello", "icon": "assets/tools/trello.svg" },
+      { "name": "ClickUp", "icon": "assets/tools/clickup.svg" },
+      { "name": { "pt": "ecossistema Google", "en": "Google ecosystem" }, "icon": "assets/tools/google.svg" },
+      { "name": "Claude", "icon": "assets/tools/claude.svg" }
+    ]
+  },
   "sections": [
     {
+      "title": { "pt": "extra", "en": "extra" },
+      "lined": true,
       "blocks": [
         {
           "gallery": [
