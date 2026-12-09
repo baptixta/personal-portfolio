@@ -590,6 +590,15 @@ if (!legacy && !redirecting) {
         : `<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(pl.dataset.yt)}?autoplay=1" title="${title}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
       return;
     }
+    // linha do tempo das participações: filtra por tipo e esconde os anos que ficam vazios
+    const tf = e.target.closest('.tl-f');
+    if (tf) {
+      const sec = tf.closest('.tl-sec'), k = tf.dataset.tl;
+      sec.querySelectorAll('.tl-f').forEach(c => c.setAttribute('aria-pressed', c === tf));
+      sec.querySelectorAll('.tl-it').forEach(it => { it.hidden = k !== 'all' && it.dataset.kind !== k; });
+      sec.querySelectorAll('.tl-year').forEach(y => { y.hidden = !y.querySelector('.tl-it:not([hidden])'); });
+      return;
+    }
     const chip = e.target.closest('.alm .chip');
     if (chip) {
       if ('cat' in chip.dataset) alm.cat = chip.dataset.cat;

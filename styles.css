@@ -3111,3 +3111,177 @@ html.intro .ctrl {
   transform: scale(1.25);
   transition: opacity .3s ease, transform .6s ease
 }
+
+/* ===== participações: linha do tempo por ano (render.mjs: timeline) ===== */
+.tl-chips {
+  margin: 4px 0 26px
+}
+
+.tl-year {
+  --pad: 28px;
+  display: grid;
+  grid-template-columns: 76px 1fr
+}
+
+.tl-year[hidden],
+.tl-it[hidden] {
+  display: none
+}
+
+/* o ano acompanha a rolagem enquanto os itens dele passam */
+.tl-y > b {
+  position: sticky;
+  top: 28px;
+  display: block;
+  padding-top: 12px;
+  font: 800 28px/1 'Archivo', sans-serif;
+  letter-spacing: -.02em;
+  color: var(--text)
+}
+
+.tl-list {
+  padding: 0 0 30px var(--pad);
+  border-left: 2px solid var(--line)
+}
+
+.tl-year:last-child .tl-list {
+  padding-bottom: 4px
+}
+
+.tl-it {
+  position: relative;
+  padding-top: 8px
+}
+
+.tl-it + .tl-it {
+  margin-top: 4px
+}
+
+/* ponto na linha; eventos ganham ponto cheio com halo */
+.tl-it::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--pad) - 7px);
+  top: 21px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--bg);
+  border: 2px solid var(--line);
+  transition: border-color .2s, background .2s
+}
+
+.tl-it.k-event::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--soft)
+}
+
+.tl-it:hover::before {
+  border-color: var(--accent)
+}
+
+.tl-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 14px;
+  padding: 13px 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .2s, transform .25s cubic-bezier(.34, 1.56, .64, 1)
+}
+
+.tl-it.k-event .tl-card {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line))
+}
+
+@media (hover: hover) {
+  a.tl-card:hover {
+    border-color: var(--accent);
+    transform: translateX(4px)
+  }
+}
+
+a.tl-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px
+}
+
+.tl-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 12px/1 'Archivo', sans-serif;
+  color: var(--muted)
+}
+
+.tl-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent)
+}
+
+.tl-ic {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.tl-t {
+  font: 700 16px/1.25 'Archivo', sans-serif
+}
+
+.tl-src {
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--muted)
+}
+
+.tl-meta,
+.tl-t,
+.tl-src {
+  grid-column: 1
+}
+
+.tl-go {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
+  color: var(--muted);
+  transition: color .2s
+}
+
+a.tl-card:hover .tl-go {
+  color: var(--accent)
+}
+
+/* celular: o ano vai para cima dos itens, a linha continua à esquerda */
+@media (max-width: 560px) {
+  .tl-year {
+    --pad: 20px;
+    grid-template-columns: 1fr
+  }
+
+  .tl-y > b {
+    position: static;
+    padding: 0 0 12px;
+    font-size: 24px
+  }
+
+  .tl-list {
+    margin-left: 5px
+  }
+
+  .tl-card {
+    padding: 12px 14px
+  }
+}

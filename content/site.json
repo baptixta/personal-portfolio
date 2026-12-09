@@ -327,6 +327,7 @@
           "pt": "participações",
           "en": "appearances"
         },
+        "timeline": true,
         "rows": [
           {
             "cols": [
@@ -334,7 +335,8 @@
               "Game Feel/Juice: Como deixar seu jogo irresistível",
               "Nov 2026"
             ],
-            "url": "https://gdvfestival.com.br/"
+            "url": "https://gdvfestival.com.br/",
+            "kind": "event"
           },
           {
             "cols": [
@@ -342,7 +344,8 @@
               "#34 - BASTIDORES DOS INDIE GAMES",
               "Jul 2026"
             ],
-            "url": "https://youtu.be/HGwBcW7H90c?si=0ifAxHISaQZYnfkv"
+            "url": "https://youtu.be/HGwBcW7H90c?si=0ifAxHISaQZYnfkv",
+            "kind": "podcast"
           },
           {
             "cols": [
@@ -353,7 +356,8 @@
                 "en": "Oct 2025"
               }
             ],
-            "url": "https://podcasters.spotify.com/pod/show/fiapoficial/episodes/FIAP-DECODE-102-Algoritmo-do-Instagram--Duolingo-no-LinkedIn-e-Android-para-PC-e390l6g"
+            "url": "https://podcasters.spotify.com/pod/show/fiapoficial/episodes/FIAP-DECODE-102-Algoritmo-do-Instagram--Duolingo-no-LinkedIn-e-Android-para-PC-e390l6g",
+            "kind": "podcast"
           },
           {
             "cols": [
@@ -361,7 +365,8 @@
               "#109 - Game Design com Baptixta",
               "Jul 2025"
             ],
-            "url": "https://podcasters.spotify.com/pod/show/papinhotech/episodes/GAME-DESIGN-com-Baptixta---Papinho-Tech-109-e35m72n"
+            "url": "https://podcasters.spotify.com/pod/show/papinhotech/episodes/GAME-DESIGN-com-Baptixta---Papinho-Tech-109-e35m72n",
+            "kind": "podcast"
           },
           {
             "cols": [
@@ -372,7 +377,8 @@
                 "en": "May 2025"
               }
             ],
-            "url": "https://open.spotify.com/episode/1jQKave3FqHcbe1Sx2tXm7?si=1943a457545c4291"
+            "url": "https://open.spotify.com/episode/1jQKave3FqHcbe1Sx2tXm7?si=1943a457545c4291",
+            "kind": "podcast"
           },
           {
             "cols": [
@@ -380,7 +386,8 @@
               "#83 - Quem é meu público-alvo?",
               "Mar 2025"
             ],
-            "url": "https://podcasters.spotify.com/pod/show/game-design-de-bolso/episodes/83---Quem--meu-pblico-alvo-e300hp3"
+            "url": "https://podcasters.spotify.com/pod/show/game-design-de-bolso/episodes/83---Quem--meu-pblico-alvo-e300hp3",
+            "kind": "podcast"
           },
           {
             "cols": [
@@ -388,7 +395,8 @@
               "#438 - Dev. de Jogos",
               "Nov 2024"
             ],
-            "url": "https://www.hipsters.tech/desenvolvimento-de-jogos-hipsters-ponto-tech-438/"
+            "url": "https://www.hipsters.tech/desenvolvimento-de-jogos-hipsters-ponto-tech-438/",
+            "kind": "podcast"
           },
           {
             "cols": [
@@ -399,7 +407,8 @@
                 "en": "Oct 2024"
               }
             ],
-            "url": "https://www.youtube.com/live/3gN2gTiEBdY?si=_Gi1Vi-h2TsjTzHL"
+            "url": "https://www.youtube.com/live/3gN2gTiEBdY?si=_Gi1Vi-h2TsjTzHL",
+            "kind": "podcast"
           },
           {
             "cols": [
@@ -410,7 +419,8 @@
                 "en": "Oct 2024"
               }
             ],
-            "url": "https://www.youtube.com/live/x4wTBaHlyfo?si=L-0FcPMwn7_ojCah&t=5666"
+            "url": "https://www.youtube.com/live/x4wTBaHlyfo?si=L-0FcPMwn7_ojCah&t=5666",
+            "kind": "event"
           },
           {
             "cols": [
@@ -421,7 +431,8 @@
                 "en": "Sep 2024"
               }
             ],
-            "url": "https://www.youtube.com/watch?v=at13ZJktSdA"
+            "url": "https://www.youtube.com/watch?v=at13ZJktSdA",
+            "kind": "podcast"
           },
           {
             "cols": [
@@ -429,7 +440,8 @@
               "Como construir sua carreira na indústria de games",
               "Jul 2024"
             ],
-            "url": "https://app.4.events/palestrante-davi-baptista-5055-c18443"
+            "url": "https://app.4.events/palestrante-davi-baptista-5055-c18443",
+            "kind": "event"
           },
           {
             "cols": [
@@ -437,7 +449,8 @@
               "#69 - Combat Design é só luta?",
               "Jul 2024"
             ],
-            "url": "https://open.spotify.com/episode/03ReYFXB0NuuUKy6MNqExi?si=a64bfbda090043a0"
+            "url": "https://open.spotify.com/episode/03ReYFXB0NuuUKy6MNqExi?si=a64bfbda090043a0",
+            "kind": "podcast"
           },
           {
             "cols": [
@@ -448,7 +461,8 @@
                 "en": "Feb 2024"
               }
             ],
-            "url": "https://open.spotify.com/episode/0roZ1pcRq6Pfpwe0uupKMd?si=c7c5e8dcc22e4317"
+            "url": "https://open.spotify.com/episode/0roZ1pcRq6Pfpwe0uupKMd?si=c7c5e8dcc22e4317",
+            "kind": "podcast"
           },
           {
             "cols": [
@@ -459,7 +473,8 @@
                 "en": "Sep 2023"
               }
             ],
-            "url": "https://open.spotify.com/episode/1MZcdLlDzn1ZXLP5QX6vFL?si=93c0668e7c7b4d14"
+            "url": "https://open.spotify.com/episode/1MZcdLlDzn1ZXLP5QX6vFL?si=93c0668e7c7b4d14",
+            "kind": "podcast"
           },
           {
             "cols": [
@@ -470,7 +485,8 @@
                 "en": "Aug 2023"
               }
             ],
-            "url": "https://youtu.be/p8czhkl19s4?si=f7pwzFXFDBgL1guH"
+            "url": "https://youtu.be/p8czhkl19s4?si=f7pwzFXFDBgL1guH",
+            "kind": "interview"
           },
           {
             "cols": [
@@ -481,7 +497,8 @@
                 "en": "Aug 2023"
               }
             ],
-            "url": "https://www.youtube.com/live/dKZrpgrBXgI?si=qJEb7COlQB6uadwb"
+            "url": "https://www.youtube.com/live/dKZrpgrBXgI?si=qJEb7COlQB6uadwb",
+            "kind": "interview"
           },
           {
             "cols": [
@@ -492,7 +509,8 @@
                 "en": "Aug 2023"
               }
             ],
-            "url": "https://open.spotify.com/episode/3W3WPQHKRQXfHINSIgPHkv?si=23aae0d41f1f44e9"
+            "url": "https://open.spotify.com/episode/3W3WPQHKRQXfHINSIgPHkv?si=23aae0d41f1f44e9",
+            "kind": "podcast"
           },
           {
             "cols": [
@@ -500,7 +518,8 @@
               "O que é um Game Designer? | com Davi Baptista",
               "Jul 2023"
             ],
-            "url": "https://youtu.be/tZwKZlx_KsE?si=grbXfmyQcNed0cK5"
+            "url": "https://youtu.be/tZwKZlx_KsE?si=grbXfmyQcNed0cK5",
+            "kind": "interview"
           },
           {
             "cols": [
@@ -508,7 +527,8 @@
               "Fábrica Entrevista #01 2023 - Davi Baptista",
               "Mar 2023"
             ],
-            "url": "https://www.youtube.com/live/WAmk9un9NwI?si=JQdsiiYrvYtBRfBy"
+            "url": "https://www.youtube.com/live/WAmk9un9NwI?si=JQdsiiYrvYtBRfBy",
+            "kind": "interview"
           },
           {
             "cols": [
@@ -516,7 +536,8 @@
               "Davi Arcos Baptista: Game Design",
               "Jun 2022"
             ],
-            "url": "https://www.youtube.com/live/p-rJhp1KMmg?si=dzPXiIkuwiICFEvW"
+            "url": "https://www.youtube.com/live/p-rJhp1KMmg?si=dzPXiIkuwiICFEvW",
+            "kind": "event"
           },
           {
             "cols": [
@@ -527,7 +548,8 @@
                 "en": "May 2022"
               }
             ],
-            "url": "https://open.spotify.com/episode/4UEdJkPlGrxtfMXaBFE6QI?si=0a714b4bcdc24c41"
+            "url": "https://open.spotify.com/episode/4UEdJkPlGrxtfMXaBFE6QI?si=0a714b4bcdc24c41",
+            "kind": "podcast"
           }
         ]
       }
