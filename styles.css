@@ -493,11 +493,11 @@ h2 {
   transform: scale(1.08)
 }
 
-#theme {
+.theme-btn {
   margin-left: 6px
 }
 
-#theme i {
+.theme-btn i {
   display: block;
   width: 25px;
   height: 25px;
@@ -508,11 +508,11 @@ h2 {
   transition: background .2s
 }
 
-[data-theme=dark] #theme i {
+[data-theme=dark] .theme-btn i {
   --i: url(assets/sun.svg)
 }
 
-#theme:hover i {
+.theme-btn:hover i {
   background: var(--accent)
 }
 
@@ -3283,5 +3283,553 @@ a.tl-card:hover .tl-go {
 
   .tl-card {
     padding: 12px 14px
+  }
+}
+
+
+/* ===== nova estrutura: cabeça no canto + menu de ícones no topo (render.mjs: shell) =====
+   substitui a barra lateral: o conteúdo ocupa a largura toda e o topo fica fixo */
+.layout {
+  display: block
+}
+
+.side {
+  position: fixed;
+  inset: 0 0 auto;
+  height: auto;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 24px;
+  overflow: visible;
+  pointer-events: none;
+  /* no topo fica invisível (mesma cor do fundo); rolando, o conteúdo passa por baixo sem brigar com os ícones */
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px)
+}
+
+.side > * {
+  pointer-events: auto
+}
+
+main {
+  padding-top: 132px
+}
+
+/* cabeça: sozinha no canto esquerdo, leva ao "sobre mim" */
+.head {
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: block;
+  width: 60px;
+  height: 60px
+}
+
+.head img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1)
+}
+
+.head:hover img,
+.head:focus-visible img {
+  transform: rotate(-8deg) scale(1.08)
+}
+
+/* menu */
+#nav.dock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0
+}
+
+.dk {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 9px;
+  border-radius: 12px;
+  color: var(--icon);
+  transition: color .2s, background .25s
+}
+
+.dk i {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  background: currentColor;
+  -webkit-mask: var(--i) center/contain no-repeat;
+  mask: var(--i) center/contain no-repeat;
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1)
+}
+
+.dk:hover,
+.dk:focus-visible {
+  color: var(--text)
+}
+
+.dk:hover i {
+  transform: translateY(-2px)
+}
+
+.dk.on {
+  color: var(--accent)
+}
+
+.dk:focus-visible,
+.head:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px
+}
+
+/* nome do ícone num balão embaixo, ao passar o mouse ou focar pelo teclado */
+.dk-tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 4px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font: 700 12px/1 'Archivo', sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s, translate .2s
+}
+
+.dk:hover .dk-tip,
+.dk:focus-visible .dk-tip,
+.head:hover .dk-tip,
+.head:focus-visible .dk-tip {
+  opacity: 1;
+  translate: -50% 0
+}
+
+/* agendar chamada: ícone preto que, no hover, abre uma pílula com o nome.
+   o link tem a largura do ícone e a pílula cresce para a direita por cima, sem empurrar os outros ícones */
+.dk-cta {
+  width: 48px;
+  margin-left: 18px;
+  padding: 0;
+  color: var(--text)
+}
+
+.dk-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 9px;
+  border-radius: 12px;
+  transition: background .25s
+}
+
+.dk-cta .dk-l {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font: italic 700 17px/1 'Archivo', sans-serif;
+  opacity: 0;
+  transition: max-width .35s cubic-bezier(.16, 1, .3, 1), opacity .2s, margin .35s
+}
+
+.dk-cta:hover .dk-pill,
+.dk-cta:focus-visible .dk-pill {
+  background: var(--line)
+}
+
+.dk-cta:hover .dk-l,
+.dk-cta:focus-visible .dk-l {
+  max-width: 14em;
+  opacity: 1;
+  margin: 0 5px 0 10px
+}
+
+.dk-cta:hover i {
+  transform: none
+}
+
+/* idioma e tema continuam pequenos no canto direito */
+.ctrl {
+  top: 38px;
+  right: 24px
+}
+
+/* desktop: o botão de menu e a cópia de idioma/tema do painel não aparecem */
+#menu-btn,
+.dk-ctrl {
+  display: none
+}
+
+/* ===== celular (como no poulo.site): cabeça à esquerda; no meio, botão de menu + pílula de agendar.
+   o menu abre um painel com ícone e nome de cada página, e idioma e tema no fim ===== */
+@media (max-width: 900px) {
+  .side {
+    padding: 14px 12px;
+    gap: 8px
+  }
+
+  .head {
+    left: 12px;
+    width: 42px;
+    height: 42px
+  }
+
+  .head .dk-tip,
+  .ctrl {
+    display: none
+  }
+
+  /* botão de menu: duas linhas que viram um X */
+  #menu-btn {
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--line);
+    color: var(--text);
+    transition: background .2s
+  }
+
+  #menu-btn span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .3s cubic-bezier(.16, 1, .3, 1)
+  }
+
+  body.menu #menu-btn span:first-child {
+    transform: translateY(3.5px) rotate(45deg)
+  }
+
+  body.menu #menu-btn span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg)
+  }
+
+  /* agendar: pílula sempre aberta, com o nome */
+  .dk-cta {
+    width: auto;
+    height: 44px;
+    margin: 0
+  }
+
+  .dk-pill {
+    position: static;
+    padding: 0 16px 0 12px;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg)
+  }
+
+  .dk-cta i {
+    width: 20px;
+    height: 20px
+  }
+
+  .dk-cta .dk-l,
+  .dk-cta:hover .dk-l {
+    max-width: none;
+    opacity: 1;
+    margin: 0 0 0 8px;
+    font-size: 15px
+  }
+
+  .dk-cta:hover .dk-pill,
+  .dk-cta:focus-visible .dk-pill {
+    background: var(--text)
+  }
+
+  /* painel do menu */
+  #nav.dock {
+    position: absolute;
+    top: calc(100% - 4px);
+    left: 50%;
+    width: min(320px, calc(100vw - 24px));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 18px 40px -16px rgb(0 0 0 / .35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -8px) scale(.97);
+    transform-origin: 50% 0;
+    transition: opacity .2s, transform .3s cubic-bezier(.16, 1, .3, 1), visibility 0s .3s
+  }
+
+  body.menu #nav.dock {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition: opacity .2s, transform .3s cubic-bezier(.16, 1, .3, 1)
+  }
+
+  #nav .dk {
+    height: 48px;
+    padding: 0 12px;
+    gap: 14px;
+    color: var(--text)
+  }
+
+  #nav .dk i {
+    width: 22px;
+    height: 22px;
+    color: var(--icon)
+  }
+
+  #nav .dk.on {
+    background: var(--soft);
+    color: var(--accent)
+  }
+
+  #nav .dk.on i {
+    color: var(--accent)
+  }
+
+  #nav .dk:hover i {
+    transform: none
+  }
+
+  /* o balão do desktop vira o nome ao lado do ícone */
+  #nav .dk-tip {
+    position: static;
+    translate: none;
+    opacity: 1;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: 500 16px/1 'Archivo', sans-serif
+  }
+
+  .dk-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+    padding: 12px 12px 6px;
+    border-top: 1px solid var(--line)
+  }
+
+  .dk-ctrl .theme-btn {
+    margin-left: auto;
+    width: 25px;
+    height: 25px;
+    border: 0;
+    background: none;
+    padding: 0;
+    display: grid;
+    place-items: center
+  }
+
+  main {
+    padding-top: 92px
+  }
+}
+
+/* ===== coisas que eu trabalhei: grid de capas no estilo da biblioteca da Steam (render.mjs: library) ===== */
+.lib-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0 18px;
+  font: 700 12px/1 'Archivo', sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted)
+}
+
+.lib-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line)
+}
+
+.lib-head small {
+  font-size: inherit;
+  opacity: .7
+}
+
+.lib {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 22px 18px;
+  margin-bottom: 20px
+}
+
+.lib-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 487 / 700;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ph);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .08);
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s
+}
+
+.lib-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter .3s
+}
+
+/* print recortado na vertical: nome do jogo por cima, sobre um degradê */
+.lib-card.crop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, rgb(0 0 0 / .75))
+}
+
+.lib-t {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  font: 800 19px/1.05 'Archivo', sans-serif;
+  color: #fff;
+  letter-spacing: -.01em
+}
+
+/* hover: a capa sobe e ganha brilho, como na biblioteca */
+.lib-card:hover,
+.lib-card:focus-visible {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 14px 28px -10px rgb(0 0 0 / .45), 0 0 0 2px var(--accent)
+}
+
+.lib-card:hover img {
+  filter: brightness(1.08) saturate(1.1)
+}
+
+.lib-card:focus-visible {
+  outline: none
+}
+
+@media (max-width: 560px) {
+  .lib {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px
+  }
+}
+
+/* na página de jogos, a linha fica só no título "jogos (6)", como na biblioteca */
+.page:has(.lib) > h1.back {
+  border-bottom: 0;
+  padding-bottom: 4px
+}
+
+/* ===== coisas que eu fiz: um cartão por projeto (render.mjs: projects) ===== */
+.page:has(.proj) > h1.back {
+  margin-bottom: 22px
+}
+
+.proj {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 20px
+}
+
+.proj-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card);
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), border-color .2s, box-shadow .3s
+}
+
+.proj-m {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--ph)
+}
+
+.proj-m img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1)
+}
+
+/* sem imagem: o nome curto do projeto em letras grandes, na cor de destaque */
+.proj-m.mark {
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--accent);
+  font: italic 800 clamp(34px, 5vw, 52px)/1 'Archivo', sans-serif;
+  letter-spacing: -.03em
+}
+
+.proj-b {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px
+}
+
+.proj-t {
+  font: 700 17px/1.2 'Archivo', sans-serif
+}
+
+.proj-x {
+  color: var(--muted);
+  vertical-align: 1px
+}
+
+.proj-d {
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--muted)
+}
+
+@media (hover: hover) {
+  .proj-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 28px -14px rgb(0 0 0 / .35)
+  }
+
+  .proj-card:hover .proj-m img {
+    transform: scale(1.04)
+  }
+}
+
+.proj-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px
+}
+
+@media (max-width: 560px) {
+  .proj {
+    grid-template-columns: 1fr
   }
 }

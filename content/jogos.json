@@ -1,0 +1,20 @@
+{
+  "title": {
+    "pt": "coisas que eu trabalhei",
+    "en": "things I've worked on"
+  },
+  "seo": {
+    "description": {
+      "pt": "Jogos em que Davi Baptixta trabalhou como game designer: Pimbolas, Cobra Kai 2: Dojo's Rising, Chico Bento (Roblox), Avalon, Rasek e Atlas Wars.",
+      "en": "Games Davi Baptixta worked on as a game designer: Pimbolas, Cobra Kai 2: Dojo's Rising, Chico Bento (Roblox), Avalon, Rasek and Atlas Wars."
+    }
+  },
+  "library": [
+    { "page": "pimbolas", "title": "Pimbolas", "img": "assets/pimbolas.png" },
+    { "page": "cobra-kai-2", "title": "Cobra Kai 2: Dojo's Rising", "img": "assets/ck2.png" },
+    { "page": "chico-bento", "title": "Chico Bento (Roblox)", "img": "assets/chico_bento.png" },
+    { "page": "avalon", "title": "Avalon", "img": "assets/avalon.png" },
+    { "page": "rasek", "title": "Rasek", "img": "assets/rasek/print-1.jpg", "crop": true },
+    { "page": "atlas-wars", "title": "Atlas Wars", "img": "https://i.ytimg.com/vi/rCbqVuOVXUc/maxresdefault.jpg", "crop": true }
+  ]
+}
