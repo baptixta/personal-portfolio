@@ -3841,10 +3841,10 @@ main {
   left: 50%;
   width: min(calc(100vw - 32px), 1100px);
   translate: -50% 0;
-  margin: 8px 0 56px;
+  margin: 8px 0 88px;
   text-align: center;
   font-family: 'Archivo', sans-serif;
-  font-size: clamp(30px, 6.4vw, 68px);
+  font-size: clamp(27px, 5.76vw, 61px);
   line-height: 1.08;
   letter-spacing: -.035em;
   color: var(--text)
@@ -3924,7 +3924,7 @@ main {
 
 @media (max-width: 560px) {
   .hero {
-    font-size: clamp(20px, 6.4vw, 40px);
-    margin-bottom: 40px
+    font-size: clamp(18px, 5.76vw, 36px);
+    margin-bottom: 60px
   }
 }
