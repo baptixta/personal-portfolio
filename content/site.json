@@ -196,8 +196,8 @@
     {
       "icon": "assets/nav/briefcase.svg",
       "label": {
-        "pt": "serviços que eu presto",
-        "en": "services I offer"
+        "pt": "serviços",
+        "en": "services"
       },
       "page": "services"
     },
