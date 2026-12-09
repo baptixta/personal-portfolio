@@ -531,7 +531,18 @@ export function createRenderer(D, lang) {
     ${contact()}</div>`;
   };
 
-  const view = (key, p) => `<div class="view">${p ? (p.parent ? edition(p) : p.newsletter ? newsletter(p) : p.levels ? guia(p) : Array.isArray(p.zines) ? zines(p) : page(p)) : home()}</div>`;
+  // subpáginas (cada jogo, guia, zines): pílula acima do título que volta para a seção do menu a que pertencem
+  // (o item do dock cujo "match" inclui a página)
+  const up = key => {
+    const root = String(key || '').split('/')[0];
+    const it = root && arr(D.dock).find(d => d.page != null && d.page !== root && arr(d.match).includes(root));
+    return it ? `<a class="up" href="${href(it.page)}"><span class="up-a" aria-hidden="true">←</span><i style="--i:url(${esc(u(it.icon))})" aria-hidden="true"></i>${esc(it.label)}</a>` : '';
+  };
+  const view = (key, p) => {
+    const html = p ? (p.parent ? edition(p) : p.newsletter ? newsletter(p) : p.levels ? guia(p) : Array.isArray(p.zines) ? zines(p) : page(p)) : home();
+    const back = p ? up(key) : '';
+    return `<div class="view">${back ? html.replace(/^(<div class="page[^"]*">)/, (m) => m + back) : html}</div>`;
+  };
 
   /* ---------- SEO ---------- */
   const plain = x => String(t(x) ?? '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();

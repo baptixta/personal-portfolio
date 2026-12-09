@@ -4121,3 +4121,48 @@ main {
   opacity: 0;
   transition: scale .2s ease-in, opacity .2s
 }
+
+/* ===== volta para a seção (coisas que eu trabalhei / coisas que eu fiz) nas subpáginas (render.mjs: up) ===== */
+.up {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: 600 14px/1 'Archivo', sans-serif;
+  text-decoration: none;
+  transition: border-color .2s, color .2s
+}
+
+.up i {
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  -webkit-mask: var(--i) center/contain no-repeat;
+  mask: var(--i) center/contain no-repeat
+}
+
+.up-a {
+  color: var(--muted);
+  transition: translate .2s cubic-bezier(.34, 1.56, .64, 1), color .2s
+}
+
+.up:hover,
+.up:focus-visible {
+  border-color: var(--accent)
+}
+
+.up:hover .up-a,
+.up:focus-visible .up-a {
+  translate: -3px 0;
+  color: var(--accent)
+}
+
+.up:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px
+}
