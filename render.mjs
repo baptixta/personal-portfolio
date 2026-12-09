@@ -333,6 +333,20 @@ export function createRenderer(D, lang) {
     }).join('')}</div>`;
   };
 
+  /* ---------- topo do "sobre mim": cabeça com balão de fala, nome, frase; pontos fortes e ferramentas ----------
+     sobre.json → hello: { bubble, name, line }, strengths: { title, items }, tools: { title, items: [{ name, icon? }] } */
+  const hello = p => {
+    const H = p.hello, S = p.strengths, F = p.tools;
+    const tool = x => `<span class="ab-tool" role="listitem">${x.icon ? `<i style="--i:url(${esc(u(x.icon))})" aria-hidden="true"></i>` : ''}${esc(x.name)}</span>`;
+    return `<header class="ab-top">
+      <div class="ab-me"><img src="${esc(u(site.avatar))}" alt=""><p class="ab-bubble" data-lines="${esc(JSON.stringify(arr(H.bubble).map(x => String(t(x)))))}">${esc(arr(H.bubble)[0])}</p></div>
+      <h1 class="ab-name">${rich(H.name)}</h1>
+      <p class="ab-line">${rich(H.line)}</p>
+    </header>
+    ${S ? `<section class="sec ab-sec"><h2>${rich(S.title)}</h2><div class="ab-strengths" role="list">${arr(S.items).map(i => `<span role="listitem">${rich(i)}</span>`).join('')}</div></section>` : ''}
+    ${F ? `<section class="sec ab-sec"><h2>${rich(F.title)}</h2><div class="ab-tools" role="list">${arr(F.items).map(tool).join('')}</div></section>` : ''}`;
+  };
+
   const page = p => {
     const T = esc(p.title);
     const vid = id => id ? `<div class="video"><iframe src="${/^https?:/.test(id) ? esc(id) : 'https://www.youtube-nocookie.com/embed/' + esc(id)}" allowfullscreen loading="lazy" title="${T} — video"></iframe></div>` : '';
@@ -364,12 +378,13 @@ export function createRenderer(D, lang) {
     const links = arr(p.links).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${rich(l.label)} ↗</a>`).join('');
     const shots = shotsOf(p.screenshots, T);
     const resp = arr(p.responsabilidades).map(r => `<div class="resp">${rich(r.title)}${r.items.map(i => `<span>${rich(i)}</span>`).join('')}</div>`).join('');
-    return `<div class="page"><h1 class="back"><span>${rich(p.title)}</span></h1>${library(p.library)}${projects(p.projects)}${hand(p.cards)}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}
+    const head = p.hello ? hello(p) : `<h1 class="back"><span>${rich(p.title)}</span></h1>`;
+    return `<div class="page">${head}${library(p.library)}${projects(p.projects)}${hand(p.cards)}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}
     ${links ? `<div class="links">${links}</div>` : ''}
     ${shots ? `<div class="shots">${shots}</div>` : ''}
     ${p.description ? `<p class="desc">${nl(p.description)}</p>` : ''}
     ${resp ? `<section class="sec"><h2 class="sub">${rich(D.ui.resp)}</h2>${resp}</section>` : ''}
-    ${arr(p.sections).map(s => `<section class="sec"><h2 class="sub">${rich(s.title)}</h2>${arr(s.blocks).map(blk).join('')}${gallery(s.gallery)}${logos(s.logos)}${hand(s.cards || s.images)}</section>`).join('')}
+    ${arr(p.sections).map(s => `<section class="sec"><h2${s.lined ? '' : ' class="sub"'}>${rich(s.title)}</h2>${arr(s.blocks).map(blk).join('')}${gallery(s.gallery)}${logos(s.logos)}${hand(s.cards || s.images)}</section>`).join('')}
     ${contact()}</div>`;
   };
 
