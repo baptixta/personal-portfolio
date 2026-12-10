@@ -4236,3 +4236,63 @@ main {
     padding: 0 12px
   }
 }
+
+/* ===== agendar chamada sempre à mostra no desktop (como no celular), com destaque ===== */
+@media (min-width: 901px) {
+  .dk-cta {
+    width: auto;
+    height: 46px;
+    margin-left: 14px
+  }
+
+  .dk-pill {
+    position: static;
+    height: 100%;
+    padding: 0 18px 0 14px;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg);
+    transition: background .25s, color .25s, translate .25s cubic-bezier(.34, 1.56, .64, 1)
+  }
+
+  .dk-cta i {
+    width: 22px;
+    height: 22px
+  }
+
+  .dk-cta .dk-l,
+  .dk-cta:hover .dk-l,
+  .dk-cta:focus-visible .dk-l {
+    max-width: none;
+    opacity: 1;
+    margin: 0 0 0 9px;
+    font-size: 16px
+  }
+
+  /* hover: a pílula fica na cor de destaque e sobe um pouco (sem brilho, flat) */
+  .dk-cta:hover .dk-pill,
+  .dk-cta:focus-visible .dk-pill {
+    background: var(--accent);
+    color: #fff;
+    translate: 0 -2px
+  }
+}
+
+/* hover no agendar: o calendário balança como um despertador e dá um pulinho */
+@keyframes cal-ring {
+  0% { transform: none }
+  12% { transform: translateY(-3px) rotate(-16deg) scale(1.12) }
+  24% { transform: translateY(-3px) rotate(14deg) scale(1.12) }
+  36% { transform: translateY(-2px) rotate(-11deg) scale(1.08) }
+  48% { transform: translateY(-1px) rotate(8deg) scale(1.05) }
+  60% { transform: rotate(-4deg) }
+  72% { transform: rotate(2deg) }
+  100% { transform: none }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dk-cta:hover i,
+  .dk-cta:focus-visible i {
+    animation: cal-ring .9s cubic-bezier(.36, .07, .19, .97)
+  }
+}
