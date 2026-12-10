@@ -59,22 +59,40 @@
       ]
     }
   ],
-  "sections": [
-    {
-      "title": {
-        "pt": "minha experiência",
-        "en": "my experience"
-      },
-      "blocks": [
+  "ficha": {
+    "classe": "game designer",
+    "rows": [
+      [
         {
-          "pt": "Esse é um dos jogos mais desafiadores que trabalhei como game designer. Trabalhar num MMORPG está me fez a entender melhor como integrar cada um dos sistemas de forma que eles se conectem e estejam interligados entre eles e fiquem fluídos com a gameplay.",
-          "en": "This is one of the most challenging games I've worked on as a game designer. Working on an MMORPG helped me better understand how to integrate each system so that they connect and interact with each other while remaining fluid with the gameplay."
+          "pt": "estúdio",
+          "en": "studio"
+        },
+        "Dumativa, Cerol"
+      ],
+      [
+        {
+          "pt": "gênero",
+          "en": "genre"
+        },
+        "MMORPG"
+      ],
+      [
+        {
+          "pt": "plataformas",
+          "en": "platforms"
+        },
+        "PC (Steam)"
+      ],
+      [
+        {
+          "pt": "status",
+          "en": "status"
         },
         {
-          "pt": "A quantidade massiva de conteúdo que esse tipo de jogo tem também está me ensinou muito sobre como lidar com diversas situações e melhorar minhas habilidades de balanceamento de gameplay visando todas classes que o jogo tem, missões, inimigos, e todas outras variáveis dessa equação.",
-          "en": "The massive amount of content in this type of game also taught me a lot about how to handle various situations and improve my gameplay balancing skills, considering all the classes in the game, missions, enemies, and all the other variables in the equation."
+          "pt": "em desenvolvimento",
+          "en": "in development"
         }
       ]
-    }
-  ]
+    ]
+  }
 }

@@ -387,13 +387,24 @@ export function createRenderer(D, lang) {
       : (b.img || b.src) ? fig(b) : vid(b.video);
     const links = arr(p.links).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${rich(l.label)} ↗</a>`).join('');
     const shots = shotsOf(p.screenshots, T);
-    const resp = arr(p.responsabilidades).map(r => `<div class="resp">${rich(r.title)}${r.items.map(i => `<span>${rich(i)}</span>`).join('')}</div>`).join('');
+    // responsabilidades: cada área vira um título com as tarefas em etiquetas (tira o "•" e o negrito do texto)
+    const bare = x => String(t(x) ?? '').replace(/^\s*•\s*/, '').replace(/\*\*/g, '');
+    const resp = arr(p.responsabilidades).map(r => `<div class="sk"><h3 class="sk-t">${esc(bare(r.title))}</h3><div class="sk-tags" role="list">${r.items.map(i => `<span role="listitem">${esc(bare(i))}</span>`).join('')}</div></div>`).join('');
+    // ficha do jogo, como uma ficha de personagem de RPG: { ficha: { classe?, rows: [[rótulo, valor]] } }
+    const f = p.ficha;
+    const ficha = f ? `<aside class="gfic" aria-label="${lang === 'pt' ? 'ficha do jogo' : 'game sheet'}">
+      <div class="gfic-top"><span>${lang === 'pt' ? 'ficha do jogo' : 'game sheet'}</span><span class="gfic-star" aria-hidden="true">✦</span></div>
+      <p class="gfic-name">${rich(p.title)}</p>
+      ${f.classe ? `<p class="gfic-class"><span>${lang === 'pt' ? 'classe' : 'class'}</span>${rich(f.classe)}</p>` : ''}
+      <div class="gfic-rows" role="list">${arr(f.rows).map(([k, v]) => `<div class="gfic-row" role="listitem"><span class="gfic-k">${rich(k)}</span><span class="gfic-dots" aria-hidden="true"></span><span class="gfic-v">${rich(v)}</span></div>`).join('')}</div>
+    </aside>` : '';
     const head = p.hello ? hello(p) : `<h1 class="back"><span>${rich(p.title)}</span></h1>`;
     return `<div class="page">${head}${library(p.library)}${shelves(p.shelves)}${projects(p.projects)}${hand(p.cards)}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}
     ${links ? `<div class="links">${links}</div>` : ''}
     ${shots ? `<div class="shots">${shots}</div>` : ''}
     ${p.description ? `<p class="desc">${nl(p.description)}</p>` : ''}
-    ${resp ? `<section class="sec"><h2 class="sub">${rich(D.ui.resp)}</h2>${resp}</section>` : ''}
+    ${ficha}
+    ${resp ? `<section class="sec"><h2 class="sub">${rich(D.ui.resp)}</h2><div class="skills">${resp}</div></section>` : ''}
     ${arr(p.sections).map(s => `<section class="sec"><h2${s.lined ? '' : ' class="sub"'}>${rich(s.title)}</h2>${arr(s.blocks).map(blk).join('')}${gallery(s.gallery)}${logos(s.logos)}${hand(s.cards || s.images)}</section>`).join('')}
     ${contact()}</div>`;
   };

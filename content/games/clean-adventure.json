@@ -19,66 +19,49 @@
     "pt": "use sua ARMA DE SABÃO pra se defender dos GERMES! as ruas estão cheias deles, então se proteja com os itens coletáveis nessa aventura top-down educativa.",
     "en": "use your SOAP GUN to defend yourself from GERMS! the streets are full of them, so keep yourself safe with the collectable items in this educational top-down adventure."
   },
-  "sections": [
-    {
-      "title": {
-        "pt": "ficha",
-        "en": "details"
-      },
-      "blocks": [
-        {
-          "rows": [
-            {
-              "cols": [
-                {
-                  "pt": "gênero",
-                  "en": "genre"
-                },
-                {
-                  "pt": "aventura, educativo",
-                  "en": "adventure, educational"
-                }
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "meu papel",
-                  "en": "my role"
-                },
-                {
-                  "pt": "trilha sonora e design de áudio",
-                  "en": "soundtrack and audio design"
-                }
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "feito com",
-                  "en": "made with"
-                },
-                "Unity, Blender, Photoshop"
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "plataformas",
-                  "en": "platforms"
-                },
-                "Windows"
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "seo": {
     "description": {
       "pt": "Clean Adventure: use sua ARMA DE SABÃO pra se defender dos GERMES! as ruas estão cheias deles, então se proteja com os itens coletáveis nessa aventura top-",
       "en": "Clean Adventure: use your SOAP GUN to defend yourself from GERMS! the streets are full of them, so keep yourself safe with the collectable items in this ed"
     }
+  },
+  "ficha": {
+    "classe": {
+      "pt": "trilha sonora e design de áudio",
+      "en": "soundtrack and audio design"
+    },
+    "rows": [
+      [
+        {
+          "pt": "equipe",
+          "en": "party"
+        },
+        "Nano Knight Studio: Felipe Godoy, Rafa Natali, DemonCliff, Baptixta"
+      ],
+      [
+        {
+          "pt": "gênero",
+          "en": "genre"
+        },
+        {
+          "pt": "aventura, educativo",
+          "en": "adventure, educational"
+        }
+      ],
+      [
+        {
+          "pt": "feito com",
+          "en": "made with"
+        },
+        "Unity, Blender, Photoshop"
+      ],
+      [
+        {
+          "pt": "plataformas",
+          "en": "platforms"
+        },
+        "Windows"
+      ]
+    ]
   }
 }
