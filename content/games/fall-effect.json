@@ -1,0 +1,81 @@
+{
+  "title": "Fall Effect",
+  "screenshots": [
+    "assets/itch/fall-effect/cover.jpg",
+    "assets/itch/fall-effect/print-1.jpg",
+    "assets/itch/fall-effect/print-2.jpg",
+    "assets/itch/fall-effect/print-3.jpg"
+  ],
+  "links": [
+    {
+      "label": {
+        "pt": "jogar no itch.io",
+        "en": "play on itch.io"
+      },
+      "url": "https://nanoknightstudio.itch.io/fall-effect"
+    }
+  ],
+  "description": {
+    "pt": "cuidado onde pisa! controle o Nano Knight numa aventura em que cada ação tem um efeito colateral. seus ataques são muito fortes, mas toda ação tem uma reação, então escolha bem. sobreviva às ondas!",
+    "en": "watch your steps! control Nano Knight in an adventure where every action has a side effect. your attacks are really powerful, but every action has a reaction, so choose wisely. survive the waves!"
+  },
+  "sections": [
+    {
+      "title": {
+        "pt": "ficha",
+        "en": "details"
+      },
+      "blocks": [
+        {
+          "rows": [
+            {
+              "cols": [
+                {
+                  "pt": "jam",
+                  "en": "jam"
+                },
+                "MAGE JAM"
+              ]
+            },
+            {
+              "cols": [
+                {
+                  "pt": "gênero",
+                  "en": "genre"
+                },
+                {
+                  "pt": "ação, arcade 3D",
+                  "en": "action, 3D arcade"
+                }
+              ]
+            },
+            {
+              "cols": [
+                {
+                  "pt": "feito com",
+                  "en": "made with"
+                },
+                "Unity, Blender, Photoshop, Illustrator, FL Studio"
+              ]
+            },
+            {
+              "cols": [
+                {
+                  "pt": "plataformas",
+                  "en": "platforms"
+                },
+                "Windows"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seo": {
+    "description": {
+      "pt": "Fall Effect: cuidado onde pisa! controle o Nano Knight numa aventura em que cada ação tem um efeito colateral. seus ataques são muito fortes, mas toda ação",
+      "en": "Fall Effect: watch your steps! control Nano Knight in an adventure where every action has a side effect. your attacks are really powerful, but every action"
+    }
+  }
+}

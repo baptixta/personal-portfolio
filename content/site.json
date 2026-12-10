@@ -182,7 +182,7 @@
         "en": "things I've worked on"
       },
       "page": "jogos",
-      "match": ["pimbolas", "cobra-kai-2", "chico-bento", "avalon", "rasek", "atlas-wars"]
+      "match": ["pimbolas", "cobra-kai-2", "chico-bento", "avalon", "rasek", "atlas-wars", "woe", "fall-effect", "odins-delivery", "clean-adventure", "out-of-control", "skate-create", "7noites"]
     },
     {
       "icon": "assets/logo.svg",
@@ -220,6 +220,13 @@
     "sobre": "content/sobre.json",
     "rasek": "content/games/rasek.json",
     "atlas-wars": "content/games/atlas-wars.json",
+    "woe": "content/games/woe.json",
+    "fall-effect": "content/games/fall-effect.json",
+    "odins-delivery": "content/games/odins-delivery.json",
+    "clean-adventure": "content/games/clean-adventure.json",
+    "out-of-control": "content/games/out-of-control.json",
+    "skate-create": "content/games/skate-create.json",
+    "7noites": "content/games/7noites.json",
     "services": "content/services.json",
     "guia-game-designer": "guia/guia.json",
     "media-kit": "content/media-kit.json",

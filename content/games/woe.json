@@ -1,0 +1,84 @@
+{
+  "title": "Woe",
+  "screenshots": [
+    "assets/itch/woe/cover.jpg",
+    "assets/itch/woe/print-1.jpg",
+    "assets/itch/woe/print-2.jpg",
+    "assets/itch/woe/print-3.jpg"
+  ],
+  "links": [
+    {
+      "label": {
+        "pt": "jogar no itch.io",
+        "en": "play on itch.io"
+      },
+      "url": "https://nanoknightstudio.itch.io/woe"
+    }
+  ],
+  "description": {
+    "pt": "Woe é sobre lidar consigo mesmo. enfrente seu eu interior e derrote os medos presos dentro da sua mente nesse bullet hell gótico cheio de chefões.",
+    "en": "Woe is about dealing with yourself. face your inner self and defeat the fears trapped inside your mind in this gothic, boss-filled bullet hell."
+  },
+  "sections": [
+    {
+      "title": {
+        "pt": "ficha",
+        "en": "details"
+      },
+      "blocks": [
+        {
+          "rows": [
+            {
+              "cols": [
+                {
+                  "pt": "jam",
+                  "en": "jam"
+                },
+                "Bullet Hell Jam 2022"
+              ]
+            },
+            {
+              "cols": [
+                {
+                  "pt": "gênero",
+                  "en": "genre"
+                },
+                {
+                  "pt": "tiro, bullet hell",
+                  "en": "shooter, bullet hell"
+                }
+              ]
+            },
+            {
+              "cols": [
+                {
+                  "pt": "feito com",
+                  "en": "made with"
+                },
+                "Unity, Aseprite, FL Studio"
+              ]
+            },
+            {
+              "cols": [
+                {
+                  "pt": "plataformas",
+                  "en": "platforms"
+                },
+                {
+                  "pt": "navegador e Windows",
+                  "en": "browser and Windows"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seo": {
+    "description": {
+      "pt": "Woe: Woe é sobre lidar consigo mesmo. enfrente seu eu interior e derrote os medos presos dentro da sua mente nesse bullet hell gótico cheio de chefões.",
+      "en": "Woe: Woe is about dealing with yourself. face your inner self and defeat the fears trapped inside your mind in this gothic, boss-filled bullet hell."
+    }
+  }
+}

@@ -312,13 +312,20 @@ export function createRenderer(D, lang) {
 
   /* biblioteca de jogos (estilo grid da Steam): { library: [{ page, title, img, crop? }] }
      capa vertical que leva à página do jogo; crop: true recorta um print na vertical e escreve o nome por cima */
-  const library = list => {
+  // estantes: { shelves: [{ title, wide?, games }] } — várias seções na mesma página.
+  // wide: capas horizontais (itch.io, 16:9) com o nome embaixo, em vez das capas verticais
+  const library = (list, title, wide) => {
     const gs = arr(list);
     if (!gs.length) return '';
-    return `<div class="lib-head"><span>${lang === 'pt' ? 'jogos' : 'games'} <small>(${gs.length})</small></span></div>
-    <div class="lib" role="list">${gs.map(g => `<a class="lib-card${g.crop ? ' crop' : ''}" role="listitem" href="${href(g.page)}" aria-label="${esc(g.title)}">
-      <img src="${esc(u(g.img))}" alt="" loading="lazy" draggable="false">${g.crop ? `<span class="lib-t" aria-hidden="true">${esc(g.title)}</span>` : ''}</a>`).join('')}</div>`;
+    const name = title ? rich(title) : (lang === 'pt' ? 'jogos' : 'games');
+    const card = g => wide
+      ? `<a class="lib-card wide${g.pixel ? ' pixel' : ''}" role="listitem" href="${href(g.page)}"><span class="lib-img"><img src="${esc(u(g.img))}" alt="" loading="lazy" draggable="false"></span><span class="lib-n">${esc(g.title)}</span></a>`
+      : `<a class="lib-card${g.crop ? ' crop' : ''}" role="listitem" href="${href(g.page)}" aria-label="${esc(g.title)}">
+      <img src="${esc(u(g.img))}" alt="" loading="lazy" draggable="false">${g.crop ? `<span class="lib-t" aria-hidden="true">${esc(g.title)}</span>` : ''}</a>`;
+    return `<h2 class="lib-head"><span>${name} <small>(${gs.length})</small></span></h2>
+    <div class="lib${wide ? ' lib-wide' : ''}" role="list">${gs.map(card).join('')}</div>`;
   };
+  const shelves = list => arr(list).map(s => library(s.games, s.title, s.wide)).join('');
 
   /* projetos ("coisas que eu fiz"): { projects: [{ title, text, img? | mark?, page | url }] }
      sem imagem, o cartão mostra "mark" em letras grandes; url de fora abre em nova aba, "/..." é página à parte do site */
@@ -382,7 +389,7 @@ export function createRenderer(D, lang) {
     const shots = shotsOf(p.screenshots, T);
     const resp = arr(p.responsabilidades).map(r => `<div class="resp">${rich(r.title)}${r.items.map(i => `<span>${rich(i)}</span>`).join('')}</div>`).join('');
     const head = p.hello ? hello(p) : `<h1 class="back"><span>${rich(p.title)}</span></h1>`;
-    return `<div class="page">${head}${library(p.library)}${projects(p.projects)}${hand(p.cards)}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}
+    return `<div class="page">${head}${library(p.library)}${shelves(p.shelves)}${projects(p.projects)}${hand(p.cards)}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}
     ${links ? `<div class="links">${links}</div>` : ''}
     ${shots ? `<div class="shots">${shots}</div>` : ''}
     ${p.description ? `<p class="desc">${nl(p.description)}</p>` : ''}

@@ -1,0 +1,84 @@
+{
+  "title": "Out of the Control",
+  "screenshots": [
+    "assets/itch/out-of-control/cover.jpg",
+    "assets/itch/out-of-control/print-1.jpg",
+    "assets/itch/out-of-control/print-2.jpg",
+    "assets/itch/out-of-control/print-3.jpg"
+  ],
+  "links": [
+    {
+      "label": {
+        "pt": "jogar no itch.io",
+        "en": "play on itch.io"
+      },
+      "url": "https://nanoknightstudio.itch.io/out-of-the-control"
+    }
+  ],
+  "description": {
+    "pt": "plataforma em pixel art feito na GMTK Game Jam 2020, que teve o tema \"out of control\".",
+    "en": "a pixel art platformer made for GMTK Game Jam 2020, whose theme was \"out of control\"."
+  },
+  "sections": [
+    {
+      "title": {
+        "pt": "ficha",
+        "en": "details"
+      },
+      "blocks": [
+        {
+          "rows": [
+            {
+              "cols": [
+                {
+                  "pt": "jam",
+                  "en": "jam"
+                },
+                "GMTK Game Jam 2020"
+              ]
+            },
+            {
+              "cols": [
+                {
+                  "pt": "gênero",
+                  "en": "genre"
+                },
+                {
+                  "pt": "plataforma, aventura",
+                  "en": "platformer, adventure"
+                }
+              ]
+            },
+            {
+              "cols": [
+                {
+                  "pt": "feito com",
+                  "en": "made with"
+                },
+                "Unity"
+              ]
+            },
+            {
+              "cols": [
+                {
+                  "pt": "plataformas",
+                  "en": "platforms"
+                },
+                {
+                  "pt": "navegador e Windows",
+                  "en": "browser and Windows"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seo": {
+    "description": {
+      "pt": "Out of the Control: plataforma em pixel art feito na GMTK Game Jam 2020, que teve o tema \"out of control\".",
+      "en": "Out of the Control: a pixel art platformer made for GMTK Game Jam 2020, whose theme was \"out of control\"."
+    }
+  }
+}

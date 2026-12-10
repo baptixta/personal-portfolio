@@ -5,16 +5,40 @@
   },
   "seo": {
     "description": {
-      "pt": "Jogos em que Davi Baptixta trabalhou como game designer: Pimbolas, Cobra Kai 2: Dojo's Rising, Chico Bento (Roblox), Avalon, Rasek e Atlas Wars.",
-      "en": "Games Davi Baptixta worked on as a game designer: Pimbolas, Cobra Kai 2: Dojo's Rising, Chico Bento (Roblox), Avalon, Rasek and Atlas Wars."
+      "pt": "Jogos em que Davi Baptixta trabalhou: jogos comerciais como Pimbolas, Cobra Kai 2: Dojo's Rising e Chico Bento (Roblox), jogos de game jam da Nano Knight Studio e projetos pessoais.",
+      "en": "Games Davi Baptixta worked on: commercial games like Pimbolas, Cobra Kai 2: Dojo's Rising and Chico Bento (Roblox), game jam games by Nano Knight Studio and personal projects."
     }
   },
-  "library": [
-    { "page": "pimbolas", "title": "Pimbolas", "img": "assets/pimbolas.png" },
-    { "page": "cobra-kai-2", "title": "Cobra Kai 2: Dojo's Rising", "img": "assets/ck2.png" },
-    { "page": "chico-bento", "title": "Chico Bento (Roblox)", "img": "assets/chico_bento.png" },
-    { "page": "avalon", "title": "Avalon", "img": "assets/avalon.png" },
-    { "page": "rasek", "title": "Rasek", "img": "assets/rasek/print-1.jpg", "crop": true },
-    { "page": "atlas-wars", "title": "Atlas Wars", "img": "https://i.ytimg.com/vi/rCbqVuOVXUc/maxresdefault.jpg", "crop": true }
+  "shelves": [
+    {
+      "title": { "pt": "jogos comerciais", "en": "commercial games" },
+      "games": [
+        { "page": "pimbolas", "title": "Pimbolas", "img": "assets/pimbolas.png" },
+        { "page": "cobra-kai-2", "title": "Cobra Kai 2: Dojo's Rising", "img": "assets/ck2.png" },
+        { "page": "chico-bento", "title": "Chico Bento (Roblox)", "img": "assets/chico_bento.png" },
+        { "page": "avalon", "title": "Avalon", "img": "assets/avalon.png" },
+        { "page": "rasek", "title": "Rasek", "img": "assets/rasek/print-1.jpg", "crop": true },
+        { "page": "atlas-wars", "title": "Atlas Wars", "img": "https://i.ytimg.com/vi/rCbqVuOVXUc/maxresdefault.jpg", "crop": true }
+      ]
+    },
+    {
+      "title": { "pt": "jogos de game jam", "en": "game jam games" },
+      "wide": true,
+      "games": [
+        { "page": "woe", "title": "Woe", "img": "assets/itch/woe/cover.jpg" },
+        { "page": "fall-effect", "title": "Fall Effect", "img": "assets/itch/fall-effect/cover.jpg" },
+        { "page": "odins-delivery", "title": "Odin's Delivery", "img": "assets/itch/odins-delivery/cover.jpg" },
+        { "page": "clean-adventure", "title": "Clean Adventure", "img": "assets/itch/clean-adventure/cover.jpg" },
+        { "page": "out-of-control", "title": "Out of the Control", "img": "assets/itch/out-of-control/cover.jpg" }
+      ]
+    },
+    {
+      "title": { "pt": "projetos pessoais", "en": "personal projects" },
+      "wide": true,
+      "games": [
+        { "page": "skate-create", "title": "skate create", "img": "assets/itch/skate-create/cover.png" },
+        { "page": "7noites", "title": "7noites", "img": "assets/itch/7noites/cover.gif", "pixel": true }
+      ]
+    }
   ]
 }

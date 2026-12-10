@@ -1,0 +1,84 @@
+{
+  "title": "Clean Adventure",
+  "screenshots": [
+    "assets/itch/clean-adventure/cover.jpg",
+    "assets/itch/clean-adventure/print-1.jpg",
+    "assets/itch/clean-adventure/print-2.jpg",
+    "assets/itch/clean-adventure/print-3.jpg"
+  ],
+  "links": [
+    {
+      "label": {
+        "pt": "jogar no itch.io",
+        "en": "play on itch.io"
+      },
+      "url": "https://nanoknightstudio.itch.io/cleanadventure"
+    }
+  ],
+  "description": {
+    "pt": "use sua ARMA DE SABÃO pra se defender dos GERMES! as ruas estão cheias deles, então se proteja com os itens coletáveis nessa aventura top-down educativa.",
+    "en": "use your SOAP GUN to defend yourself from GERMS! the streets are full of them, so keep yourself safe with the collectable items in this educational top-down adventure."
+  },
+  "sections": [
+    {
+      "title": {
+        "pt": "ficha",
+        "en": "details"
+      },
+      "blocks": [
+        {
+          "rows": [
+            {
+              "cols": [
+                {
+                  "pt": "gênero",
+                  "en": "genre"
+                },
+                {
+                  "pt": "aventura, educativo",
+                  "en": "adventure, educational"
+                }
+              ]
+            },
+            {
+              "cols": [
+                {
+                  "pt": "meu papel",
+                  "en": "my role"
+                },
+                {
+                  "pt": "trilha sonora e design de áudio",
+                  "en": "soundtrack and audio design"
+                }
+              ]
+            },
+            {
+              "cols": [
+                {
+                  "pt": "feito com",
+                  "en": "made with"
+                },
+                "Unity, Blender, Photoshop"
+              ]
+            },
+            {
+              "cols": [
+                {
+                  "pt": "plataformas",
+                  "en": "platforms"
+                },
+                "Windows"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seo": {
+    "description": {
+      "pt": "Clean Adventure: use sua ARMA DE SABÃO pra se defender dos GERMES! as ruas estão cheias deles, então se proteja com os itens coletáveis nessa aventura top-",
+      "en": "Clean Adventure: use your SOAP GUN to defend yourself from GERMS! the streets are full of them, so keep yourself safe with the collectable items in this ed"
+    }
+  }
+}
