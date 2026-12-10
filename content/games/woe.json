@@ -1,5 +1,6 @@
 {
   "title": "Woe",
+  "trailer": "FSfmabDU0lc",
   "screenshots": [
     "assets/itch/woe/cover.jpg",
     "assets/itch/woe/print-1.jpg",
@@ -73,5 +74,18 @@
         }
       ]
     ]
-  }
+  },
+  "sections": [
+    {
+      "title": {
+        "pt": "como fizemos em 10 dias",
+        "en": "how we made it in 10 days"
+      },
+      "blocks": [
+        {
+          "video": "fhioDUcQxcc"
+        }
+      ]
+    }
+  ]
 }

@@ -1,5 +1,9 @@
 {
   "title": "7noites",
+  "gameplay": {
+    "src": "assets/itch/7noites/gameplay.gif",
+    "pixel": true
+  },
   "screenshots": [
     "assets/itch/7noites/cover.gif"
   ],

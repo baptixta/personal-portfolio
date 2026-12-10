@@ -4519,3 +4519,15 @@ h2.lib-head {
     padding-left: 0
   }
 }
+
+/* GIF de gameplay no lugar do trailer (jogos sem vídeo no YouTube) */
+.media.gameplay {
+  display: block;
+  margin: 22px 0
+}
+
+.media.gameplay.pixel {
+  width: min(100%, 384px);
+  margin-inline: auto;
+  image-rendering: pixelated
+}

@@ -399,7 +399,10 @@ export function createRenderer(D, lang) {
       <div class="gfic-rows" role="list">${arr(f.rows).map(([k, v]) => `<div class="gfic-row" role="listitem"><span class="gfic-k">${rich(k)}</span><span class="gfic-dots" aria-hidden="true"></span><span class="gfic-v">${rich(v)}</span></div>`).join('')}</div>
     </aside>` : '';
     const head = p.hello ? hello(p) : `<h1 class="back"><span>${rich(p.title)}</span></h1>`;
-    return `<div class="page">${head}${library(p.library)}${shelves(p.shelves)}${projects(p.projects)}${hand(p.cards)}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}
+    // sem vídeo no YouTube: um GIF de gameplay no lugar do trailer ({ gameplay: "src" | { src, pixel } })
+    const gp = p.gameplay && (typeof p.gameplay === 'string' ? { src: p.gameplay } : p.gameplay);
+    const gameplay = gp ? `<img class="media gameplay${gp.pixel ? ' pixel' : ''}" src="${esc(u(gp.src))}" alt="${T} — gameplay" loading="lazy">` : '';
+    return `<div class="page">${head}${library(p.library)}${shelves(p.shelves)}${projects(p.projects)}${hand(p.cards)}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}${gameplay}
     ${links ? `<div class="links">${links}</div>` : ''}
     ${shots ? `<div class="shots">${shots}</div>` : ''}
     ${p.description ? `<p class="desc">${nl(p.description)}</p>` : ''}
