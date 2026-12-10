@@ -19,63 +19,56 @@
     "pt": "cuidado onde pisa! controle o Nano Knight numa aventura em que cada ação tem um efeito colateral. seus ataques são muito fortes, mas toda ação tem uma reação, então escolha bem. sobreviva às ondas!",
     "en": "watch your steps! control Nano Knight in an adventure where every action has a side effect. your attacks are really powerful, but every action has a reaction, so choose wisely. survive the waves!"
   },
-  "sections": [
-    {
-      "title": {
-        "pt": "ficha",
-        "en": "details"
-      },
-      "blocks": [
-        {
-          "rows": [
-            {
-              "cols": [
-                {
-                  "pt": "jam",
-                  "en": "jam"
-                },
-                "MAGE JAM"
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "gênero",
-                  "en": "genre"
-                },
-                {
-                  "pt": "ação, arcade 3D",
-                  "en": "action, 3D arcade"
-                }
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "feito com",
-                  "en": "made with"
-                },
-                "Unity, Blender, Photoshop, Illustrator, FL Studio"
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "plataformas",
-                  "en": "platforms"
-                },
-                "Windows"
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "seo": {
     "description": {
       "pt": "Fall Effect: cuidado onde pisa! controle o Nano Knight numa aventura em que cada ação tem um efeito colateral. seus ataques são muito fortes, mas toda ação",
       "en": "Fall Effect: watch your steps! control Nano Knight in an adventure where every action has a side effect. your attacks are really powerful, but every action"
     }
+  },
+  "ficha": {
+    "classe": {
+      "pt": "trilha sonora",
+      "en": "soundtrack"
+    },
+    "rows": [
+      [
+        {
+          "pt": "jam",
+          "en": "jam"
+        },
+        "MAGE JAM"
+      ],
+      [
+        {
+          "pt": "equipe",
+          "en": "party"
+        },
+        "Nano Knight Studio: Felipe Godoy, Baptixta, DemonCliff"
+      ],
+      [
+        {
+          "pt": "gênero",
+          "en": "genre"
+        },
+        {
+          "pt": "ação, arcade 3D",
+          "en": "action, 3D arcade"
+        }
+      ],
+      [
+        {
+          "pt": "feito com",
+          "en": "made with"
+        },
+        "Unity, Blender, Photoshop, Illustrator, FL Studio"
+      ],
+      [
+        {
+          "pt": "plataformas",
+          "en": "platforms"
+        },
+        "Windows"
+      ]
+    ]
   }
 }

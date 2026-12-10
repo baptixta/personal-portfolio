@@ -19,66 +19,59 @@
     "pt": "plataforma em pixel art feito na GMTK Game Jam 2020, que teve o tema \"out of control\".",
     "en": "a pixel art platformer made for GMTK Game Jam 2020, whose theme was \"out of control\"."
   },
-  "sections": [
-    {
-      "title": {
-        "pt": "ficha",
-        "en": "details"
-      },
-      "blocks": [
-        {
-          "rows": [
-            {
-              "cols": [
-                {
-                  "pt": "jam",
-                  "en": "jam"
-                },
-                "GMTK Game Jam 2020"
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "gênero",
-                  "en": "genre"
-                },
-                {
-                  "pt": "plataforma, aventura",
-                  "en": "platformer, adventure"
-                }
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "feito com",
-                  "en": "made with"
-                },
-                "Unity"
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "plataformas",
-                  "en": "platforms"
-                },
-                {
-                  "pt": "navegador e Windows",
-                  "en": "browser and Windows"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "seo": {
     "description": {
       "pt": "Out of the Control: plataforma em pixel art feito na GMTK Game Jam 2020, que teve o tema \"out of control\".",
       "en": "Out of the Control: a pixel art platformer made for GMTK Game Jam 2020, whose theme was \"out of control\"."
     }
+  },
+  "ficha": {
+    "classe": {
+      "pt": "trilha sonora",
+      "en": "soundtrack"
+    },
+    "rows": [
+      [
+        {
+          "pt": "jam",
+          "en": "jam"
+        },
+        "GMTK Game Jam 2020"
+      ],
+      [
+        {
+          "pt": "equipe",
+          "en": "party"
+        },
+        "Nano Knight Studio: Baptixta, Felipe Godoy, Rafael Natali"
+      ],
+      [
+        {
+          "pt": "gênero",
+          "en": "genre"
+        },
+        {
+          "pt": "plataforma, aventura",
+          "en": "platformer, adventure"
+        }
+      ],
+      [
+        {
+          "pt": "feito com",
+          "en": "made with"
+        },
+        "Unity"
+      ],
+      [
+        {
+          "pt": "plataformas",
+          "en": "platforms"
+        },
+        {
+          "pt": "navegador e Windows",
+          "en": "browser and Windows"
+        }
+      ]
+    ]
   }
 }

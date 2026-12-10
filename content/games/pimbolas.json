@@ -77,29 +77,6 @@
           ]
         }
       ]
-    },
-    {
-      "title": {
-        "pt": "minha experiência",
-        "en": "my experience"
-      },
-      "blocks": [
-        {
-          "pt": "Esse é o primeiro jogo comercial autoral que estou trabalhando com meus sócios na Nano Knight Studio. Estamos aprendendo muito com esse processo.",
-          "en": "This is the first original commercial game I'm working on with my partners at Nano Knight Studio. We're learning a lot from this process."
-        },
-        {
-          "pt": "Eu estou trabalhando ativamente no game design, na música e no som desse jogo. Mas como somos apenas três pessoas, todos nós participamos de todas as etapas do processo de desenvolvimento.",
-          "en": "I'm actively working on the game design, music, and sound for this game. But since we're just three people, all of us take part in every stage of the development process."
-        },
-        {
-          "pt": "Estamos registrando o processo de desenvolvimento em devlogs no Youtube, caso queira assistir vou deixar o link abaixo.",
-          "en": "We're documenting the development process in devlogs on YouTube. If you'd like to watch, I'll leave the link below."
-        },
-        {
-          "video": "https://www.youtube-nocookie.com/embed/videoseries?list=PLbpN6bv9xede_9ey35JNgnRnLK2TX9JMV"
-        }
-      ]
     }
   ],
   "links": [
@@ -107,5 +84,61 @@
       "label": "Steam",
       "url": "https://store.steampowered.com/app/3621200/Pimbolas/"
     }
-  ]
+  ],
+  "ficha": {
+    "classe": "game & sound designer",
+    "rows": [
+      [
+        {
+          "pt": "estúdio",
+          "en": "studio"
+        },
+        "Nano Knight Studio"
+      ],
+      [
+        {
+          "pt": "publicação",
+          "en": "publisher"
+        },
+        "Nuntius Games, Vsoo Games"
+      ],
+      [
+        {
+          "pt": "gênero",
+          "en": "genre"
+        },
+        {
+          "pt": "party game de pebolim",
+          "en": "foosball party game"
+        }
+      ],
+      [
+        {
+          "pt": "modo",
+          "en": "mode"
+        },
+        {
+          "pt": "multijogador local",
+          "en": "local multiplayer"
+        }
+      ],
+      [
+        {
+          "pt": "plataformas",
+          "en": "platforms"
+        },
+        "PC (Steam)"
+      ],
+      [
+        {
+          "pt": "lançamento",
+          "en": "release"
+        },
+        {
+          "pt": "16 jul. 2026",
+          "en": "Jul 16, 2026"
+        }
+      ]
+    ]
+  }
 }

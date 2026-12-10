@@ -16,69 +16,55 @@
     "pt": "uma ficção interativa feita no bitsy, baseada em \"josé anônimo\". use as setinhas pra andar e interagir. o jogo é em português.",
     "en": "an interactive fiction made in bitsy, based on \"josé anônimo\". use the arrow keys to walk and interact. the game is in Portuguese."
   },
-  "sections": [
-    {
-      "title": {
-        "pt": "ficha",
-        "en": "details"
-      },
-      "blocks": [
-        {
-          "rows": [
-            {
-              "cols": [
-                {
-                  "pt": "gênero",
-                  "en": "genre"
-                },
-                {
-                  "pt": "ficção interativa",
-                  "en": "interactive fiction"
-                }
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "status",
-                  "en": "status"
-                },
-                {
-                  "pt": "em desenvolvimento",
-                  "en": "in development"
-                }
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "feito com",
-                  "en": "made with"
-                },
-                "bitsy"
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "plataformas",
-                  "en": "platforms"
-                },
-                {
-                  "pt": "navegador",
-                  "en": "browser"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "seo": {
     "description": {
       "pt": "7noites: uma ficção interativa feita no bitsy, baseada em \"josé anônimo\". use as setinhas pra andar e interagir. o jogo é em português.",
       "en": "7noites: an interactive fiction made in bitsy, based on \"josé anônimo\". use the arrow keys to walk and interact. the game is in Portuguese."
     }
+  },
+  "ficha": {
+    "classe": {
+      "pt": "tudo (projeto solo)",
+      "en": "everything (solo project)"
+    },
+    "rows": [
+      [
+        {
+          "pt": "gênero",
+          "en": "genre"
+        },
+        {
+          "pt": "ficção interativa",
+          "en": "interactive fiction"
+        }
+      ],
+      [
+        {
+          "pt": "status",
+          "en": "status"
+        },
+        {
+          "pt": "em desenvolvimento",
+          "en": "in development"
+        }
+      ],
+      [
+        {
+          "pt": "feito com",
+          "en": "made with"
+        },
+        "bitsy"
+      ],
+      [
+        {
+          "pt": "plataformas",
+          "en": "platforms"
+        },
+        {
+          "pt": "navegador",
+          "en": "browser"
+        }
+      ]
+    ]
   }
 }

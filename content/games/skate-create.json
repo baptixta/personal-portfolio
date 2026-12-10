@@ -16,69 +16,58 @@
     "pt": "um jogo de cartas de merge sobre skate, feito com o André Cardoso. ainda é um protótipo (versão alpha): clique e arraste uma carta sobre a outra pra juntar as duas.",
     "en": "a merge card game about skateboarding, made with André Cardoso. it is still a prototype (alpha build): click and drag one card onto another to merge them."
   },
-  "sections": [
-    {
-      "title": {
-        "pt": "ficha",
-        "en": "details"
-      },
-      "blocks": [
-        {
-          "rows": [
-            {
-              "cols": [
-                {
-                  "pt": "gênero",
-                  "en": "genre"
-                },
-                {
-                  "pt": "jogo de cartas, merge",
-                  "en": "card game, merge"
-                }
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "status",
-                  "en": "status"
-                },
-                {
-                  "pt": "protótipo",
-                  "en": "prototype"
-                }
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "feito com",
-                  "en": "made with"
-                },
-                "Unity"
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "plataformas",
-                  "en": "platforms"
-                },
-                {
-                  "pt": "navegador",
-                  "en": "browser"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "seo": {
     "description": {
       "pt": "skate create: um jogo de cartas de merge sobre skate, feito com o André Cardoso. ainda é um protótipo (versão alpha): clique e arraste uma carta sobre a ou",
       "en": "skate create: a merge card game about skateboarding, made with André Cardoso. it is still a prototype (alpha build): click and drag one card onto another t"
     }
+  },
+  "ficha": {
+    "rows": [
+      [
+        {
+          "pt": "equipe",
+          "en": "party"
+        },
+        "Baptixta, André Cardoso"
+      ],
+      [
+        {
+          "pt": "gênero",
+          "en": "genre"
+        },
+        {
+          "pt": "jogo de cartas, merge",
+          "en": "card game, merge"
+        }
+      ],
+      [
+        {
+          "pt": "status",
+          "en": "status"
+        },
+        {
+          "pt": "protótipo",
+          "en": "prototype"
+        }
+      ],
+      [
+        {
+          "pt": "feito com",
+          "en": "made with"
+        },
+        "Unity"
+      ],
+      [
+        {
+          "pt": "plataformas",
+          "en": "platforms"
+        },
+        {
+          "pt": "navegador",
+          "en": "browser"
+        }
+      ]
+    ]
   }
 }

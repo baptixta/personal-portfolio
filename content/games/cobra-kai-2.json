@@ -30,56 +30,6 @@
       ]
     }
   ],
-  "sections": [
-    {
-      "title": {
-        "pt": "minha experiência",
-        "en": "my experience"
-      },
-      "blocks": [
-        {
-          "pt": "Foi um projeto muito interessante (12 meses de duração). Durante esse tempo, pude trabalhar de perto das equipes de programação e arte.",
-          "en": "It was a very interesting project (12 months long). During this time, I had the opportunity to work closely with the programming and art teams."
-        },
-        {
-          "pt": "Acompanhei a equipe de programação na criação do sistema de IA, e interação e iterações do sistema até que ele estivesse completo.",
-          "en": "I worked alongside the programming team in creating the AI system, following its development and iterations until it was complete."
-        },
-        {
-          "pt": "Falando do meu processo na criação de inimigos/chefões, ele foi feito da seguinte forma:",
-          "en": "Speaking about my process in creating enemies/bosses, it was done as follows:"
-        },
-        {
-          "list": [
-            {
-              "pt": "• **Design**: documentação de tudo sobre o inimigo",
-              "en": "• **Design**: documentation of everything about the enemy"
-            },
-            {
-              "pt": "• **Criação da arte**: gravação de movimentos/visual do personagem a partir do briefing",
-              "en": "• **Art creation**: recording of character movements/appearance based on the briefing"
-            },
-            {
-              "pt": "• **Implementação do comportamento da IA**: dentro da Unity, a partir do sistema construído pela equipe",
-              "en": "• **AI behavior implementation**: inside Unity, based on the system built by the team"
-            },
-            {
-              "pt": "• **Implementação dos golpes**: dentro da Unity, a partir do sistema construído pela equipe",
-              "en": "• **Attack implementation**: inside Unity, based on the system built by the team"
-            },
-            {
-              "pt": "• **Iteração**: pequenas mudanças feitas para melhorar o funcionamento",
-              "en": "• **Iteration**: small changes made to improve functionality"
-            },
-            {
-              "pt": "• **Finalização**: entrega do inimigo completo",
-              "en": "• **Finalization**: delivery of the complete enemy"
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "links": [
     {
       "label": {
@@ -88,5 +38,48 @@
       },
       "url": "https://playcobrakai.com/"
     }
-  ]
+  ],
+  "ficha": {
+    "classe": "game designer",
+    "rows": [
+      [
+        {
+          "pt": "estúdio",
+          "en": "studio"
+        },
+        "Flux Games"
+      ],
+      [
+        {
+          "pt": "publicação",
+          "en": "publisher"
+        },
+        "GameMill Entertainment"
+      ],
+      [
+        {
+          "pt": "gênero",
+          "en": "genre"
+        },
+        {
+          "pt": "ação, luta",
+          "en": "action, fighting"
+        }
+      ],
+      [
+        {
+          "pt": "plataformas",
+          "en": "platforms"
+        },
+        "PC, PlayStation, Xbox, Switch"
+      ],
+      [
+        {
+          "pt": "lançamento",
+          "en": "release"
+        },
+        "2022"
+      ]
+    ]
+  }
 }

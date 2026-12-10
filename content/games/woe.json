@@ -19,66 +19,59 @@
     "pt": "Woe é sobre lidar consigo mesmo. enfrente seu eu interior e derrote os medos presos dentro da sua mente nesse bullet hell gótico cheio de chefões.",
     "en": "Woe is about dealing with yourself. face your inner self and defeat the fears trapped inside your mind in this gothic, boss-filled bullet hell."
   },
-  "sections": [
-    {
-      "title": {
-        "pt": "ficha",
-        "en": "details"
-      },
-      "blocks": [
-        {
-          "rows": [
-            {
-              "cols": [
-                {
-                  "pt": "jam",
-                  "en": "jam"
-                },
-                "Bullet Hell Jam 2022"
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "gênero",
-                  "en": "genre"
-                },
-                {
-                  "pt": "tiro, bullet hell",
-                  "en": "shooter, bullet hell"
-                }
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "feito com",
-                  "en": "made with"
-                },
-                "Unity, Aseprite, FL Studio"
-              ]
-            },
-            {
-              "cols": [
-                {
-                  "pt": "plataformas",
-                  "en": "platforms"
-                },
-                {
-                  "pt": "navegador e Windows",
-                  "en": "browser and Windows"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "seo": {
     "description": {
       "pt": "Woe: Woe é sobre lidar consigo mesmo. enfrente seu eu interior e derrote os medos presos dentro da sua mente nesse bullet hell gótico cheio de chefões.",
       "en": "Woe: Woe is about dealing with yourself. face your inner self and defeat the fears trapped inside your mind in this gothic, boss-filled bullet hell."
     }
+  },
+  "ficha": {
+    "classe": {
+      "pt": "trilha sonora",
+      "en": "soundtrack"
+    },
+    "rows": [
+      [
+        {
+          "pt": "jam",
+          "en": "jam"
+        },
+        "Bullet Hell Jam 2022"
+      ],
+      [
+        {
+          "pt": "equipe",
+          "en": "party"
+        },
+        "Nano Knight Studio: Rafael Natali, Felipe Godoy, Baptixta"
+      ],
+      [
+        {
+          "pt": "gênero",
+          "en": "genre"
+        },
+        {
+          "pt": "tiro, bullet hell",
+          "en": "shooter, bullet hell"
+        }
+      ],
+      [
+        {
+          "pt": "feito com",
+          "en": "made with"
+        },
+        "Unity, Aseprite, FL Studio"
+      ],
+      [
+        {
+          "pt": "plataformas",
+          "en": "platforms"
+        },
+        {
+          "pt": "navegador e Windows",
+          "en": "browser and Windows"
+        }
+      ]
+    ]
   }
 }

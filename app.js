@@ -141,7 +141,7 @@ function fxInit() {
   FX.page = page;
   page.classList.add('fx-grow');
   document.querySelectorAll(FX_TEXT).forEach(p => {
-    if (p.closest('.ab-top, .embeds, .z-grid, .zr, .card, .alm-dlg, .ficha, .contact') || !p.textContent.trim()) return;
+    if (p.closest('.ab-top, .embeds, .z-grid, .zr, .card, .alm-dlg, .ficha, .gfic, .skills, .contact') || !p.textContent.trim()) return;
     if (!p.querySelector('.rw')) fxSplit(p);
     p.classList.add('fx-read');
     FX.words.push(...p.querySelectorAll('.rw'));

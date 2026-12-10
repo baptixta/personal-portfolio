@@ -55,22 +55,6 @@
           ]
         }
       ]
-    },
-    {
-      "title": {
-        "pt": "minha experiência",
-        "en": "my experience"
-      },
-      "blocks": [
-        {
-          "pt": "Esse foi o primeiro projeto onde trabalhei profissionalmente com jogos UGC, mais especificamente dentro da plataforma do Roblox.",
-          "en": "This was the first project where I worked professionally with UGC games, specifically within the Roblox platform."
-        },
-        {
-          "pt": "Durante o processo de desenvolvimento desse jogo pude trabalhar com todo o game design e a pipeline de produção de um jogo UGC, criando o level design para cada um dos minigames que o jogo tem, além de balancear a economia dos itens que são vendidos dentro do jogo.",
-          "en": "During the development of this game, I was able to work on the entire game design and production pipeline of a UGC game, creating the level design for each one of the minigames, as well as balancing the economy of the items sold within the game."
-        }
-      ]
     }
   ],
   "links": [
@@ -78,5 +62,27 @@
       "label": "Roblox",
       "url": "https://www.roblox.com/pt/games/135842767633539/Chico-Bento"
     }
-  ]
+  ],
+  "ficha": {
+    "classe": "game designer",
+    "rows": [
+      [
+        {
+          "pt": "plataformas",
+          "en": "platforms"
+        },
+        "Roblox"
+      ],
+      [
+        {
+          "pt": "gênero",
+          "en": "genre"
+        },
+        {
+          "pt": "minigames, missões e pets",
+          "en": "minigames, quests and pets"
+        }
+      ]
+    ]
+  }
 }
