@@ -1,0 +1,63 @@
+{
+  "title": "Odin's Delivery",
+  "screenshots": [
+    "assets/itch/odins-delivery/cover.jpg",
+    "assets/itch/odins-delivery/print-1.jpg",
+    "assets/itch/odins-delivery/print-2.jpg",
+    "assets/itch/odins-delivery/print-3.jpg"
+  ],
+  "links": [
+    {
+      "label": {
+        "pt": "jogar no itch.io",
+        "en": "play on itch.io"
+      },
+      "url": "https://nanoknightstudio.itch.io/odinsdelivery"
+    }
+  ],
+  "description": {
+    "pt": "entregue a pizza do Odin! um plataforma 3D em terceira pessoa, cartunesco e cheio de vikings.",
+    "en": "deliver Odin's pizza! a cartoony third-person 3D platformer full of vikings."
+  },
+  "sections": [
+    {
+      "title": {
+        "pt": "ficha",
+        "en": "details"
+      },
+      "blocks": [
+        {
+          "rows": [
+            {
+              "cols": [
+                {
+                  "pt": "gênero",
+                  "en": "genre"
+                },
+                {
+                  "pt": "aventura, plataforma 3D",
+                  "en": "adventure, 3D platformer"
+                }
+              ]
+            },
+            {
+              "cols": [
+                {
+                  "pt": "plataformas",
+                  "en": "platforms"
+                },
+                "Windows"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seo": {
+    "description": {
+      "pt": "Odin's Delivery: entregue a pizza do Odin! um plataforma 3D em terceira pessoa, cartunesco e cheio de vikings.",
+      "en": "Odin's Delivery: deliver Odin's pizza! a cartoony third-person 3D platformer full of vikings."
+    }
+  }
+}

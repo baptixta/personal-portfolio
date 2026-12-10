@@ -4296,3 +4296,84 @@ main {
     animation: cal-ring .9s cubic-bezier(.36, .07, .19, .97)
   }
 }
+
+/* o logo ("coisas que eu fiz") tem raios ao redor e parecia menor que os outros ícones: compensa o tamanho */
+.dk[href$="/projetos/"] i,
+.up[href$="/projetos/"] i {
+  scale: 1.25
+}
+
+/* ===== estantes da página de jogos: várias seções; jam e pessoais com capas horizontais (render.mjs: library wide) ===== */
+h2.lib-head {
+  margin-top: 6px;
+  padding: 0;
+  border: 0
+}
+
+.lib + h2.lib-head {
+  margin-top: 48px
+}
+
+.lib-wide {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px 18px
+}
+
+.lib-card.wide {
+  aspect-ratio: auto;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  color: var(--text);
+  text-decoration: none
+}
+
+.lib-img {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ph);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .08);
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s
+}
+
+.lib-card.pixel img {
+  image-rendering: pixelated
+}
+
+.lib-n {
+  display: block;
+  margin-top: 10px;
+  font: 700 15px/1.2 'Archivo', sans-serif
+}
+
+/* hover: só a capa sobe e ganha o contorno; o nome fica na cor de destaque */
+.lib-card.wide:hover,
+.lib-card.wide:focus-visible {
+  transform: none;
+  box-shadow: none
+}
+
+.lib-card.wide:hover .lib-img,
+.lib-card.wide:focus-visible .lib-img {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 14px 28px -10px rgb(0 0 0 / .45), 0 0 0 2px var(--accent)
+}
+
+.lib-card.wide:hover .lib-n,
+.lib-card.wide:focus-visible .lib-n {
+  color: var(--accent)
+}
+
+@media (max-width: 560px) {
+  .lib-wide {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 14px
+  }
+
+  .lib-n {
+    font-size: 14px
+  }
+}
