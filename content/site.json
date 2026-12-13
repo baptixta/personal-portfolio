@@ -254,27 +254,20 @@
         { "pt": "pra jogar com {i} amigos", "en": "to play with {i} friends", "icon": "assets/hero/handshake.svg" }
       ]
     },
-    "cards": [
-      {
-        "title": "Pimbolas",
-        "img": "assets/pimbolas.png",
-        "page": "pimbolas"
-      },
-      {
-        "title": "Cobra Kai 2: Dojo's Rising",
-        "img": "assets/ck2.png",
-        "page": "cobra-kai-2"
-      },
-      {
-        "title": "Chico Bento (Roblox)",
-        "img": "assets/chico_bento.png",
-        "page": "chico-bento"
-      },
-      {
-        "title": "Avalon",
-        "img": "assets/avalon.png",
-        "page": "avalon"
-      }
+    "carousel": [
+      { "title": "Pimbolas", "img": "assets/pimbolas.png", "page": "pimbolas" },
+      { "title": "Cobra Kai 2: Dojo's Rising", "img": "assets/ck2.png", "page": "cobra-kai-2" },
+      { "title": "Chico Bento (Roblox)", "img": "assets/chico_bento.png", "page": "chico-bento" },
+      { "title": "Avalon", "img": "assets/avalon.png", "page": "avalon" },
+      { "title": "Rasek", "img": "assets/rasek/print-1.jpg", "page": "rasek", "crop": true },
+      { "title": "Atlas Wars", "img": "https://i.ytimg.com/vi/rCbqVuOVXUc/maxresdefault.jpg", "page": "atlas-wars", "crop": true },
+      { "title": "Woe", "img": "assets/itch/woe/cover.jpg", "page": "woe", "crop": true },
+      { "title": "Fall Effect", "img": "assets/itch/fall-effect/cover.jpg", "page": "fall-effect", "crop": true },
+      { "title": "Odin's Delivery", "img": "assets/itch/odins-delivery/cover.jpg", "page": "odins-delivery", "crop": true },
+      { "title": "Clean Adventure", "img": "assets/itch/clean-adventure/cover.jpg", "page": "clean-adventure", "crop": true },
+      { "title": "Out of the Control", "img": "assets/itch/out-of-control/cover.jpg", "page": "out-of-control", "crop": true },
+      { "title": "skate create", "img": "assets/itch/skate-create/cover.png", "page": "skate-create", "crop": true },
+      { "title": "7noites", "img": "assets/itch/7noites/cover.gif", "page": "7noites", "crop": true, "pixel": true }
     ],
     "sections": [
       {

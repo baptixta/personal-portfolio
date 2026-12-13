@@ -9,6 +9,15 @@ export const parsePath = p => {
   return { lang, key: m.slice(0, 2).join('/') };
 };
 
+// carrossel do início: pose de um cartão a d posições do destaque (d pode ser fracionário).
+// x e y em larguras de cartão; o espaço entre cartões encolhe com a distância, e eles diminuem e somem.
+// o sumir é em duas partes: v (véu na cor do fundo, sem deixar ver o cartão de trás) e a (opacidade real, só no fim)
+export const carPose = d => {
+  const a = Math.abs(d), sg = Math.sign(d);
+  const o = Math.max(0, 1 - .3 * a);
+  return { x: sg * .86 * a / (1 + .18 * a), y: a * a * .025, r: d * 4, s: Math.max(.4, 1 - .16 * a), o, v: Math.min(.82, 1 - o), a: Math.min(1, o / .25) };
+};
+
 export function createRenderer(D, lang) {
   // qualquer texto no JSON pode ser "string" ou { "pt": "...", "en": "..." }
   const t = v => v && typeof v === 'object' && !Array.isArray(v) && ('pt' in v || 'en' in v) ? (v[lang] ?? v.pt ?? v.en) : v;
@@ -40,6 +49,20 @@ export function createRenderer(D, lang) {
       if (c.url) return `<a class="card" href="${esc(c.url)}" target="_blank" rel="noopener" aria-label="${alt}">${img}</a>`;
       if (c.page) return `<a class="card" href="${href(c.page)}" aria-label="${alt}">${img}</a>`;
       return `<div class="card nolink">${img}</div>`;
+    }).join('')}</div>`;
+  };
+
+  /* carrossel infinito do início: { carousel: [{ title, img, page, crop?, pixel? }] }
+     o app.js posiciona os cartões e cuida do arrastar; aqui já sai a posição inicial (o 1º no destaque),
+     com a mesma conta (carPose) que o app.js usa, em unidades de largura do cartão (--cw), para não pular ao carregar */
+  const carousel = list => {
+    const cs = arr(list).filter(c => c && c.img);
+    if (!cs.length) return '';
+    const n = cs.length;
+    return `<div class="car" role="region" aria-roledescription="${lang === 'pt' ? 'carrossel' : 'carousel'}" aria-label="${lang === 'pt' ? 'jogos em que trabalhei' : "games I've worked on"}" tabindex="0" data-n="${n}">${cs.map((c, i) => {
+      const d = i > n / 2 ? i - n : i, p = carPose(d), far = p.o < .05;
+      const st = `transform:translate(calc(${p.x.toFixed(3)} * var(--cw)), calc(${p.y.toFixed(3)} * var(--cw))) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(3)});opacity:${p.a.toFixed(3)};--v:${p.v.toFixed(3)};z-index:${100 - Math.round(Math.abs(d) * 10)}${far ? ';visibility:hidden' : ''}`;
+      return `<a class="car-card${c.crop ? ' crop' : ''}${c.pixel ? ' pixel' : ''}" href="${href(c.page)}" data-i="${i}" aria-label="${esc(c.title)}" style="${st}" tabindex="${d ? -1 : 0}" draggable="false"><img src="${esc(u(c.img))}" alt="" draggable="false"${Math.abs(d) > 2 ? ' loading="lazy"' : ''}>${c.crop ? `<span class="car-t" aria-hidden="true">${esc(c.title)}</span>` : ''}</a>`;
     }).join('')}</div>`;
   };
 
@@ -211,7 +234,7 @@ export function createRenderer(D, lang) {
       }).join('');
       return `<section class="sec${has ? ' has-logo' : ''}"><h2>${rich(s.title)}</h2>${body}</section>`;
     }).join('');
-    return `<div class="page"><h1 class="sr-only">${esc((h.seo && h.seo.h1) || fullName)}</h1>${hero(h.hero)}${hand(h.cards)}${secs}${contact()}</div>`;
+    return `<div class="page"><h1 class="sr-only">${esc((h.seo && h.seo.h1) || fullName)}</h1>${hero(h.hero)}${h.carousel ? carousel(h.carousel) : hand(h.cards)}${secs}${contact()}</div>`;
   };
 
   /* ---------- hero do início: "eu crio e desenvolvo jogos" + segunda linha que troca de frase ----------
@@ -585,7 +608,7 @@ export function createRenderer(D, lang) {
     const title = ed ? `${plain(p.title)} - ${plain(ed.title)}` : plain(S.title) || (key ? `${plain(p.title)} | ${fullName}` : fullName);
     const desc = clip(ed ? plain(p.subtitle) || plain(String(p.html).replace(/<[^>]+>/g, ' ')) : plain(S.description) || plain(p && p.description) || firstText() || plain(site.bio));
     const url = ed ? p.url : base + href(key);
-    const card = D.home.cards.find(c => c.page === key);
+    const card = arr(D.home.carousel || D.home.cards).find(c => c.page === key && !c.crop);
     const image = ed && /^https?:/.test(p.cover) ? p.cover : base + u(S.image || (card && card.img) || ss.image || site.avatar);
     const inLanguage = htmlLang(lang);
     const personId = base + '/#person';

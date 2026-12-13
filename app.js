@@ -1,4 +1,4 @@
-import { createRenderer, parsePath } from './render.mjs';
+import { createRenderer, parsePath, carPose } from './render.mjs';
 
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -141,7 +141,7 @@ function fxInit() {
   FX.page = page;
   page.classList.add('fx-grow');
   document.querySelectorAll(FX_TEXT).forEach(p => {
-    if (p.closest('.ab-top, .embeds, .z-grid, .zr, .card, .alm-dlg, .ficha, .gfic, .skills, .contact') || !p.textContent.trim()) return;
+    if (p.closest('.ab-top, .embeds, .z-grid, .zr, .card, .car, .alm-dlg, .ficha, .gfic, .skills, .contact') || !p.textContent.trim()) return;
     if (!p.querySelector('.rw')) fxSplit(p);
     p.classList.add('fx-read');
     FX.words.push(...p.querySelectorAll('.rw'));
@@ -385,6 +385,119 @@ if (!legacy && !redirecting) {
     raf = requestAnimationFrame(loop);
   }
 
+  /* ---------- carrossel infinito do início ----------
+     pos é o índice (fracionário) do cartão no destaque. arrastar move pos na hora; ao soltar,
+     o embalo decide em qual cartão parar e uma mola leva até lá. parado, ele desliza devagar sozinho.
+     cada cartão se posiciona pela distância até o destaque (carPose, em render.mjs):
+     longe = menor, mais transparente e mais inclinado. */
+  let cRaf = 0;
+  function carousel() {
+    cancelAnimationFrame(cRaf);
+    const el = $('.car');
+    if (!el) return;
+    const els = [...el.querySelectorAll('.car-card')], n = els.length;
+    const C = { pos: 0, target: 0, drag: null, vel: 0, hover: false, idle: performance.now(), last: 0, drift: false, center: 0 };
+    const DRIFT = .14;      // cartões por segundo no deslize automático
+    const WAIT = 2600;      // ms parado (sem arrastar nem mouse em cima) até voltar a deslizar
+    const wrap = d => ((d % n) + n * 1.5) % n - n / 2; // distância mais curta no círculo, em [-n/2, n/2)
+    const step = () => els[0].offsetWidth * .8;          // px de arraste para andar um cartão
+    const touch = () => { C.idle = performance.now(); if (C.drift) { C.drift = false; C.target = Math.round(C.pos); } };
+
+    const draw = () => {
+      const cw = els[0].offsetWidth;
+      let best = 0, bd = 9;
+      els.forEach((c, i) => {
+        const d = wrap(i - C.pos), p = carPose(d), a = Math.abs(d);
+        if (a < bd) { bd = a; best = i; }
+        c.style.transform = `translate(${(p.x * cw).toFixed(1)}px, ${(p.y * cw).toFixed(1)}px) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(3)})`;
+        c.style.opacity = p.a.toFixed(3);
+        c.style.setProperty('--v', p.v.toFixed(3));
+        c.style.zIndex = 100 - Math.round(a * 10);
+        c.style.visibility = p.o < .02 ? 'hidden' : '';
+      });
+      if (best !== C.center) {
+        els[C.center].tabIndex = -1;
+        els[best].tabIndex = 0;
+        C.center = best;
+      }
+      el.classList.toggle('settled', !C.drag && Math.abs(C.pos - Math.round(C.pos)) < .02);
+    };
+
+    const loop = now => {
+      const dt = Math.min(.05, (now - (C.last || now)) / 1e3);
+      C.last = now;
+      if (!C.drag) {
+        if (!reduce && !C.hover && !document.hidden && now - C.idle > WAIT) C.drift = true;
+        if (C.drift) { C.pos += DRIFT * dt; C.target = C.pos; }
+        else C.pos += (C.target - C.pos) * (1 - Math.exp(-dt * (reduce ? 60 : 9)));
+      }
+      draw();
+      cRaf = requestAnimationFrame(loop);
+    };
+
+    el.onpointerdown = e => {
+      if (e.button) return;
+      touch();
+      C.drag = { id: e.pointerId, x0: e.clientX, x: e.clientX, t: performance.now(), pos0: C.pos, moved: 0 };
+      C.vel = 0;
+    };
+    el.onpointermove = e => {
+      const g = C.drag;
+      if (!g || g.id !== e.pointerId) return;
+      const now = performance.now(), dx = e.clientX - g.x;
+      g.moved = Math.max(g.moved, Math.abs(e.clientX - g.x0));
+      if (g.moved > 6 && !el.classList.contains('drag')) {
+        try { el.setPointerCapture(e.pointerId); } catch (err) { }
+        el.classList.add('drag');
+      }
+      const v = -dx / step() / Math.max(1, now - g.t) * 1e3; // cartões por segundo
+      C.vel = C.vel * .7 + v * .3;
+      g.x = e.clientX; g.t = now;
+      C.pos = g.pos0 - (e.clientX - g.x0) / step();
+      C.target = C.pos;
+    };
+    const release = e => {
+      const g = C.drag;
+      if (!g || g.id !== e.pointerId) return;
+      C.drag = null;
+      el.classList.remove('drag');
+      if (g.moved > 6) {
+        // embalo: quanto mais rápido o gesto, mais cartões ele passa (no máximo 4)
+        const fling = performance.now() - g.t > 90 ? 0 : Math.max(-4, Math.min(4, C.vel * .28));
+        C.target = Math.round(C.pos + fling);
+        C.dragged = true; // o click que vem depois do arraste não abre nada
+      }
+      touch();
+    };
+    el.onpointerup = release;
+    el.onpointercancel = release;
+    el.onpointerenter = e => { if (e.pointerType === 'mouse') { C.hover = true; touch(); } };
+    el.onpointerleave = e => { if (e.pointerType === 'mouse') { C.hover = false; touch(); } };
+    // clique: um cartão do lado vem para o destaque; o do destaque abre a página do jogo
+    el.addEventListener('click', e => {
+      const a = e.target.closest('.car-card');
+      if (!a) return;
+      const i = +a.dataset.i, d = wrap(i - C.pos);
+      if (C.dragged || Math.abs(d) > .35) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!C.dragged) { touch(); C.target = C.pos + d; }
+      }
+      C.dragged = false;
+    }, true);
+    el.onkeydown = e => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!k) return;
+      e.preventDefault();
+      touch();
+      C.target = Math.round(C.target) + k;
+      els[((Math.round(C.target) % n) + n) % n].focus({ preventScroll: true });
+    };
+    el.addEventListener('focusin', touch);
+    draw();
+    cRaf = requestAnimationFrame(loop);
+  }
+
   /* ---------- zines: leitor em forma de livreto (adaptado do "Arquivo de zines") ----------
      cada folha (.zr-leaf) tem frente e verso; virar a folha i mostra o verso dela à esquerda.
      as páginas são iframes (com animação e vídeo), carregados só perto da página atual. */
@@ -546,6 +659,7 @@ if (!legacy && !redirecting) {
     document.head.insertAdjacentHTML('beforeend', R.headHTML(k, p));
     document.body.classList.remove('menu');
     cards();
+    carousel();
     tabs();
     guia();
     zines();
@@ -734,6 +848,7 @@ if (!legacy && !redirecting) {
   if (history.state == null) history.replaceState({ i: 0 }, '');
   cur = history.state.i;
   cards(); // o conteúdo já está na página (pré-renderizado)
+  carousel();
   tabs();
   guia();
   zines();
