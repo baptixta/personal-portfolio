@@ -517,6 +517,24 @@ if (!legacy && !redirecting) {
     if (Math.abs(dx) > 28) { zMoved = true; zGo(dx < 0 ? 1 : -1); }
   });
 
+  function tlApply(sec) {
+    const k = sec.querySelector('.tl-f[aria-pressed=true]').dataset.tl;
+    const more = sec.querySelector('.tl-more');
+    const open = !more || more.getAttribute('aria-expanded') === 'true';
+    const max = more ? +more.dataset.max : Infinity;
+    let n = 0;
+    sec.querySelectorAll('.tl-it').forEach(it => {
+      const match = k === 'all' || it.dataset.kind === k;
+      it.hidden = !match || (!open && n >= max);
+      if (match) n++;
+    });
+    sec.querySelectorAll('.tl-year').forEach(y => { y.hidden = !y.querySelector('.tl-it:not([hidden])'); });
+    if (more) {
+      more.hidden = open || n <= max;
+      more.querySelector('small').textContent = n - max;
+    }
+  }
+
   /* ---------- troca de página ---------- */
   function paint(k, p) {
     key = k;
@@ -641,13 +659,25 @@ if (!legacy && !redirecting) {
         : `<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(pl.dataset.yt)}?autoplay=1" title="${title}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
       return;
     }
-    // linha do tempo das participações: filtra por tipo e esconde os anos que ficam vazios
+    // linha do tempo das participações: filtra por tipo, mostra só os primeiros até "carregar mais"
+    // e esconde os anos que ficam vazios
     const tf = e.target.closest('.tl-f');
     if (tf) {
-      const sec = tf.closest('.tl-sec'), k = tf.dataset.tl;
+      const sec = tf.closest('.tl-sec');
       sec.querySelectorAll('.tl-f').forEach(c => c.setAttribute('aria-pressed', c === tf));
-      sec.querySelectorAll('.tl-it').forEach(it => { it.hidden = k !== 'all' && it.dataset.kind !== k; });
-      sec.querySelectorAll('.tl-year').forEach(y => { y.hidden = !y.querySelector('.tl-it:not([hidden])'); });
+      tlApply(sec);
+      return;
+    }
+    const tm = e.target.closest('.tl-more');
+    if (tm) {
+      const sec = tm.closest('.tl-sec');
+      const before = sec.querySelectorAll('.tl-it:not([hidden])').length;
+      tm.setAttribute('aria-expanded', 'true');
+      tlApply(sec);
+      // o foco vai para o primeiro item que apareceu (teclado e leitor de tela seguem dali)
+      const first = sec.querySelectorAll('.tl-it:not([hidden])')[before];
+      const link = first && first.querySelector('a');
+      if (link) link.focus({ preventScroll: true });
       return;
     }
     const chip = e.target.closest('.alm .chip');
