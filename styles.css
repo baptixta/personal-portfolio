@@ -260,6 +260,107 @@ h2.sub {
   -webkit-user-drag: none
 }
 
+/* carrossel infinito do início: o app.js posiciona cada cartão pela distância até o destaque */
+.car {
+  --cw: clamp(148px, 19vw, 236px);
+  position: relative;
+  height: calc(var(--cw) * 700 / 487 + 44px);
+  margin: 0 0 24px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent
+}
+
+.car.drag {
+  cursor: grabbing
+}
+
+.car:focus-visible {
+  outline: none
+}
+
+.car-card {
+  position: absolute;
+  top: 8px;
+  left: calc(50% - var(--cw) / 2);
+  width: var(--cw);
+  aspect-ratio: 487 / 700;
+  display: block;
+  border-radius: calc(var(--cw) * .06);
+  will-change: transform, opacity;
+  cursor: inherit;
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / .22));
+  -webkit-tap-highlight-color: transparent
+}
+
+/* véu na cor do fundo: o cartão some no fundo sem deixar aparecer o de trás */
+.car-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: var(--bg);
+  opacity: var(--v, 0);
+  pointer-events: none
+}
+
+.car-card img {
+  border-radius: inherit;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none
+}
+
+/* prints horizontais recortados na vertical, com o nome do jogo por cima (como na biblioteca) */
+.car-card.crop {
+  overflow: hidden;
+  background: var(--ph)
+}
+
+.car-card.crop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, rgb(0 0 0 / .78))
+}
+
+.car-card.pixel img {
+  image-rendering: pixelated
+}
+
+.car-t {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  bottom: 7%;
+  z-index: 1;
+  font: 800 calc(var(--cw) * .1)/1.05 'Archivo', sans-serif;
+  color: #fff;
+  letter-spacing: -.01em
+}
+
+/* o cartão no destaque (parado) é o clicável: cursor de link e contorno no foco do teclado */
+.car.settled .car-card[tabindex="0"] {
+  cursor: var(--cur-p)
+}
+
+.car-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px
+}
+
+@media (max-width: 560px) {
+  .car {
+    --cw: clamp(132px, 42vw, 190px)
+  }
+}
+
 /* botão voltar no título da página */
 .back a {
   display: inline-flex;
