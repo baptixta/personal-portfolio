@@ -175,7 +175,7 @@ export function createRenderer(D, lang) {
     event: '<path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8Z"/><circle cx="8" cy="6.7" r="1.6"/>',
   };
   const tlIcon = k => `<svg class="tl-ic" viewBox="0 0 16 16" aria-hidden="true">${TL_ICON[k]}</svg>`;
-  const timeline = s => {
+  const timeline = (s, bare) => {
     const items = s.rows.map(r => {
       const [src, title, date] = r.cols.map(x => String(t(x) ?? ''));
       const m = date.match(/^(.*?)\s*(\d{4})$/) || [, date, ''];
@@ -205,7 +205,7 @@ export function createRenderer(D, lang) {
       `<div class="tl-year"${y.items[0].i >= TL_MAX ? ' hidden' : ''}><div class="tl-y"><b>${esc(y.year)}</b></div><div class="tl-list" role="list">${y.items.map(card).join('')}</div></div>`).join('');
     const rest = items.length - TL_MAX;
     const more = rest > 0 ? `<button type="button" class="chip tl-more" data-max="${TL_MAX}" aria-expanded="false">${L === 'pt' ? 'carregar mais' : 'load more'} <small>${rest}</small></button>` : '';
-    return `<section class="sec tl-sec"><h2>${rich(s.title)}</h2>${chips}<div class="tl">${body}</div>${more}</section>`;
+    return `<section class="sec tl-sec">${bare ? '' : `<h2>${rich(s.title)}</h2>`}${chips}<div class="tl">${body}</div>${more}</section>`;
   };
 
   /* ---------- páginas ---------- */
@@ -213,7 +213,7 @@ export function createRenderer(D, lang) {
     const h = D.home;
     // logo quadrado ao lado do nome: por linha ("logo") ou pelo nome da empresa em home.logos
     const secs = h.sections.map(s => {
-      if (s.timeline) return timeline(s);
+      if (s.timeline) return { s, html: timeline(s, true) };
       const rows = s.rows.map(r => {
         r = Array.isArray(r) ? { cols: r } : r;
         const name = String(t(r.cols[0]) ?? '');
@@ -232,9 +232,15 @@ export function createRenderer(D, lang) {
           ? `<a class="row c${r.cols.length}" href="${esc(r.url)}" target="_blank" rel="noopener">${cells}</a>`
           : `<div class="row c${r.cols.length}">${cells}</div>`;
       }).join('');
-      return `<section class="sec${has ? ' has-logo' : ''}"><h2>${rich(s.title)}</h2>${body}</section>`;
-    }).join('');
-    return `<div class="page"><h1 class="sr-only">${esc((h.seo && h.seo.h1) || fullName)}</h1>${hero(h.hero)}${h.carousel ? carousel(h.carousel) : hand(h.cards)}${secs}${contact()}</div>`;
+      return { s, html: `<section class="sec${has ? ' has-logo' : ''}">${body}</section>` };
+    });
+    // as seções viram abas: os títulos ficam lado a lado e só a escolhida aparece (app.js: tab)
+    const slug = x => plain(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const hs = secs.map(x => ({ ...x, id: slug(t(x.s.title)) }));
+    const htabs = hs.length ? `<section class="sec hsec"><div class="htabs" role="tablist" aria-label="${lang === 'pt' ? 'trajetória' : 'background'}">${hs.map((x, i) =>
+      `<button type="button" role="tab" id="tab-${x.id}" aria-controls="aba-${x.id}" aria-selected="${!i}" data-tab="${x.id}"${i ? ' tabindex="-1"' : ''}>${rich(x.s.title)}</button>`).join('')}</div>`
+      + hs.map((x, i) => `<div class="aba hpanel" id="aba-${x.id}" role="tabpanel" aria-labelledby="tab-${x.id}"${i ? ' hidden' : ''}>${x.html}</div>`).join('') + '</section>' : '';
+    return `<div class="page"><h1 class="sr-only">${esc((h.seo && h.seo.h1) || fullName)}</h1>${hero(h.hero)}${h.carousel ? carousel(h.carousel) : hand(h.cards)}${htabs}${contact()}</div>`;
   };
 
   /* ---------- hero do início: "eu crio e desenvolvo jogos" + segunda linha que troca de frase ----------
