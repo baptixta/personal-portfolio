@@ -1862,6 +1862,14 @@ h2.sub {
   border-radius: 4px
 }
 
+/* desktop: os logos de trabalho e educação ficam pendurados à esquerda da coluna; a linha das abas
+   começa junto com eles, para as abas ficarem no meio do que se vê (logos até as datas) */
+@media (min-width: 901px) {
+  .htabs {
+    margin-left: calc(-1 * (var(--logo) + 16px))
+  }
+}
+
 .hpanel {
   padding-top: 0
 }
