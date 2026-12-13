@@ -138,7 +138,9 @@ export function createRenderer(D, lang) {
 
   /* ---------- linha do tempo (participações) ----------
      seção com "timeline": true e rows { cols: [onde, o quê, data], url, kind: podcast | interview | event }
-     agrupa por ano (o ano sai do fim da data, ex.: "Nov 2026"), na ordem do arquivo; chips filtram por tipo */
+     agrupa por ano (o ano sai do fim da data, ex.: "Nov 2026"), na ordem do arquivo; chips filtram por tipo.
+     só os TL_MAX primeiros aparecem; o botão "carregar mais" (app.js: tlApply) mostra o resto */
+  const TL_MAX = 4;
   const TL = {
     podcast: { pt: ['podcast', 'podcasts'], en: ['podcast', 'podcasts'] },
     interview: { pt: ['entrevista', 'entrevistas'], en: ['interview', 'interviews'] },
@@ -156,6 +158,7 @@ export function createRenderer(D, lang) {
       const m = date.match(/^(.*?)\s*(\d{4})$/) || [, date, ''];
       return { src, title, month: m[1].toLowerCase(), year: m[2], url: r.url, kind: TL[r.kind] ? r.kind : 'podcast' };
     });
+    items.forEach((it, i) => { it.i = i; });
     const years = [];
     for (const it of items) {
       const y = years.at(-1);
@@ -173,11 +176,13 @@ export function createRenderer(D, lang) {
       const body = it.url
         ? `<a class="tl-card" href="${esc(it.url)}" target="_blank" rel="noopener">${inner}<span class="tl-go" aria-hidden="true">${ext}</span></a>`
         : `<div class="tl-card">${inner}</div>`;
-      return `<div class="tl-it k-${it.kind}" role="listitem" data-kind="${it.kind}">${body}</div>`;
+      return `<div class="tl-it k-${it.kind}" role="listitem" data-kind="${it.kind}"${it.i >= TL_MAX ? ' hidden' : ''}>${body}</div>`;
     };
     const body = years.map(y =>
-      `<div class="tl-year"><div class="tl-y"><b>${esc(y.year)}</b></div><div class="tl-list" role="list">${y.items.map(card).join('')}</div></div>`).join('');
-    return `<section class="sec tl-sec"><h2>${rich(s.title)}</h2>${chips}<div class="tl">${body}</div></section>`;
+      `<div class="tl-year"${y.items[0].i >= TL_MAX ? ' hidden' : ''}><div class="tl-y"><b>${esc(y.year)}</b></div><div class="tl-list" role="list">${y.items.map(card).join('')}</div></div>`).join('');
+    const rest = items.length - TL_MAX;
+    const more = rest > 0 ? `<button type="button" class="chip tl-more" data-max="${TL_MAX}" aria-expanded="false">${L === 'pt' ? 'carregar mais' : 'load more'} <small>${rest}</small></button>` : '';
+    return `<section class="sec tl-sec"><h2>${rich(s.title)}</h2>${chips}<div class="tl">${body}</div>${more}</section>`;
   };
 
   /* ---------- páginas ---------- */

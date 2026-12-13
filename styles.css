@@ -3124,8 +3124,16 @@ html.intro .ctrl {
 }
 
 .tl-year[hidden],
-.tl-it[hidden] {
+.tl-it[hidden],
+.tl-more[hidden] {
   display: none
+}
+
+/* carregar mais: centralizado embaixo dos itens */
+.tl-more {
+  display: block;
+  margin: 18px auto 0;
+  padding: 8px 18px
 }
 
 /* o ano acompanha a rolagem enquanto os itens dele passam */
