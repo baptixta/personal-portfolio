@@ -1810,6 +1810,84 @@ h2.sub {
   margin-top: 64px
 }
 
+/* início: trampo, educação e participações em abas; as abas têm o visual dos títulos de seção */
+.htabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 26px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px
+}
+
+.htabs button {
+  position: relative;
+  background: none;
+  border: 0;
+  padding: 0 0 12px;
+  font: italic 700 18px/1 'Archivo', sans-serif;
+  color: var(--muted);
+  cursor: var(--cur-p);
+  transition: color .2s
+}
+
+.htabs button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1)
+}
+
+.htabs button:hover {
+  color: var(--text)
+}
+
+.htabs button[aria-selected=true] {
+  color: var(--accent)
+}
+
+.htabs button[aria-selected=true]::after {
+  transform: none
+}
+
+.htabs button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px
+}
+
+.hpanel {
+  padding-top: 0
+}
+
+.hpanel > .sec {
+  margin-top: 0
+}
+
+/* a aba que aparece entra com um leve deslize */
+.hpanel:not([hidden]) {
+  animation: hpanel-in .35s ease both
+}
+
+@keyframes hpanel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px)
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hpanel:not([hidden]) {
+    animation: none
+  }
+}
+
 .alm-catdesc {
   margin-top: 22px;
   color: var(--muted);
