@@ -190,6 +190,12 @@
           "name": "stone shard games",
           "img": "assets/logos/stone-shard.svg",
           "url": "https://stoneshardgames.com/"
+        },
+        {
+          "name": "ManaBrew — Jinx It",
+          "img": "assets/logos/manabrew.png",
+          "url": "https://store.steampowered.com/app/4581620/Jinx_It/",
+          "art": true
         }
       ]
     }

@@ -79,7 +79,8 @@ export function createRenderer(D, lang) {
     return g.length ? `<div class="gallery">${g.map(fig).join('')}</div>` : '';
   };
 
-  /* grid de logos: { img | src, alt | name, url? } — sem img (ou se a imagem falhar) mostra o nome */
+  /* grid de logos: { img | src, alt | name, url?, art? } — sem img (ou se a imagem falhar) mostra o nome
+     art: logo ilustrado e colorido (fica maior, em cinza sem inverter no tema escuro, e ganha cor no hover) */
   // color: true mostra os logos maiores, em cinza sem inverter no tema escuro e com cantos arredondados (marcas do media kit)
   const logos = (list, color) => {
     const g = arr(list).filter(Boolean);
@@ -89,9 +90,10 @@ export function createRenderer(D, lang) {
       const inner = src
         ? `<img src="${esc(u(src))}" alt="${name}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))">`
         : `<span>${name}</span>`;
+      const cls = c.art ? "logo art" : "logo";
       return c.url
-        ? `<a class="logo" href="${esc(c.url)}" target="_blank" rel="noopener" aria-label="${name}">${inner}</a>`
-        : `<div class="logo">${inner}</div>`;
+        ? `<a class="${cls}" href="${esc(c.url)}" target="_blank" rel="noopener" aria-label="${name}">${inner}</a>`
+        : `<div class="${cls}">${inner}</div>`;
     }).join('')}</div>`;
   };
 
