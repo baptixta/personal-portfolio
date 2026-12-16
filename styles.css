@@ -1178,6 +1178,22 @@ main {
   filter: grayscale(1) invert(1)
 }
 
+/* logo ilustrado (ex.: ManaBrew): maior, em cinza sem inverter no tema escuro, e ganha cor no hover */
+.logo.art {
+  padding: 2px 18px
+}
+
+.logo.art img,
+[data-theme=dark] .logo.art img {
+  height: 72px;
+  filter: grayscale(1);
+  transition: opacity .2s, filter .3s
+}
+
+a.logo.art:hover img {
+  filter: none
+}
+
 .logos.color .logo {
   height: 104px
 }
