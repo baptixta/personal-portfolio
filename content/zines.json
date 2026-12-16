@@ -60,6 +60,69 @@
   },
   "zines": [
     {
+      "id": "pixel-e-luz",
+      "pages": 9,
+      "title": {
+        "pt": "pixel art com luz de verdade: Octopath Traveler e Dave the Diver",
+        "en": "pixel art with real lighting: Octopath Traveler and Dave the Diver"
+      },
+      "date": "2026-12-12"
+    },
+    {
+      "id": "tutorial-invisivel",
+      "pages": 10,
+      "title": {
+        "pt": "5 truques pra ensinar o jogador sem tutorial",
+        "en": "5 tricks to teach players without a tutorial"
+      },
+      "date": "2026-12-12"
+    },
+    {
+      "id": "os-fantasmas-do-pac-man",
+      "pages": 9,
+      "title": {
+        "pt": "os 4 fantasmas do Pac-Man não pensam igual",
+        "en": "the 4 Pac-Man ghosts don't think alike"
+      },
+      "date": "2026-12-10"
+    },
+    {
+      "id": "economia-de-jogo",
+      "pages": 8,
+      "title": {
+        "pt": "glossário de economia de jogo",
+        "en": "game economy glossary"
+      },
+      "date": "2026-12-09"
+    },
+    {
+      "id": "lista-de-desejos-gd",
+      "pages": 8,
+      "title": {
+        "pt": "lista de desejos do game designer pro natal",
+        "en": "a game designer's Christmas wishlist"
+      },
+      "date": "2026-12-09"
+    },
+    {
+      "id": "menu-menos-chato",
+      "pages": 9,
+      "title": {
+        "pt": "5 truques pra deixar o menu do seu jogo menos chato",
+        "en": "5 tricks to make your game's menu less boring"
+      },
+      "date": "2026-12-07"
+    },
+    {
+      "id": "o-bug-que-virou-mecanica",
+      "pages": 7,
+      "title": {
+        "pt": "o bug que virou mecânica: o combo do Street Fighter II",
+        "en": "the bug that became a mechanic: Street Fighter II's combo"
+      },
+      "date": "2026-12-07"
+    },
+    {
       "id": "gambonanza",
       "pages": 9,
       "title": {

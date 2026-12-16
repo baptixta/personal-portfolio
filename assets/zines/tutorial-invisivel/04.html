@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>truque 2</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,800;1,800&amp;display=swap">
+<style>
+body{margin:0;background:#111111}
+a{color:#ff5a7a}a:hover{color:#ff2b58}
+@keyframes anda{0%{transform:translateX(0)}100%{transform:translateX(-300px)}}
+@keyframes passo{0%,49.9%{transform:scaleX(1)}50%,100%{transform:scaleX(-1)}}
+@keyframes alerta{0%,100%{opacity:.4}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.an{animation:none!important}}
+</style>
+<style>html,body{margin:0;padding:0;overflow:hidden}body{width:1080px;height:1350px;transform-origin:0 0}</style>
+</head>
+<body>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px 96px 72px; display: flex; flex-direction: column; gap: 32px; background: #111111; color: #f5f5f5; font-family: 'Archivo', system-ui, sans-serif; overflow: hidden">
+<div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3"><span>game design</span><span>4/10</span></div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 36px; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 56px; line-height: 61px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff">2. primeiro inimigo <span style="color: #ff2b58">inevitável</span></h2>
+<p style="margin: 0; font-size: 30px; line-height: 40px; font-weight: 400; color: #d9d9d9; white-space: pre-line">coloca o primeiro inimigo num lugar onde não dá pra desviar.
+
+no 1-1, o Goomba (aquele cogumelo bravo) vem na sua direção: ou você pula, ou morre. e aprende rapidinho.</p>
+</div>
+<div role="img" aria-label="o primeiro Goomba do mundo 1-1 andando na direção do jogador, sem espaço pra desviar" style="position: relative; width: 888px; height: 600px; border-radius: 20px; overflow: hidden; background: #5c94fc; flex-shrink: 0">
+<img src="m/12cb4dae7a7e6685ba9791b2ea1a33c8.png" alt="" aria-hidden="true" class="" style="position: absolute; left: -450px; top: 0px; width: 8440px; height: 600px; max-width: none; display: block; image-rendering: pixelated">
+<div style="position: absolute; left: 430px; top: 480px; width: 40px; height: 40px; background: #5c94fc"></div>
+<div class="an" style="position: absolute; left: 430px; top: 480px; width: 40px; height: 40px; animation: anda 3s linear infinite"><img class="an" src="m/5af32268ae40d5aad153adcc2d482f40.png" alt="" aria-hidden="true" style="width: 40px; height: 40px; display: block; image-rendering: pixelated; animation: passo .4s steps(1) infinite"></div>
+<span class="" style="position: absolute; left: 390px; top: 360px; background: #111111; color: #ffffff; border-radius: 12px; padding: 8px 16px; font-size: 26px; line-height: 30px; font-weight: 800; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.25)">← vem na sua direção</span>
+<span class="an" style="animation: alerta 1.2s ease-in-out infinite; position: absolute; left: 60px; top: 40px; background: #ff2b58; color: #111111; border-radius: 12px; padding: 8px 16px; font-size: 26px; line-height: 30px; font-weight: 800; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.25)">ou pula, ou morre ↑</span>
+<span style="position: absolute; right: 14px; bottom: 12px; background: #111111cc; color: #d9d9d9; border-radius: 99px; padding: 6px 14px; font-size: 18px; line-height: 22px; font-weight: 700">Super Mario Bros. (Nintendo, 1985)</span>
+</div>
+</div>
+<div style="flex-shrink: 0; display: flex; align-items: center; gap: 14px; font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: 0.02em; color: #a3a3a3"><img src="m/b4baac8bfe01b8c74dff5c1376b5e0fb.svg" alt="logo Baptixta" style="width: 37px; height: 36px; display: block; flex-shrink: 0"><span>@baptixta • gamedev • criatividade</span></div>
+</div>
+<script>(function(){var b=document.body;function f(){var s=Math.min(innerWidth/1080,innerHeight/1350);b.style.transform='scale('+s+')'}addEventListener('resize',f);f()})()</script>
+</body>
+</html>
