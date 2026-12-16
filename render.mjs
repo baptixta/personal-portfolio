@@ -62,6 +62,15 @@ export function createRenderer(D, lang) {
     return `<div class="car" role="region" aria-roledescription="${lang === 'pt' ? 'carrossel' : 'carousel'}" aria-label="${lang === 'pt' ? 'jogos em que trabalhei' : "games I've worked on"}" tabindex="0" data-n="${n}">${cs.map((c, i) => {
       const d = i > n / 2 ? i - n : i, p = carPose(d), far = p.o < .05;
       const st = `transform:translate(calc(${p.x.toFixed(3)} * var(--cw)), calc(${p.y.toFixed(3)} * var(--cw))) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(3)});opacity:${p.a.toFixed(3)};--v:${p.v.toFixed(3)};z-index:${100 - Math.round(Math.abs(d) * 10)}${far ? ';visibility:hidden' : ''}`;
+      // card com nome, ano, loop de gameplay (gif ou mp4) e etiquetas de plataforma e função
+      if (c.gif) {
+        const lazy = Math.abs(d) > 2;
+        const media = /\.(mp4|webm)$/i.test(c.gif)
+          ? `<video src="${esc(u(c.gif))}" poster="${esc(u(c.img))}" muted loop playsinline autoplay preload="${lazy ? 'none' : 'auto'}" aria-hidden="true" disablepictureinpicture></video>`
+          : `<img src="${esc(u(c.gif))}" alt="" draggable="false"${lazy ? ' loading="lazy"' : ''}>`;
+        const tags = [c.platform, c.role].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
+        return `<a class="car-card gc${c.pixel ? ' pixel' : ''}" href="${href(c.page)}" data-i="${i}" aria-label="${esc(c.title)}" style="${st}" tabindex="${d ? -1 : 0}" draggable="false"><span class="gc-top"><span class="gc-t">${esc(c.title)}</span>${c.year ? `<span class="gc-y">${esc(c.year)}</span>` : ''}</span><span class="gc-m">${media}</span>${tags ? `<span class="gc-tags">${tags}</span>` : ''}</a>`;
+      }
       return `<a class="car-card${c.crop ? ' crop' : ''}${c.pixel ? ' pixel' : ''}" href="${href(c.page)}" data-i="${i}" aria-label="${esc(c.title)}" style="${st}" tabindex="${d ? -1 : 0}" draggable="false"><img src="${esc(u(c.img))}" alt="" draggable="false"${Math.abs(d) > 2 ? ' loading="lazy"' : ''}>${c.crop ? `<span class="car-t" aria-hidden="true">${esc(c.title)}</span>` : ''}</a>`;
     }).join('')}</div>`;
   };

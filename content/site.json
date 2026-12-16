@@ -255,19 +255,19 @@
       ]
     },
     "carousel": [
-      { "title": "Pimbolas", "img": "assets/pimbolas.png", "page": "pimbolas" },
-      { "title": "Cobra Kai 2: Dojo's Rising", "img": "assets/ck2.png", "page": "cobra-kai-2" },
-      { "title": "Chico Bento (Roblox)", "img": "assets/chico_bento.png", "page": "chico-bento" },
-      { "title": "Avalon", "img": "assets/avalon.png", "page": "avalon" },
-      { "title": "Rasek", "img": "assets/rasek/print-1.jpg", "page": "rasek", "crop": true },
-      { "title": "Atlas Wars", "img": "https://i.ytimg.com/vi/rCbqVuOVXUc/maxresdefault.jpg", "page": "atlas-wars", "crop": true },
-      { "title": "Woe", "img": "assets/itch/woe/cover.jpg", "page": "woe", "crop": true },
-      { "title": "Fall Effect", "img": "assets/itch/fall-effect/cover.jpg", "page": "fall-effect", "crop": true },
-      { "title": "Odin's Delivery", "img": "assets/itch/odins-delivery/cover.jpg", "page": "odins-delivery", "crop": true },
-      { "title": "Clean Adventure", "img": "assets/itch/clean-adventure/cover.jpg", "page": "clean-adventure", "crop": true },
-      { "title": "Out of the Control", "img": "assets/itch/out-of-control/cover.jpg", "page": "out-of-control", "crop": true },
-      { "title": "skate create", "img": "assets/itch/skate-create/cover.png", "page": "skate-create", "crop": true },
-      { "title": "7noites", "img": "assets/itch/7noites/cover.gif", "page": "7noites", "crop": true, "pixel": true }
+      { "title": "Pimbolas", "img": "assets/pimbolas.png", "page": "pimbolas", "gif": "assets/card-loops/pimbolas.mp4", "year": "2026", "platform": "pc", "role": "game & sound designer" },
+      { "title": "Cobra Kai 2: Dojo's Rising", "img": "assets/ck2.png", "page": "cobra-kai-2", "gif": "assets/card-loops/cobra-kai-2.mp4", "year": "2022", "platform": "pc · consoles", "role": "game designer" },
+      { "title": "Chico Bento (Roblox)", "img": "assets/chico_bento.png", "page": "chico-bento", "gif": "assets/card-loops/chico-bento.mp4", "platform": "roblox", "role": "game designer" },
+      { "title": "Avalon", "img": "assets/avalon.png", "page": "avalon", "gif": "assets/card-loops/avalon.mp4", "platform": "android", "role": "game designer" },
+      { "title": "Rasek", "img": "assets/rasek/print-1.jpg", "page": "rasek", "crop": true, "gif": "assets/card-loops/rasek.mp4", "year": { "pt": "em desenvolvimento", "en": "in development" }, "platform": "pc", "role": "game designer" },
+      { "title": "Atlas Wars", "img": "https://i.ytimg.com/vi/rCbqVuOVXUc/maxresdefault.jpg", "page": "atlas-wars", "crop": true, "gif": "assets/card-loops/atlas-wars.mp4", "year": { "pt": "em breve", "en": "coming soon" }, "platform": "pc", "role": "game designer" },
+      { "title": "Woe", "img": "assets/itch/woe/cover.jpg", "page": "woe", "crop": true, "gif": "assets/card-loops/woe.mp4", "year": "2022", "platform": "pc · web", "role": { "pt": "trilha sonora", "en": "soundtrack" } },
+      { "title": "Fall Effect", "img": "assets/itch/fall-effect/cover.jpg", "page": "fall-effect", "crop": true, "gif": "assets/card-loops/fall-effect.mp4", "platform": "pc", "role": { "pt": "trilha sonora", "en": "soundtrack" } },
+      { "title": "Odin's Delivery", "img": "assets/itch/odins-delivery/cover.jpg", "page": "odins-delivery", "crop": true, "gif": "assets/card-loops/odins-delivery.mp4", "platform": "pc", "role": { "pt": "trilha sonora", "en": "soundtrack" } },
+      { "title": "Clean Adventure", "img": "assets/itch/clean-adventure/cover.jpg", "page": "clean-adventure", "crop": true, "gif": "assets/card-loops/clean-adventure.mp4", "platform": "pc", "role": { "pt": "trilha e áudio", "en": "music & audio" } },
+      { "title": "Out of the Control", "img": "assets/itch/out-of-control/cover.jpg", "page": "out-of-control", "crop": true, "gif": "assets/itch/out-of-control/gameplay.gif", "year": "2020", "platform": "pc · web", "role": { "pt": "trilha sonora", "en": "soundtrack" } },
+      { "title": "skate create", "img": "assets/itch/skate-create/cover.png", "page": "skate-create", "crop": true, "gif": "assets/itch/skate-create/gameplay.gif", "year": { "pt": "protótipo", "en": "prototype" }, "platform": "web" },
+      { "title": "7noites", "img": "assets/itch/7noites/cover.gif", "page": "7noites", "crop": true, "pixel": true, "gif": "assets/itch/7noites/gameplay.gif", "year": { "pt": "em desenvolvimento", "en": "in development" }, "platform": "web", "role": { "pt": "projeto solo", "en": "solo project" } }
     ],
     "sections": [
       {

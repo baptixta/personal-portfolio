@@ -262,7 +262,7 @@ h2.sub {
 
 /* carrossel infinito do início: o app.js posiciona cada cartão pela distância até o destaque */
 .car {
-  --cw: clamp(148px, 19vw, 236px);
+  --cw: clamp(168px, 23vw, 290px);
   position: relative;
   height: calc(var(--cw) * 700 / 487 + 44px);
   margin: 0 0 24px;
@@ -345,6 +345,98 @@ h2.sub {
   letter-spacing: -.01em
 }
 
+/* card de jogo: nome e ano em cima, loop de gameplay no meio, plataforma e função embaixo */
+.car-card.gc {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cw) * .045);
+  padding: calc(var(--cw) * .06);
+  background: var(--card, #fff);
+  border: 2px solid var(--text);
+  color: var(--text)
+}
+
+[data-theme=dark] .car-card.gc {
+  --card: #232323;
+  border-color: #3a3a3a
+}
+
+.gc-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: calc(var(--cw) * .04)
+}
+
+.gc-t {
+  font: italic 800 calc(var(--cw) * .088)/1.02 'Archivo', sans-serif;
+  letter-spacing: -.02em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden
+}
+
+.gc-y {
+  flex: none;
+  margin-left: auto;
+  text-align: right;
+  font: 700 max(10px, calc(var(--cw) * .052))/1.1 'Archivo', sans-serif;
+  color: var(--accent)
+}
+
+.gc-m {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: calc(var(--cw) * .035);
+  background: var(--ph)
+}
+
+.car-card.gc .gc-m video,
+.car-card.gc .gc-m img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  pointer-events: none
+}
+
+.car-card.gc.pixel .gc-m img {
+  image-rendering: pixelated
+}
+
+.gc-tags {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--cw) * .03)
+}
+
+.gc-tags span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: calc(var(--cw) * .018) calc(var(--cw) * .04);
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  font: 600 max(10px, calc(var(--cw) * .048))/1.15 'Archivo', sans-serif;
+  color: var(--muted)
+}
+
+.gc-tags span:first-child {
+  flex: none
+}
+
+.gc-tags span:last-child:not(:first-child) {
+  color: var(--text)
+}
+
 /* o cartão no destaque (parado) é o clicável: cursor de link e contorno no foco do teclado */
 .car.settled .car-card[tabindex="0"] {
   cursor: var(--cur-p)
@@ -357,7 +449,7 @@ h2.sub {
 
 @media (max-width: 560px) {
   .car {
-    --cw: clamp(132px, 42vw, 190px)
+    --cw: clamp(150px, 54vw, 240px)
   }
 }
 
