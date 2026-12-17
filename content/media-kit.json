@@ -1,5 +1,6 @@
 {
   "title": "media kit",
+  "up": { "page": "sobre", "label": { "pt": "sobre mim", "en": "about me" } },
   "links": [
     {
       "label": "Instagram",

@@ -389,7 +389,7 @@ export function createRenderer(D, lang) {
   };
 
   /* ---------- topo do "sobre mim": cabeça com balão de fala, nome, frase; pontos fortes e ferramentas ----------
-     sobre.json → hello: { bubble, name, line }, strengths: { title, items }, tools: { title, items: [{ name, icon? }] } */
+     sobre.json → hello: { bubble, name, line }, strengths: { title, items }, tools: { title, items: [{ name, icon? }] }, mediakit?: { label, title, text, button, page } */
   const hello = p => {
     const H = p.hello, S = p.strengths, F = p.tools;
     const tool = x => `<span class="ab-tool" role="listitem">${x.icon ? `<i style="--i:url(${esc(u(x.icon))})" aria-hidden="true"></i>` : ''}${esc(x.name)}</span>`;
@@ -398,6 +398,7 @@ export function createRenderer(D, lang) {
       <h1 class="ab-name">${rich(H.name)}</h1>
       <p class="ab-line">${rich(H.line)}</p>
     </header>
+    ${p.mediakit ? (M => `<a class="ab-mk" href="${href(M.page)}"><span class="ab-mk-k">${rich(M.label)}</span><strong class="ab-mk-t">${rich(M.title)}</strong><span class="ab-mk-d">${rich(M.text)}</span><span class="ab-mk-b">${rich(M.button)} <span aria-hidden="true">→</span></span></a>`)(p.mediakit) : ""}
     ${S ? `<section class="sec ab-sec"><h2>${rich(S.title)}</h2><div class="ab-strengths" role="list">${arr(S.items).map(i => `<span role="listitem">${rich(i)}</span>`).join('')}</div></section>` : ''}
     ${F ? `<section class="sec ab-sec"><h2>${rich(F.title)}</h2><div class="ab-tools" role="list">${arr(F.items).map(tool).join('')}</div></section>` : ''}`;
   };
@@ -601,15 +602,17 @@ export function createRenderer(D, lang) {
   };
 
   // subpáginas (cada jogo, guia, zines): pílula acima do título que volta para a seção do menu a que pertencem
-  // (o item do dock cujo "match" inclui a página)
-  const up = key => {
+  // (o item do dock cujo "match" inclui a página; ou, fora do dock, "up": { page, label } no JSON da página, com a cabeça)
+  const up = (key, p) => {
     const root = String(key || '').split('/')[0];
     const it = root && arr(D.dock).find(d => d.page != null && d.page !== root && arr(d.match).includes(root));
-    return it ? `<a class="up" href="${href(it.page)}"><span class="up-a" aria-hidden="true">←</span><i style="--i:url(${esc(u(it.icon))})" aria-hidden="true"></i>${esc(it.label)}</a>` : '';
+    if (it) return `<a class="up" href="${href(it.page)}"><span class="up-a" aria-hidden="true">←</span><i style="--i:url(${esc(u(it.icon))})" aria-hidden="true"></i>${esc(it.label)}</a>`;
+    const U = p && p.up;
+    return U ? `<a class="up" href="${href(U.page)}"><span class="up-a" aria-hidden="true">←</span><img class="up-av" src="${esc(u(site.avatar))}" alt="">${esc(U.label)}</a>` : '';
   };
   const view = (key, p) => {
     const html = p ? (p.parent ? edition(p) : p.newsletter ? newsletter(p) : p.levels ? guia(p) : Array.isArray(p.zines) ? zines(p) : page(p)) : home();
-    const back = p ? up(key) : '';
+    const back = p ? up(key, p) : '';
     return `<div class="view">${back ? html.replace(/^(<div class="page[^"]*">)/, (m) => m + back) : html}</div>`;
   };
 

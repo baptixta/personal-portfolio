@@ -29,12 +29,21 @@
       "page": "zines"
     },
     {
+      "title": "bom dia, gedê",
+      "text": {
+        "pt": "minha newsletter sobre game design, gamedev e jogos brasileiros, com todas as edições.",
+        "en": "My newsletter about game design, gamedev and Brazilian games, with every issue."
+      },
+      "img": "assets/projetos/newsletter.jpg",
+      "page": "newsletter"
+    },
+    {
       "title": "Game Design Experience",
       "text": {
         "pt": "meu curso de game design, todo em português.",
         "en": "My game design course, fully in Portuguese."
       },
-      "mark": "GDX",
+      "img": "assets/projetos/gdx.jpg",
       "url": "https://csjdigital.com.br/pv-gdx/"
     },
     {
@@ -43,7 +52,7 @@
         "pt": "eventos de games no Brasil inteiro, atualizados toda semana.",
         "en": "Game events all over Brazil, updated every week."
       },
-      "mark": "radar",
+      "img": "assets/projetos/radar.jpg",
       "url": "/radar-de-eventos-games-br/"
     }
   ]

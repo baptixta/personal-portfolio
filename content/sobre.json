@@ -19,6 +19,13 @@
       "en": "game designer, co-founder of Nano Knight Studio, professor at FIAP. currently in São Paulo."
     }
   },
+  "mediakit": {
+    "label": { "pt": "pra marcas e parcerias", "en": "for brands and partnerships" },
+    "title": { "pt": "bora fazer algo juntos?", "en": "shall we make something together?" },
+    "text": { "pt": "no media kit tem minha audiência, os números do Instagram, conteúdos em destaque e as marcas que já trabalharam comigo.", "en": "the media kit has my audience, Instagram numbers, highlighted content and the brands I have worked with." },
+    "button": { "pt": "ver media kit", "en": "see media kit" },
+    "page": "media-kit"
+  },
   "strengths": {
     "title": { "pt": "pontos fortes", "en": "strengths" },
     "items": [
