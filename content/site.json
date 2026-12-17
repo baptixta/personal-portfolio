@@ -191,7 +191,7 @@
         "en": "things I've done"
       },
       "page": "projetos",
-      "match": ["guia-game-designer", "zines"]
+      "match": ["guia-game-designer", "zines", "newsletter"]
     },
     {
       "icon": "assets/nav/briefcase.svg",
