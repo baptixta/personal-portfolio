@@ -58,13 +58,15 @@ img {
 }
 
 /* logo de fundo */
+/* logo de fundo: girado, inteiro na tela e abaixo do menu fixo do topo.
+   girar 35° faz a caixa crescer ~20% da largura para cada lado, daí as margens em --w */
 .bg-logo {
+  --w: max(25vw, 200px);
   position: fixed;
-  top: -2vw;
-  right: -4vw;
-  width: 25vw;
+  top: calc(104px + var(--w) * .21);
+  right: calc(var(--w) * .21);
+  width: var(--w);
   transform: rotate(35deg);
-  min-width: 200px;
   opacity: .05;
   pointer-events: none;
   z-index: 0
@@ -615,7 +617,7 @@ a.row:hover > span:first-child {
   }
 
   .bg-logo {
-    width: 42vw;
+    --w: max(42vw, 200px)
   }
 
   main {
