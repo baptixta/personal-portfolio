@@ -1944,62 +1944,10 @@ h2.sub {
   margin-top: 64px
 }
 
-/* início: trampo, educação e participações em abas; as abas têm o visual dos títulos de seção */
-.htabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 26px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 10px
-}
-
-.htabs button {
-  position: relative;
-  background: none;
-  border: 0;
-  padding: 0 0 12px;
-  font: italic 700 18px/1 'Archivo', sans-serif;
-  color: var(--muted);
-  cursor: var(--cur-p);
-  transition: color .2s
-}
-
-.htabs button::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transition: transform .25s cubic-bezier(.2, .8, .2, 1)
-}
-
-.htabs button:hover {
-  color: var(--text)
-}
-
-.htabs button[aria-selected=true] {
-  color: var(--accent)
-}
-
-.htabs button[aria-selected=true]::after {
-  transform: none
-}
-
-.htabs button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 4px
-}
-
-/* desktop: os logos de trabalho e educação ficam pendurados à esquerda da coluna; a linha das abas
-   começa junto com eles, para as abas ficarem no meio do que se vê (logos até as datas) */
+/* início: trabalho, educação e participações em abas, com a mesma barra segmentada da página de jogos (.gtabs).
+   desktop: os logos de trabalho e educação ficam pendurados à esquerda da coluna; a barra começa junto com eles */
 @media (min-width: 901px) {
-  .htabs {
+  .hsec .gtabs {
     margin-left: calc(-1 * (var(--logo) + 16px))
   }
 }

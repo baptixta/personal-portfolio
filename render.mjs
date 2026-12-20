@@ -250,7 +250,7 @@ export function createRenderer(D, lang) {
     // as seções viram abas: os títulos ficam lado a lado e só a escolhida aparece (app.js: tab)
     const slug = x => plain(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const hs = secs.map(x => ({ ...x, id: slug(t(x.s.title)) }));
-    const htabs = hs.length ? `<section class="sec hsec"><div class="htabs" role="tablist" aria-label="${lang === 'pt' ? 'trajetória' : 'background'}">${hs.map((x, i) =>
+    const htabs = hs.length ? `<section class="sec hsec"><div class="gtabs" style="--n:${hs.length}" role="tablist" aria-label="${lang === 'pt' ? 'trajetória' : 'background'}">${hs.map((x, i) =>
       `<button type="button" role="tab" id="tab-${x.id}" aria-controls="aba-${x.id}" aria-selected="${!i}" data-tab="${x.id}"${i ? ' tabindex="-1"' : ''}>${rich(x.s.title)}</button>`).join('')}</div>`
       + hs.map((x, i) => `<div class="aba hpanel" id="aba-${x.id}" role="tabpanel" aria-labelledby="tab-${x.id}"${i ? ' hidden' : ''}>${x.html}</div>`).join('') + '</section>' : '';
     return `<div class="page"><h1 class="sr-only">${esc((h.seo && h.seo.h1) || fullName)}</h1>${hero(h.hero)}${h.carousel ? carousel(h.carousel) : hand(h.cards)}${htabs}${contact()}</div>`;
