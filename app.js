@@ -662,6 +662,7 @@ if (!legacy && !redirecting) {
         const b = r.querySelector('.rec-more');
         r.classList.remove('open');
         if (b.dataset.open) { [b.textContent, b.dataset.l] = [b.dataset.l, b.textContent]; delete b.dataset.open; }
+        tr.classList.toggle('has-open', !!tr.querySelector('.rec.open'));
       };
       const ui = () => {
         const i = end() ? its.length - 1 : near();
@@ -716,6 +717,7 @@ if (!legacy && !redirecting) {
           if (r.classList.contains('open')) return fecha(r);
           r.classList.add('open');
           b.dataset.open = '1';
+          tr.classList.add('has-open');
           [b.textContent, b.dataset.l] = [b.dataset.l, b.textContent];
         };
       });
