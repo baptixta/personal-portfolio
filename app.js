@@ -648,6 +648,80 @@ if (!legacy && !redirecting) {
     }
   }
 
+  /* ---------- carrosséis horizontais (render.mjs: slider) ----------
+     rolagem nativa com encaixe (dedo e trackpad), arrastar com o mouse, setas e pontinhos;
+     nas recomendações, "ler mais" só aparece quando o texto não cabe no card */
+  function sliders() {
+    document.querySelectorAll('.slider').forEach(el => {
+      const tr = el.querySelector('.sl-track'), its = [...tr.children], dots = [...el.querySelectorAll('.sl-dots i')];
+      const prev = el.querySelector('.sl-prev'), next = el.querySelector('.sl-next');
+      const near = () => its.reduce((b, it, i) => Math.abs(it.offsetLeft - tr.scrollLeft) < Math.abs(its[b].offsetLeft - tr.scrollLeft) ? i : b, 0);
+      const end = () => tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 2;
+      // "ler mais" aberto num card que saiu da vista fecha sozinho: senão o card alto deixa um vão enorme embaixo dos outros
+      const fecha = r => {
+        const b = r.querySelector('.rec-more');
+        r.classList.remove('open');
+        if (b.dataset.open) { [b.textContent, b.dataset.l] = [b.dataset.l, b.textContent]; delete b.dataset.open; }
+      };
+      const ui = () => {
+        const i = end() ? its.length - 1 : near();
+        dots.forEach((d, k) => d.classList.toggle('on', k === i));
+        its.forEach((it, k) => { const r = it.querySelector('.rec.open'); if (r && k !== i) fecha(r); });
+        prev.disabled = tr.scrollLeft < 2;
+        next.disabled = end();
+      };
+      const goTo = i => tr.scrollTo({ left: its[Math.max(0, Math.min(its.length - 1, i))].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+      prev.onclick = () => goTo((end() ? its.length - 1 : near()) - 1);
+      next.onclick = () => goTo(near() + 1);
+      dots.forEach((d, k) => { d.onclick = () => goTo(k); });
+      tr.addEventListener('scroll', ui, { passive: true });
+      ui();
+
+      // arrastar com o mouse (no toque, a rolagem nativa já faz isso)
+      let g = null;
+      tr.onpointerdown = e => {
+        if (e.pointerType !== 'mouse' || e.button) return;
+        g = { id: e.pointerId, x: e.clientX, s: tr.scrollLeft, moved: 0 };
+      };
+      tr.onpointermove = e => {
+        if (!g) return;
+        const dx = e.clientX - g.x;
+        g.moved = Math.max(g.moved, Math.abs(dx));
+        if (g.moved > 6 && !tr.classList.contains('drag')) { tr.classList.add('drag'); tr.setPointerCapture(g.id); }
+        if (tr.classList.contains('drag')) tr.scrollLeft = g.s - dx;
+      };
+      const up = () => {
+        if (!g) return;
+        const s0 = g.s, dir = Math.sign(tr.scrollLeft - s0), dragged = tr.classList.contains('drag');
+        g = null;
+        if (!dragged) return;
+        tr.classList.remove('drag');
+        tr.dataset.dragged = '1';
+        setTimeout(() => { delete tr.dataset.dragged; });
+        // solta: mesmo num arraste curto, anda um card na direção do arraste
+        let i = near();
+        if (dir > 0 && its[i].offsetLeft <= s0 + 2) i++;
+        if (dir < 0 && its[i].offsetLeft >= s0 - 2) i--;
+        goTo(i);
+      };
+      tr.onpointerup = up;
+      tr.onpointercancel = up;
+      tr.addEventListener('click', e => { if (tr.dataset.dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+      tr.addEventListener('dragstart', e => e.preventDefault());
+
+      el.querySelectorAll('.rec').forEach(r => {
+        const t = r.querySelector('.rec-t'), b = r.querySelector('.rec-more');
+        b.hidden = t.scrollHeight <= t.clientHeight + 2;
+        b.onclick = () => {
+          if (r.classList.contains('open')) return fecha(r);
+          r.classList.add('open');
+          b.dataset.open = '1';
+          [b.textContent, b.dataset.l] = [b.dataset.l, b.textContent];
+        };
+      });
+    });
+  }
+
   /* ---------- troca de página ---------- */
   function paint(k, p) {
     key = k;
@@ -660,6 +734,7 @@ if (!legacy && !redirecting) {
     document.body.classList.remove('menu');
     cards();
     carousel();
+    sliders();
     tabs();
     guia();
     zines();
@@ -849,6 +924,7 @@ if (!legacy && !redirecting) {
   cur = history.state.i;
   cards(); // o conteúdo já está na página (pré-renderizado)
   carousel();
+  sliders();
   tabs();
   guia();
   zines();

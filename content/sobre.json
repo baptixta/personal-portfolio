@@ -59,6 +59,22 @@
       { "name": "Claude", "icon": "assets/tools/claude.svg" }
     ]
   },
+  "recs": {
+    "title": { "pt": "recomendações", "en": "recommendations" },
+    "source": { "label": { "pt": "recomendações do LinkedIn", "en": "recommendations from LinkedIn" }, "url": "https://www.linkedin.com/in/baptixta/" },
+    "items": [
+      { "name":"Rafael Carvalho de Souza", "role":"Game Designer | Sistemas de Jogo | Design de Níveis | Balanceamento | Unity e Unreal", "year":"2026", "text":"Iniciei minha carreira como Game Designer ao lado do Baptixta, que teve um papel fundamental no meu desenvolvimento. Ele me ajudou a compreender profundamente o design de armas melee, além de me guiar em todas as etapas de implementação desses assets no jogo. Sempre muito acessível, paciente e disposto a compartilhar conhecimento, foi essencial para acelerar meu aprendizado e evolução na área." },
+      { "name":"Douglas Wong", "role":"Unreal 5 & Unity Game Programmer", "year":"2026", "text":"I had the pleasure of working closely with Davi on multiple game development projects, where he served as a Systems Designer. Across each project, Davi consistently brought strong, well-reasoned ideas that improved both the player experience and the overall quality of the systems we were building.\n\nDavi is an excellent communicator and a collaborative teammate. He produces clear, well-structured design documentation that is easy to follow and understand, making cross-disciplinary collaboration with programmers, artists, and producers significantly more efficient. He is always open to feedback and actively incorporates it, balancing creative vision and practical constraints. His proactive, team-first mindset made him a dependable and enjoyable person to work with.\n\nI greatly valued working with Davi and would gladly collaborate with him again if the opportunity arises. I would strongly recommend him to any studio looking for a passionate, communicative, and adaptable System Designer." },
+      { "name":"Lena Lane", "role":"Interactive Bidding Producer at Sawhorse Productions", "year":"2026", "text":"I had the joy of working with Davi on a project where he seamlessly stepped in as the new game designer on the title, picking up the open questions and quickly establishing a rapport with the client. He got to the heart of issues that were arising as prototyping and development moved forward, proactively working with the creative director of the project to find alignment and unblock the rest of the team. Davi was a pleasure to work with!" },
+      { "name":"Pedro da Cruz Machado", "role":"Lead Game Designer", "year":"2025", "text":"I had the pleasure of managing Davi at Kluge, where he worked as a Systems Designer on our Horizon project Chicken Tag. In the time we worked together, he showed strong design instincts, clear thinking and a solid understanding of how to approach systems and structure player experience.\n\nDavi led our post-launch iteration process for Chicken Tag, analyzing player feedback and performance, identifying core issues and proposing meaningful changes to improve the game. His work was thoughtful, well reasoned and genuinely valuable to the project.\n\nOne of Davi’s strongest qualities is his communication. He writes and presents ideas with clarity, care and purpose, and he has a natural ability to shape information in a way that is easy to understand and engaging to read. That strength consistently elevated the quality of our conversations and documentation.\n\nOn top of that, Davi brings great energy to a team. He is charismatic, collaborative, easy to work with and someone people naturally enjoy having around. He has a bright future ahead, and I would be happy to work with him again!" },
+      { "name":"Paulo Henrique Braganca", "year":"2022", "text":"During the development of Cobra Kai 2: Dojo Rising, I worked very closely with Davi Baptista, and it was possible to see his effort and dedication in his work. His project designs were complete, and whenever I had any problem or doubt about his designs, he would help me explain and look for a better way to implement this design.\nI learned a lot from him in terms of design and game development. Working with him was a great pleasure, and I hope to have more opportunities to work with him.\nI recommend Davi Baptista for any game design job." },
+      { "name":"Esley Gonzaga", "role":"Senior Unreal Engine Programmer (Multiplayer)", "year":"2022", "text":"Working with Baptista was one of the best game designer-programmer interactions I’ve had in my career, our experiences with artificial intelligence made me learn a lot.\n\nEvery moment, even the most complicated and stressful aspects of development, was enjoyable because of how Davi dealt with the team, always in a good mood and available to answer questions about each new feature.\n\nI hope to be able to work with him again in the near future." },
+      { "name":"Nauan Facincani Rodrigues", "role":"Game Producer | Art Producer | Project Manager", "year":"2022", "text":"Trabalhei com Davi e ele foi um extraordinário Game Designer do meu time.\nContinuadamente ele tinha a humildade de ouvir a sua equipe e a todos os interessados no projeto para que suas ideias fossem criadas no melhor modo para o bom desenvolvimento do projeto. Sempre esteve atento em designar elementos para gerar uma experiência incrível para o cliente final e se preocupando sempre em não criar um trabalho complicado demais para o seu time.\nRecomendo muito seu trabalho e dou minha palavra que este é um excelente profissional." },
+      { "name":"Bruno Fedrizzi", "role":"Animador 3D | Epic Games", "year":"2022", "text":"Davi é uma pessoa proativa e extremamente agradável de se trabalhar com. Sempre muito educado e atencioso, seus documentos e briefings para o time de arte apresentando seus designs sempre eram extremamente ilustrativos e bem feitos.\n\nPara garantir a qualidade e compreensão, ao apresentar as ideias, ele sempre reservava alguns minutos de seu dia para se gravar representando como ele imaginou sendo qualquer elemento de design. Por mais \"simples\" que possa parecer, essa pratica adotada por ele acelerou nosso processo e impediu qualquer tipo de retrabalho criativo. Todos do time criativo elogiaram e ainda elogiam essa prática trazida por ele.\n\nEm um âmbito social, ele sempre foi aberto à críticas e sugestões, disposto a ouvir e ser ouvido. Educado e, acima de tudo, prestativo. Eu, sendo uma pessoa crítica, sempre me senti bem-vindo a trazer críticas construtivas e sugestões para ele, e ele por sua vez sempre esteve aberto a ouvir e acatá-las caso houvesse razão em meus comentários.\nResumindo, Davi é um dos melhores profissionais que tive o prazer de trabalhar com." },
+      { "name":"Guilherme Custódio", "role":"Game Designer", "year":"2022", "text":"Davi não é só uma ótima pessoa, mas também um excelente profissional. Além da excelência como game designer, tem ótima comunicação, busca sempre ser claro e é extremamente compreensível. Mesmo abarrotado de tarefas sempre consegue dar conta de tudo e ainda me ajudar sempre que preciso, e tudo isso com muita boa vontade. Davi é o tipo de pessoa que toda equipe quer e precisa ter." },
+      { "name":"Murilo Glasser", "role":"Game Developer | Web Developer | Unity & C# | Nintendo Switch, PlayStation, Xbox, Steam | 7+ Years", "year":"2021", "text":"Davi cumpre suas demandas com excelência e muita atenção! Além de fazer muita diferença no time de Dev, construindo documentos para prog e atuando na prática com Game design dentro das Game Engines. Sempre é bom tê-lo ao lado, ajudando e desenvolvendo soluções para problemas diversos." }
+    ]
+  },
   "sections": [
     {
       "title": { "pt": "extra", "en": "extra" },
@@ -79,8 +95,23 @@
                 "pt": "eu e Panamá",
                 "en": "me and Panamá"
               }
+            },
+            {
+              "img": "assets/cafezin.png",
+              "alt": {
+                "pt": "café",
+                "en": "coffee"
+              }
+            },
+            {
+              "img": "assets/discos.jpg",
+              "alt": {
+                "pt": "discos",
+                "en": "records"
+              }
             }
-          ]
+          ],
+          "slider": true
         },
         {
           "pt": "sou game designer e professor.",
@@ -97,24 +128,6 @@
         {
           "pt": "por meio dos jogos consigo fazer a parada que eu mais amo nesse mundo: criar.",
           "en": "Through games, I get to do the thing I love most in this world: create."
-        },
-        {
-          "gallery": [
-            {
-              "img": "assets/cafezin.png",
-              "alt": {
-                "pt": "café",
-                "en": "coffee"
-              }
-            },
-            {
-              "img": "assets/discos.jpg",
-              "alt": {
-                "pt": "discos",
-                "en": "records"
-              }
-            }
-          ]
         },
         {
           "pt": "além do profissional, também curto muito andar de skate, ler, ouvir música e ir em shows, e tomar um cafézinho em lugares maneiros.",

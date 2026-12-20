@@ -5056,3 +5056,224 @@ h2.lib-head {
     grid-template-columns: 1fr
   }
 }
+
+/* ===== carrossel horizontal (render.mjs: slider; app.js: sliders) ===== */
+.slider {
+  margin: 20px 0
+}
+
+.sl-track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 4px 2px 6px;
+  cursor: grab
+}
+
+.sl-track::-webkit-scrollbar {
+  display: none
+}
+
+.sl-track.drag {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none
+}
+
+.sl-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 14px
+}
+
+.sl-it {
+  flex: 0 0 auto;
+  scroll-snap-align: start
+}
+
+.sl-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 14px
+}
+
+.sl-nav button {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  font: 700 16px/1 'Archivo', sans-serif;
+  cursor: var(--cur-p);
+  transition: border-color .2s, color .2s, opacity .2s
+}
+
+.sl-nav button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent)
+}
+
+.sl-nav button:disabled {
+  opacity: .3;
+  cursor: var(--cur)
+}
+
+.sl-nav button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px
+}
+
+.sl-dots {
+  display: flex;
+  gap: 6px
+}
+
+.sl-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--line);
+  cursor: var(--cur-p);
+  transition: width .25s, background .25s
+}
+
+.sl-dots i.on {
+  width: 20px;
+  background: var(--accent)
+}
+
+/* fotos do "extra" no sobre mim */
+.sl-fig .fig {
+  margin: 0
+}
+
+.sl-fig img {
+  display: block;
+  height: 340px;
+  width: auto;
+  border-radius: 14px;
+  pointer-events: none
+}
+
+/* recomendações do sobre mim: cards com aspas, texto cortado em 7 linhas e "ler mais" */
+.sl-recs .sl-it {
+  width: 86%
+}
+
+.rec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 22px 22px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: rgb(127 127 127 / .05)
+}
+
+.rec-q {
+  height: 16px;
+  font: italic 700 44px/.75 'Archivo', sans-serif;
+  color: var(--accent)
+}
+
+.rec-t {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  line-clamp: 7;
+  overflow: hidden
+}
+
+.rec.open .rec-t {
+  display: block
+}
+
+.rec-more {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: italic 700 14px/1 'Archivo', sans-serif;
+  cursor: var(--cur-p)
+}
+
+.rec-more[hidden] {
+  display: none
+}
+
+.rec-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line)
+}
+
+.rec-ini {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font: 700 15px/1 'Archivo', sans-serif
+}
+
+.rec-who strong {
+  display: block;
+  font: 700 15px/1.2 'Archivo', sans-serif
+}
+
+.rec-who small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--muted)
+}
+
+.rec-who .rec-y {
+  margin-top: 2px
+}
+
+.rec-src {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted)
+}
+
+.rec-src a {
+  color: inherit
+}
+
+.rec-src a:hover {
+  color: var(--accent)
+}
+
+@media (max-width: 560px) {
+  .sl-fig img {
+    height: 280px
+  }
+
+  .sl-recs .sl-it {
+    width: 90%
+  }
+}

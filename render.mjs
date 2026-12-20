@@ -90,6 +90,13 @@ export function createRenderer(D, lang) {
     return g.length ? `<div class="gallery">${g.map(fig).join('')}</div>` : '';
   };
 
+  /* carrossel horizontal (app.js: sliders): rola com o dedo, arrasta com o mouse, setas e pontinhos */
+  const slider = (items, cls, label) => items.length ? `<div class="slider ${cls}" role="region" aria-roledescription="${lang === 'pt' ? 'carrossel' : 'carousel'}"${label ? ` aria-label="${esc(label)}"` : ''}>`
+    + `<div class="sl-track" tabindex="0">${items.map(x => `<div class="sl-it">${x}</div>`).join('')}</div>`
+    + `<div class="sl-nav"><button type="button" class="sl-prev" aria-label="${lang === 'pt' ? 'anterior' : 'previous'}">←</button>`
+    + `<span class="sl-dots" aria-hidden="true">${items.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>`
+    + `<button type="button" class="sl-next" aria-label="${lang === 'pt' ? 'próximo' : 'next'}">→</button></div></div>` : '';
+
   /* grid de logos: { img | src, alt | name, url?, art? } — sem img (ou se a imagem falhar) mostra o nome
      art: logo ilustrado e colorido (fica maior, em cinza sem inverter no tema escuro, e ganha cor no hover) */
   // color: true mostra os logos maiores, em cinza sem inverter no tema escuro e com cantos arredondados (marcas do media kit)
@@ -403,6 +410,13 @@ export function createRenderer(D, lang) {
      sobre.json → hello: { bubble, name, line }, strengths: { title, items }, tools: { title, items: [{ name, icon? }] }, mediakit?: { label, title, text, button, page } */
   const hello = p => {
     const H = p.hello, S = p.strengths, F = p.tools;
+    // recomendações (sobre.json → recs: { title, source: { label, url }, items: [{ name, role?, year?, text }] }): o texto vem igual ao do LinkedIn, no idioma original
+    const ini = n => String(n).split(/\s+/).filter(Boolean).map(w => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join('').toUpperCase();
+    const rec = x => `<figure class="rec"><span class="rec-q" aria-hidden="true">“</span><blockquote class="rec-t">${nl(x.text)}</blockquote>`
+      + `<button type="button" class="rec-more" data-l="${lang === 'pt' ? 'ler menos' : 'read less'}" hidden>${lang === 'pt' ? 'ler mais' : 'read more'}</button>`
+      + `<figcaption class="rec-who"><span class="rec-ini" aria-hidden="true">${esc(ini(x.name))}</span><span><strong>${esc(x.name)}</strong>${x.role ? `<small>${esc(x.role)}</small>` : ''}${x.year ? `<small class="rec-y">${esc(x.year)}</small>` : ''}</span></figcaption></figure>`;
+    const recs = R => `<section class="sec ab-sec ab-recs"><h2>${rich(R.title)}</h2>${slider(arr(R.items).map(rec), 'sl-recs', String(t(R.title)))}`
+      + `${R.source ? `<p class="rec-src"><a href="${esc(R.source.url)}" target="_blank" rel="noopener">${rich(R.source.label)} <span aria-hidden="true">↗</span></a></p>` : ''}</section>`;
     const tool = x => `<span class="ab-tool" role="listitem">${x.icon ? `<i style="--i:url(${esc(u(x.icon))})" aria-hidden="true"></i>` : ''}${esc(x.name)}</span>`;
     return `<header class="ab-top">
       <div class="ab-me"><img src="${esc(u(site.avatar))}" alt=""><p class="ab-bubble" data-lines="${esc(JSON.stringify(arr(H.bubble).map(x => String(t(x)))))}">${esc(arr(H.bubble)[0])}</p></div>
@@ -411,7 +425,8 @@ export function createRenderer(D, lang) {
     </header>
     ${p.mediakit ? (M => `<a class="ab-mk" href="${href(M.page)}"><span class="ab-mk-k">${rich(M.label)}</span><strong class="ab-mk-t">${rich(M.title)}</strong><span class="ab-mk-d">${rich(M.text)}</span><span class="ab-mk-b">${rich(M.button)} <span aria-hidden="true">→</span></span></a>`)(p.mediakit) : ""}
     ${S ? `<section class="sec ab-sec"><h2>${rich(S.title)}</h2><div class="ab-strengths" role="list">${arr(S.items).map(i => `<span role="listitem">${rich(i)}</span>`).join('')}</div></section>` : ''}
-    ${F ? `<section class="sec ab-sec"><h2>${rich(F.title)}</h2><div class="ab-tools" role="list">${arr(F.items).map(tool).join('')}</div></section>` : ''}`;
+    ${F ? `<section class="sec ab-sec"><h2>${rich(F.title)}</h2><div class="ab-tools" role="list">${arr(F.items).map(tool).join('')}</div></section>` : ''}
+    ${p.recs ? recs(p.recs) : ''}`;
   };
 
   const page = p => {
@@ -427,7 +442,7 @@ export function createRenderer(D, lang) {
       : b.cards ? hand(b.cards)
       : b.list ? `<div class="resp list">${b.list.map(i => `<span>${rich(i)}</span>`).join('')}</div>`
       : b.logos ? logos(b.logos, b.color)
-      : b.gallery ? gallery(b.gallery)
+      : b.gallery ? (b.slider ? slider(arr(b.gallery).filter(c => c && (c.img || c.src)).map(fig), 'sl-fig') : gallery(b.gallery))
       : b.stats ? stats(b)
       : b.charts ? charts(b)
       : b.tabs ? tabs(b.tabs)
