@@ -11,20 +11,20 @@
   },
   "shelves": [
     {
-      "title": { "pt": "jogos comerciais", "en": "commercial games" },
+      "title": { "pt": "comerciais", "en": "commercial" },
       "games": [
-        { "page": "down-the-drain", "title": "Down the Drain", "img": "assets/down-the-drain/capa.jpg", "crop": true },
-        { "page": "monster-breaking-news", "title": "Monster Breaking News", "img": "assets/monster-breaking-news/capa.jpg", "crop": true },
         { "page": "pimbolas", "title": "Pimbolas", "img": "assets/pimbolas.png" },
         { "page": "cobra-kai-2", "title": "Cobra Kai 2: Dojo's Rising", "img": "assets/ck2.png" },
-        { "page": "chico-bento", "title": "Chico Bento (Roblox)", "img": "assets/chico_bento.png" },
         { "page": "avalon", "title": "Avalon", "img": "assets/avalon.png" },
+        { "page": "chico-bento", "title": "Chico Bento (Roblox)", "img": "assets/chico_bento.png" },
+        { "page": "down-the-drain", "title": "Down the Drain", "img": "assets/down-the-drain/capa.jpg", "gif": "assets/card-loops/down-the-drain.mp4", "year": "2026", "platform": "meta horizon", "role": "game designer" },
+        { "page": "monster-breaking-news", "title": "Monster Breaking News", "img": "assets/monster-breaking-news/capa.jpg", "gif": "assets/card-loops/monster-breaking-news.mp4", "year": "2026", "platform": "meta horizon", "role": "game designer" },
         { "page": "rasek", "title": "Rasek", "img": "assets/rasek/print-1.jpg", "crop": true },
         { "page": "atlas-wars", "title": "Atlas Wars", "img": "https://i.ytimg.com/vi/rCbqVuOVXUc/maxresdefault.jpg", "crop": true }
       ]
     },
     {
-      "title": { "pt": "jogos de game jam", "en": "game jam games" },
+      "title": { "pt": "game jam", "en": "game jam" },
       "wide": true,
       "games": [
         { "page": "woe", "title": "Woe", "img": "assets/itch/woe/cover.jpg" },
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "title": { "pt": "projetos pessoais", "en": "personal projects" },
+      "title": { "pt": "pessoais", "en": "personal" },
       "wide": true,
       "games": [
         { "page": "skate-create", "title": "skate create", "img": "assets/itch/skate-create/cover.png" },
