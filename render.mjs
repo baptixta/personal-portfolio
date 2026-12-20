@@ -52,6 +52,16 @@ export function createRenderer(D, lang) {
     }).join('')}</div>`;
   };
 
+  /* card de jogo (carrossel do início e página de jogos): nome e ano em cima, loop de gameplay (gif ou mp4) no meio,
+     plataforma e função embaixo — { title, page, img (pôster), gif, year?, platform?, role?, pixel? } */
+  const gameCard = (c, cls, attrs, lazy) => {
+    const media = /\.(mp4|webm)$/i.test(c.gif)
+      ? `<video src="${esc(u(c.gif))}" poster="${esc(u(c.img))}" muted loop playsinline autoplay preload="${lazy ? 'none' : 'auto'}" aria-hidden="true" disablepictureinpicture></video>`
+      : `<img src="${esc(u(c.gif))}" alt="" draggable="false"${lazy ? ' loading="lazy"' : ''}>`;
+    const tags = [c.platform, c.role].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
+    return `<a class="${cls}${c.pixel ? ' pixel' : ''}" href="${href(c.page)}" aria-label="${esc(c.title)}" ${attrs} draggable="false"><span class="gc-top"><span class="gc-t">${esc(c.title)}</span>${c.year ? `<span class="gc-y">${esc(c.year)}</span>` : ''}</span><span class="gc-m">${media}</span>${tags ? `<span class="gc-tags">${tags}</span>` : ''}</a>`;
+  };
+
   /* carrossel infinito do início: { carousel: [{ title, img, page, crop?, pixel? }] }
      o app.js posiciona os cartões e cuida do arrastar; aqui já sai a posição inicial (o 1º no destaque),
      com a mesma conta (carPose) que o app.js usa, em unidades de largura do cartão (--cw), para não pular ao carregar */
@@ -62,15 +72,7 @@ export function createRenderer(D, lang) {
     return `<div class="car" role="region" aria-roledescription="${lang === 'pt' ? 'carrossel' : 'carousel'}" aria-label="${lang === 'pt' ? 'jogos em que trabalhei' : "games I've worked on"}" tabindex="0" data-n="${n}">${cs.map((c, i) => {
       const d = i > n / 2 ? i - n : i, p = carPose(d), far = p.o < .05;
       const st = `transform:translate(calc(${p.x.toFixed(3)} * var(--cw)), calc(${p.y.toFixed(3)} * var(--cw))) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(3)});opacity:${p.a.toFixed(3)};--v:${p.v.toFixed(3)};z-index:${100 - Math.round(Math.abs(d) * 10)}${far ? ';visibility:hidden' : ''}`;
-      // card com nome, ano, loop de gameplay (gif ou mp4) e etiquetas de plataforma e função
-      if (c.gif) {
-        const lazy = Math.abs(d) > 2;
-        const media = /\.(mp4|webm)$/i.test(c.gif)
-          ? `<video src="${esc(u(c.gif))}" poster="${esc(u(c.img))}" muted loop playsinline autoplay preload="${lazy ? 'none' : 'auto'}" aria-hidden="true" disablepictureinpicture></video>`
-          : `<img src="${esc(u(c.gif))}" alt="" draggable="false"${lazy ? ' loading="lazy"' : ''}>`;
-        const tags = [c.platform, c.role].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
-        return `<a class="car-card gc${c.pixel ? ' pixel' : ''}" href="${href(c.page)}" data-i="${i}" aria-label="${esc(c.title)}" style="${st}" tabindex="${d ? -1 : 0}" draggable="false"><span class="gc-top"><span class="gc-t">${esc(c.title)}</span>${c.year ? `<span class="gc-y">${esc(c.year)}</span>` : ''}</span><span class="gc-m">${media}</span>${tags ? `<span class="gc-tags">${tags}</span>` : ''}</a>`;
-      }
+      if (c.gif) return gameCard(c, `car-card gc`, `data-i="${i}" style="${st}" tabindex="${d ? -1 : 0}"`, Math.abs(d) > 2);
       return `<a class="car-card${c.crop ? ' crop' : ''}${c.pixel ? ' pixel' : ''}" href="${href(c.page)}" data-i="${i}" aria-label="${esc(c.title)}" style="${st}" tabindex="${d ? -1 : 0}" draggable="false"><img src="${esc(u(c.img))}" alt="" draggable="false"${Math.abs(d) > 2 ? ' loading="lazy"' : ''}>${c.crop ? `<span class="car-t" aria-hidden="true">${esc(c.title)}</span>` : ''}</a>`;
     }).join('')}</div>`;
   };
@@ -359,18 +361,27 @@ export function createRenderer(D, lang) {
      capa vertical que leva à página do jogo; crop: true recorta um print na vertical e escreve o nome por cima */
   // estantes: { shelves: [{ title, wide?, games }] } — várias seções na mesma página.
   // wide: capas horizontais (itch.io, 16:9) com o nome embaixo, em vez das capas verticais
-  const library = (list, title, wide) => {
+  const library = (list, title, wide, noHead) => {
     const gs = arr(list);
     if (!gs.length) return '';
     const name = title ? rich(title) : (lang === 'pt' ? 'jogos' : 'games');
-    const card = g => wide
+    const fromHome = g => ({ ...arr(D.home && D.home.carousel).find(c => c.page === g.page), ...g });
+    const card = g0 => { const g = fromHome(g0); return g.gif ? gameCard(g, 'gc lib-gc', 'role="listitem"', true) : wide
       ? `<a class="lib-card wide${g.pixel ? ' pixel' : ''}" role="listitem" href="${href(g.page)}"><span class="lib-img"><img src="${esc(u(g.img))}" alt="" loading="lazy" draggable="false"></span><span class="lib-n">${esc(g.title)}</span></a>`
       : `<a class="lib-card${g.crop ? ' crop' : ''}" role="listitem" href="${href(g.page)}" aria-label="${esc(g.title)}">
-      ${g.img ? `<img src="${esc(u(g.img))}" alt="" loading="lazy" draggable="false">` : ''}${g.crop ?`<span class="lib-t" aria-hidden="true">${esc(g.title)}</span>` : ''}</a>`;
-    return `<h2 class="lib-head"><span>${name} <small>(${gs.length})</small></span></h2>
-    <div class="lib${wide ? ' lib-wide' : ''}" role="list">${gs.map(card).join('')}</div>`;
+      ${g.img ? `<img src="${esc(u(g.img))}" alt="" loading="lazy" draggable="false">` : ''}${g.crop ?`<span class="lib-t" aria-hidden="true">${esc(g.title)}</span>` : ''}</a>` };
+    return `${noHead ? '' : `<h2 class="lib-head"><span>${name} <small>(${gs.length})</small></span></h2>`}
+    <div class="lib${gs.every(g => fromHome(g).gif) ? ' lib-gc-grid' : wide ? ' lib-wide' : ''}" role="list">${gs.map(card).join('')}</div>`;
   };
-  const shelves = list => arr(list).map(s => library(s.games, s.title, s.wide)).join('');
+  // com mais de uma estante, cada uma vira uma aba (mesmas abas do início; app.js: tab)
+  const shelves = list => {
+    const ss = arr(list).filter(s => arr(s.games).length);
+    if (ss.length < 2) return ss.map(s => library(s.games, s.title, s.wide)).join('');
+    const id = s => 'j-' + String(t(s.title)).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return `<section class="sec gsec"><div class="gtabs" style="--n:${ss.length}" role="tablist" aria-label="${lang === 'pt' ? 'jogos' : 'games'}">${ss.map((s, i) =>
+      `<button type="button" role="tab" id="tab-${id(s)}" aria-controls="aba-${id(s)}" aria-selected="${!i}" data-tab="${id(s)}"${i ? ' tabindex="-1"' : ''}>${rich(s.title)} <small>${arr(s.games).length}</small></button>`).join('')}</div>`
+      + ss.map((s, i) => `<div class="aba hpanel" id="aba-${id(s)}" role="tabpanel" aria-labelledby="tab-${id(s)}"${i ? ' hidden' : ''}>${library(s.games, s.title, s.wide, true)}</div>`).join('') + '</section>';
+  };
 
   /* projetos ("coisas que eu fiz"): { projects: [{ title, text, img? | mark?, page | url }] }
      sem imagem, o cartão mostra "mark" em letras grandes; url de fora abre em nova aba, "/..." é página à parte do site */
