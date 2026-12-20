@@ -261,6 +261,8 @@
       { "title": "Cobra Kai 2: Dojo's Rising", "img": "assets/ck2.png", "page": "cobra-kai-2", "gif": "assets/card-loops/cobra-kai-2.mp4", "year": "2022", "platform": "pc · consoles", "role": "game designer" },
       { "title": "Chico Bento (Roblox)", "img": "assets/chico_bento.png", "page": "chico-bento", "gif": "assets/card-loops/chico-bento.mp4", "platform": "roblox", "role": "game designer" },
       { "title": "Avalon", "img": "assets/avalon.png", "page": "avalon", "gif": "assets/card-loops/avalon.mp4", "platform": "android", "role": "game designer" },
+      { "title": "Down the Drain", "img": "assets/down-the-drain/capa.jpg", "page": "down-the-drain", "gif": "assets/card-loops/down-the-drain.mp4", "year": "2026", "platform": "meta horizon", "role": "game designer" },
+      { "title": "Monster Breaking News", "img": "assets/monster-breaking-news/capa.jpg", "page": "monster-breaking-news", "gif": "assets/card-loops/monster-breaking-news.mp4", "year": "2026", "platform": "meta horizon", "role": "game designer" },
       { "title": "Rasek", "img": "assets/rasek/print-1.jpg", "page": "rasek", "crop": true, "gif": "assets/card-loops/rasek.mp4", "year": { "pt": "em desenvolvimento", "en": "in development" }, "platform": "pc", "role": "game designer" },
       { "title": "Atlas Wars", "img": "https://i.ytimg.com/vi/rCbqVuOVXUc/maxresdefault.jpg", "page": "atlas-wars", "crop": true, "gif": "assets/card-loops/atlas-wars.mp4", "year": { "pt": "em breve", "en": "coming soon" }, "platform": "pc", "role": "game designer" },
       { "title": "Woe", "img": "assets/itch/woe/cover.jpg", "page": "woe", "crop": true, "gif": "assets/card-loops/woe.mp4", "year": "2022", "platform": "pc · web", "role": { "pt": "trilha sonora", "en": "soundtrack" } },
