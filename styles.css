@@ -5164,9 +5164,23 @@ h2.lib-head {
   pointer-events: none
 }
 
-/* recomendações do sobre mim: cards com aspas, texto cortado em 7 linhas e "ler mais" */
+/* recomendações do sobre mim: cards com aspas, texto cortado em 7 linhas e "ler mais".
+   todos os cards têm a altura do maior (fechado); com um card aberto, cada um volta à sua altura */
+.sl-recs .sl-track {
+  align-items: stretch
+}
+
+.sl-recs .sl-track.has-open {
+  align-items: flex-start
+}
+
 .sl-recs .sl-it {
+  display: flex;
   width: 86%
+}
+
+.sl-recs .rec {
+  flex: 1
 }
 
 .rec {
@@ -5219,7 +5233,7 @@ h2.lib-head {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 4px;
+  margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--line)
 }
