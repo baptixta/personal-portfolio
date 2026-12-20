@@ -4890,8 +4890,91 @@ h2.lib-head {
   margin: 22px 0
 }
 
+.media.gameplay.vertical {
+  width: min(100%, 340px);
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+  border-radius: 14px;
+  background: #000
+}
+
 .media.gameplay.pixel {
   width: min(100%, 384px);
   margin-inline: auto;
   image-rendering: pixelated
+}
+
+/* responsabilidades com texto: introdução e um parágrafo por área (render.mjs: respIntro, item.text) */
+.sk-intro {
+  margin: 0 0 20px
+}
+
+
+/* capa ainda sem imagem (projeto não publicado): só o nome sobre o cinza */
+.lib-card.crop:not(:has(img))::after {
+  background: linear-gradient(transparent 30%, rgb(0 0 0 / .35))
+}
+
+
+/* responsabilidades em cartões: título, uma frase e etiquetas */
+.skills.cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px
+}
+
+.sk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 16px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card, #fff);
+  transition: border-color .25s, translate .25s
+}
+
+[data-theme=dark] .sk-card {
+  --card: #232323
+}
+
+/* número ímpar de cartões: o último ocupa a linha inteira */
+.skills.cards > .sk-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1
+}
+
+.sk-card:hover {
+  border-color: var(--accent);
+  translate: 0 -3px
+}
+
+.sk-card .sk-t {
+  margin: 0
+}
+
+.sk-card .sk-t::before {
+  display: none
+}
+
+.sk-card .sk-p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--muted)
+}
+
+.sk-card .sk-tags {
+  padding: 0;
+  margin-top: 2px;
+  gap: 6px
+}
+
+.sk-card .sk-tags > span {
+  padding: 4px 10px;
+  font-size: 12.5px
+}
+
+@media (max-width: 560px) {
+  .skills.cards {
+    grid-template-columns: 1fr
+  }
 }

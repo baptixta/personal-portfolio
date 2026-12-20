@@ -366,7 +366,7 @@ export function createRenderer(D, lang) {
     const card = g => wide
       ? `<a class="lib-card wide${g.pixel ? ' pixel' : ''}" role="listitem" href="${href(g.page)}"><span class="lib-img"><img src="${esc(u(g.img))}" alt="" loading="lazy" draggable="false"></span><span class="lib-n">${esc(g.title)}</span></a>`
       : `<a class="lib-card${g.crop ? ' crop' : ''}" role="listitem" href="${href(g.page)}" aria-label="${esc(g.title)}">
-      <img src="${esc(u(g.img))}" alt="" loading="lazy" draggable="false">${g.crop ? `<span class="lib-t" aria-hidden="true">${esc(g.title)}</span>` : ''}</a>`;
+      ${g.img ? `<img src="${esc(u(g.img))}" alt="" loading="lazy" draggable="false">` : ''}${g.crop ?`<span class="lib-t" aria-hidden="true">${esc(g.title)}</span>` : ''}</a>`;
     return `<h2 class="lib-head"><span>${name} <small>(${gs.length})</small></span></h2>
     <div class="lib${wide ? ' lib-wide' : ''}" role="list">${gs.map(card).join('')}</div>`;
   };
@@ -435,7 +435,13 @@ export function createRenderer(D, lang) {
     const shots = shotsOf(p.screenshots, T);
     // responsabilidades: cada área vira um título com as tarefas em etiquetas (tira o "•" e o negrito do texto)
     const bare = x => String(t(x) ?? '').replace(/^\s*•\s*/, '').replace(/\*\*/g, '');
-    const resp = arr(p.responsabilidades).map(r => `<div class="sk"><h3 class="sk-t">${esc(bare(r.title))}</h3><div class="sk-tags" role="list">${r.items.map(i => `<span role="listitem">${esc(bare(i))}</span>`).join('')}</div></div>`).join('');
+    // responsabilidades: { title, items } = área com etiquetas;
+    // { title, text?, tags? } = cartão com uma frase curta e etiquetas (grade de 2 colunas)
+    const asCards = arr(p.responsabilidades).some(r => r.text || r.tags);
+    const tagsOf = l => arr(l).length ? `<div class="sk-tags" role="list">${arr(l).map(i => `<span role="listitem">${esc(bare(i))}</span>`).join('')}</div>` : '';
+    const resp = arr(p.responsabilidades).map(r => asCards
+      ? `<article class="sk-card"><h3 class="sk-t">${esc(bare(r.title))}</h3>${r.text ? `<p class="sk-p">${rich(r.text)}</p>` : ''}${tagsOf(r.tags)}</article>`
+      : `<div class="sk"><h3 class="sk-t">${esc(bare(r.title))}</h3>${tagsOf(r.items)}</div>`).join('');
     // ficha do jogo, como uma ficha de personagem de RPG: { ficha: { classe?, rows: [[rótulo, valor]] } }
     const f = p.ficha;
     const ficha = f ? `<aside class="gfic" aria-label="${lang === 'pt' ? 'ficha do jogo' : 'game sheet'}">
@@ -447,13 +453,16 @@ export function createRenderer(D, lang) {
     const head = p.hello ? hello(p) : `<h1 class="back"><span>${rich(p.title)}</span></h1>`;
     // sem vídeo no YouTube: um GIF de gameplay no lugar do trailer ({ gameplay: "src" | { src, pixel } })
     const gp = p.gameplay && (typeof p.gameplay === 'string' ? { src: p.gameplay } : p.gameplay);
-    const gameplay = gp ? `<img class="media gameplay${gp.pixel ? ' pixel' : ''}" src="${esc(u(gp.src))}" alt="${T} — gameplay" loading="lazy">` : '';
+    // .mp4: vídeo mudo em loop, com controles para ligar o som ({ gameplay: { src, poster?, vertical? } })
+    const gameplay = !gp ? '' : /\.mp4$/i.test(gp.src)
+      ? `<video class="media gameplay${gp.vertical ? ' vertical' : ''}" src="${esc(u(gp.src))}"${gp.poster ? ` poster="${esc(u(gp.poster))}"` : ''} autoplay muted loop playsinline controls preload="metadata" aria-label="${T} — gameplay"></video>`
+      : `<img class="media gameplay${gp.pixel ? ' pixel' : ''}" src="${esc(u(gp.src))}" alt="${T} — gameplay" loading="lazy">`;
     return `<div class="page">${head}${library(p.library)}${shelves(p.shelves)}${projects(p.projects)}${hand(p.cards)}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}${gameplay}
     ${links ? `<div class="links">${links}</div>` : ''}
     ${shots ? `<div class="shots">${shots}</div>` : ''}
     ${p.description ? `<p class="desc">${nl(p.description)}</p>` : ''}
     ${ficha}
-    ${resp ? `<section class="sec"><h2 class="sub">${rich(D.ui.resp)}</h2><div class="skills">${resp}</div></section>` : ''}
+    ${resp ? `<section class="sec"><h2 class="sub">${rich(D.ui.resp)}</h2>${p.respIntro ? `<p class="sk-intro">${rich(p.respIntro)}</p>` : ''}<div class="skills${asCards ? ' cards' : ''}">${resp}</div></section>` : ''}
     ${arr(p.sections).map(s => `<section class="sec"><h2${s.lined ? '' : ' class="sub"'}>${rich(s.title)}</h2>${arr(s.blocks).map(blk).join('')}${gallery(s.gallery)}${logos(s.logos)}${hand(s.cards || s.images)}</section>`).join('')}
     ${contact()}</div>`;
   };

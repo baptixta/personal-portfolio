@@ -1,0 +1,185 @@
+{
+  "title": "Monster Breaking News",
+  "gameplay": { "src": "assets/monster-breaking-news/video.mp4", "poster": "assets/monster-breaking-news/video-poster.jpg", "vertical": true },
+  "screenshots": ["assets/monster-breaking-news/capa.jpg"],
+  "links": [
+    {
+      "label": {
+        "pt": "jogar no Meta Horizon",
+        "en": "play on Meta Horizon"
+      },
+      "url": "https://horizon.meta.com/world/1430956493441019/"
+    }
+  ],
+  "description": {
+    "pt": "Monster Breaking News é um jogo de destruição com monstro gigante, feito para o Meta Horizon. Você é um kaiju que destrói Harbor City ao vivo na TV: cada prédio derrubado rende audiência. O monstro cresce a cada coisa que destrói, até derrubar os maiores arranha-céus e enfrentar um robô gigante no fim de cada distrito.",
+    "en": "Monster Breaking News is a giant-monster destruction game made for Meta Horizon. You play a kaiju wrecking Harbor City live on TV: every building that falls brings in viewers. The monster grows with everything it destroys, until it can bring down the biggest skyscrapers and face a giant robot at the end of each district."
+  },
+  "ficha": {
+    "classe": "game designer",
+    "rows": [
+      [
+        {
+          "pt": "estúdio",
+          "en": "studio"
+        },
+        "Kluge Interactive"
+      ],
+      [
+        {
+          "pt": "gênero",
+          "en": "genre"
+        },
+        {
+          "pt": "ação / destruição, top-down",
+          "en": "top-down action / destruction"
+        }
+      ],
+      [
+        {
+          "pt": "modo",
+          "en": "mode"
+        },
+        "single player"
+      ],
+      [
+        {
+          "pt": "plataformas",
+          "en": "platforms"
+        },
+        {
+          "pt": "Meta Horizon (celular)",
+          "en": "Meta Horizon (mobile)"
+        }
+      ],
+      [
+        {
+          "pt": "lançamento",
+          "en": "release"
+        },
+        {
+          "pt": "dezembro de 2026",
+          "en": "December 2026"
+        }
+      ]
+    ]
+  },
+  "respIntro": {
+    "pt": "entrei na segunda metade da produção, até a entrega para o lançamento, e fiquei com as decisões de design do jogo.",
+    "en": "I joined for the second half of production, through the launch build, and owned the game's design decisions."
+  },
+  "responsabilidades": [
+    {
+      "title": {
+        "pt": "level design",
+        "en": "level design"
+      },
+      "text": {
+        "pt": "refiz os mapas dos quatro distritos para um monstro grande, com prédios do menor ao maior a partir da baía.",
+        "en": "rebuilt the four district maps for a big monster, with buildings going from smallest to biggest away from the bay."
+      }
+    },
+    {
+      "title": {
+        "pt": "luta contra o chefe",
+        "en": "boss fight"
+      },
+      "text": {
+        "pt": "construí e ajustei a luta em fases contra o robô gigante, com ataques que dá pra ler e esquivar.",
+        "en": "built and tuned the phased fight against the giant robot, with attacks you can read and dodge."
+      }
+    },
+    {
+      "title": {
+        "pt": "balanceamento",
+        "en": "balancing"
+      },
+      "text": {
+        "pt": "metas de audiência, desbloqueio dos monstros, chegada da polícia e do exército e a cura do monstro.",
+        "en": "viewer goals, monster unlocks, when police and army arrive, and the monster's healing."
+      }
+    },
+    {
+      "title": {
+        "pt": "progressão",
+        "en": "progression"
+      },
+      "text": {
+        "pt": "estrelas dos marcos, medalha de platina por distrito e missões semanais.",
+        "en": "landmark stars, a platinum medal per district and weekly missions."
+      }
+    },
+    {
+      "title": {
+        "pt": "câmera e game feel",
+        "en": "camera and game feel"
+      },
+      "text": {
+        "pt": "câmera que se afasta conforme o monstro cresce, tremidas de tela, reações aos golpes e onomatopeias.",
+        "en": "a camera that pulls back as the monster grows, screen shake, hit reactions and sound-effect bursts."
+      }
+    },
+    {
+      "title": {
+        "pt": "legibilidade e onboarding",
+        "en": "readability and onboarding"
+      },
+      "text": {
+        "pt": "avisos e setas para o que importa na tela, e um tutorial que libera uma habilidade por vez.",
+        "en": "warnings and arrows for what matters on screen, and a tutorial that unlocks one ability at a time."
+      }
+    },
+    {
+      "title": {
+        "pt": "prototipagem com IA",
+        "en": "AI-assisted prototyping"
+      },
+      "text": {
+        "pt": "cada proposta virou um protótipo jogável antes de ir pro time.",
+        "en": "every proposal became a playable prototype before reaching the team."
+      },
+      "tags": [
+        "TypeScript",
+        "Claude Code",
+        "GDD"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "features",
+      "blocks": [
+        {
+          "list": [
+            {
+              "pt": "• 4 distritos de Harbor City, cada um com mapa e um chefe",
+              "en": "• 4 Harbor City districts, each with its own map and a boss"
+            },
+            {
+              "pt": "• 4 monstros para desbloquear, cada um com atributos e golpe especial próprios",
+              "en": "• 4 monsters to unlock, each with its own stats and signature move"
+            },
+            {
+              "pt": "• Combos de destruição (Rampage Rush) e Ground Slam",
+              "en": "• Destruction combos (Rampage Rush) and the Ground Slam"
+            },
+            {
+              "pt": "• Melhorias permanentes no LAB, compradas com DNA",
+              "en": "• Permanent LAB upgrades bought with DNA"
+            },
+            {
+              "pt": "• Estrelas, medalha de platina e missões semanais",
+              "en": "• Stars, platinum medals and weekly missions"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seo": {
+    "description": {
+      "pt": "Monster Breaking News: jogo de destruição com monstro gigante para o Meta Horizon, feito pela Kluge Interactive. Davi Baptixta trabalhou como game designer.",
+      "en": "Monster Breaking News: a giant-monster destruction game for Meta Horizon by Kluge Interactive. Davi Baptixta worked on it as game designer."
+    }
+  }
+}
