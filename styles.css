@@ -460,6 +460,27 @@ h2.sub {
   border-color: var(--accent)
 }
 
+/* computador: três colunas; as etiquetas quebram de linha em vez de cortar o texto nos cards mais estreitos */
+@media (min-width: 901px) {
+  .lib.lib-gc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+  }
+
+  .lib-gc {
+    --cw: calc((100cqw - 36px) / 3)
+  }
+
+  .lib-gc .gc-tags {
+    flex-wrap: wrap;
+    row-gap: 4px
+  }
+
+  .lib-gc .gc-tags span {
+    overflow: visible;
+    white-space: normal
+  }
+}
+
 [data-theme=dark] .lib-gc:hover,
 [data-theme=dark] .lib-gc:focus-visible {
   border-color: var(--accent)
