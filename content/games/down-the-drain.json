@@ -1,0 +1,195 @@
+{
+  "title": "Down the Drain",
+  "gameplay": { "src": "assets/down-the-drain/video.mp4", "poster": "assets/down-the-drain/video-poster.jpg", "vertical": true },
+  "screenshots": ["assets/down-the-drain/capa.jpg"],
+  "links": [
+    {
+      "label": {
+        "pt": "jogar no Meta Horizon",
+        "en": "play on Meta Horizon"
+      },
+      "url": "https://horizon.meta.com/world/1210487222149581/"
+    }
+  ],
+  "description": {
+    "pt": "Down the Drain é um roguelite de ação para o Meta Horizon. Você é um sapo descendo pelo esgoto, sala por sala, montando sua build até enfrentar o chefe de um de três biomas. Quando você morre, as moedas da run viram desbloqueios permanentes.",
+    "en": "Down the Drain is an action roguelite for Meta Horizon. You play a frog heading down the sewer, room by room, building your run until you face the boss of one of three biomes. When you die, the run's coins turn into permanent unlocks."
+  },
+  "ficha": {
+    "classe": "game designer",
+    "rows": [
+      [
+        {
+          "pt": "estúdio",
+          "en": "studio"
+        },
+        "Kluge Interactive"
+      ],
+      [
+        {
+          "pt": "gênero",
+          "en": "genre"
+        },
+        {
+          "pt": "roguelite de ação, top-down",
+          "en": "top-down action roguelite"
+        }
+      ],
+      [
+        {
+          "pt": "modo",
+          "en": "mode"
+        },
+        "single player"
+      ],
+      [
+        {
+          "pt": "plataformas",
+          "en": "platforms"
+        },
+        {
+          "pt": "Meta Horizon (celular)",
+          "en": "Meta Horizon (mobile)"
+        }
+      ],
+      [
+        {
+          "pt": "lançamento",
+          "en": "release"
+        },
+        {
+          "pt": "dezembro de 2026",
+          "en": "December 2026"
+        }
+      ]
+    ]
+  },
+  "respIntro": {
+    "pt": "entrei na fase \"Boost\", a expansão do jogo para o lançamento, e virei a principal fonte das decisões de design do projeto.",
+    "en": "I joined for the \"Boost\" phase, the game's expansion for launch, and became the project's main source of design decisions."
+  },
+  "responsabilidades": [
+    {
+      "title": {
+        "pt": "design de chefes",
+        "en": "boss design"
+      },
+      "text": {
+        "pt": "dei uma nova cara aos chefes dos três biomas.",
+        "en": "reworked the bosses of all three biomes."
+      }
+    },
+    {
+      "title": {
+        "pt": "balanceamento",
+        "en": "balancing"
+      },
+      "text": {
+        "pt": "vida e ataques dos chefes, inimigos dos biomas e dificuldade das salas.",
+        "en": "boss health and attacks, biome enemies and room difficulty tiers."
+      }
+    },
+    {
+      "title": {
+        "pt": "habilidades dos sapos",
+        "en": "frog abilities"
+      },
+      "text": {
+        "pt": "testei, iterei e trabalhei em cima das habilidades de cada sapo, fazendo com que elas fossem disparadas automaticamente pra deixar o jogo mais dinâmico.",
+        "en": "tested, iterated and worked on each frog's ability, making them fire automatically to keep the game more dynamic."
+      }
+    },
+    {
+      "title": {
+        "pt": "escolha de dificuldade",
+        "en": "difficulty choice"
+      },
+      "text": {
+        "pt": "em cada bueiro, o jogador escolhe a próxima sala: mais difícil, mais recompensa.",
+        "en": "at each manhole, players pick the next room: harder rooms pay better."
+      }
+    },
+    {
+      "title": {
+        "pt": "legibilidade do combate (feedbacks)",
+        "en": "combat readability (feedback)"
+      },
+      "text": {
+        "pt": "trabalhei e melhorei a percepção e o feedback dos ataques, antecipações e defesas do jogo.",
+        "en": "worked on and improved how the game's attacks, telegraphs and defenses read and feel."
+      }
+    },
+    {
+      "title": {
+        "pt": "onboarding e UX",
+        "en": "onboarding and UX"
+      },
+      "tags": [
+        {
+          "pt": "dicas da primeira run",
+          "en": "first-run tips"
+        },
+        {
+          "pt": "HUD da habilidade",
+          "en": "ability HUD"
+        },
+        {
+          "pt": "menu de pausa",
+          "en": "pause menu"
+        }
+      ]
+    },
+    {
+      "title": {
+        "pt": "prototipagem com IA",
+        "en": "AI-assisted prototyping"
+      },
+      "text": {
+        "pt": "cada proposta virou um protótipo jogável antes de ir pro time.",
+        "en": "every proposal became a playable prototype before reaching the team."
+      },
+      "tags": [
+        "TypeScript",
+        "Claude Code",
+        "GDD"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "features",
+      "blocks": [
+        {
+          "list": [
+            {
+              "pt": "• 3 biomas, cada um com seus inimigos, perigos e chefe",
+              "en": "• 3 biomes, each with its own enemies, hazards and boss"
+            },
+            {
+              "pt": "• 7 sapos jogáveis, cada um com atributos e habilidade próprios",
+              "en": "• 7 playable frogs, each with its own stats and ability"
+            },
+            {
+              "pt": "• 40 itens e 18 mods de arma para montar a build",
+              "en": "• 40 items and 18 weapon mods to build your run"
+            },
+            {
+              "pt": "• Escolha de dificuldade sala a sala",
+              "en": "• Room-by-room difficulty choice"
+            },
+            {
+              "pt": "• Progressão permanente com desbloqueios",
+              "en": "• Permanent progression with unlocks"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seo": {
+    "description": {
+      "pt": "Down the Drain: roguelite de ação top-down para o Meta Horizon, feito pela Kluge Interactive. Davi Baptixta trabalhou como game designer.",
+      "en": "Down the Drain: a top-down action roguelite for Meta Horizon by Kluge Interactive. Davi Baptixta worked on it as game designer."
+    }
+  }
+}

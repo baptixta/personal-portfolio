@@ -1,7 +1,7 @@
 {
   "title": {
-    "pt": "coisas que eu trabalhei",
-    "en": "things I've worked on"
+    "pt": "jogos que eu trabalhei",
+    "en": "games I've worked on"
   },
   "seo": {
     "description": {
@@ -13,6 +13,8 @@
     {
       "title": { "pt": "jogos comerciais", "en": "commercial games" },
       "games": [
+        { "page": "down-the-drain", "title": "Down the Drain", "img": "assets/down-the-drain/capa.jpg", "crop": true },
+        { "page": "monster-breaking-news", "title": "Monster Breaking News", "img": "assets/monster-breaking-news/capa.jpg", "crop": true },
         { "page": "pimbolas", "title": "Pimbolas", "img": "assets/pimbolas.png" },
         { "page": "cobra-kai-2", "title": "Cobra Kai 2: Dojo's Rising", "img": "assets/ck2.png" },
         { "page": "chico-bento", "title": "Chico Bento (Roblox)", "img": "assets/chico_bento.png" },

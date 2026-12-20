@@ -67,8 +67,8 @@
   "nav": [
     {
       "title": {
-        "pt": "coisas que eu trabalhei",
-        "en": "things I've worked on"
+        "pt": "jogos que eu trabalhei",
+        "en": "games I've worked on"
       },
       "items": [
         {
@@ -178,11 +178,11 @@
     {
       "icon": "assets/nav/star.svg",
       "label": {
-        "pt": "coisas que eu trabalhei",
-        "en": "things I've worked on"
+        "pt": "jogos que eu trabalhei",
+        "en": "games I've worked on"
       },
       "page": "jogos",
-      "match": ["pimbolas", "cobra-kai-2", "chico-bento", "avalon", "rasek", "atlas-wars", "woe", "fall-effect", "odins-delivery", "clean-adventure", "out-of-control", "skate-create", "7noites"]
+      "match": ["pimbolas", "cobra-kai-2", "chico-bento", "avalon", "rasek", "atlas-wars", "down-the-drain", "monster-breaking-news", "woe", "fall-effect", "odins-delivery", "clean-adventure", "out-of-control", "skate-create", "7noites"]
     },
     {
       "icon": "assets/logo.svg",
@@ -220,6 +220,8 @@
     "sobre": "content/sobre.json",
     "rasek": "content/games/rasek.json",
     "atlas-wars": "content/games/atlas-wars.json",
+    "down-the-drain": "content/games/down-the-drain.json",
+    "monster-breaking-news": "content/games/monster-breaking-news.json",
     "woe": "content/games/woe.json",
     "fall-effect": "content/games/fall-effect.json",
     "odins-delivery": "content/games/odins-delivery.json",
