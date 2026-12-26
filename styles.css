@@ -443,7 +443,7 @@ h2.sub {
    (--cw é a largura de cada card, tirada da largura da grade) */
 .lib.lib-gc-grid {
   container-type: inline-size;
-  grid-template-columns: repeat(2, 1fr)
+  grid-template-columns: repeat(2, minmax(0, 1fr))
 }
 
 .lib-gc {
@@ -460,7 +460,18 @@ h2.sub {
   border-color: var(--accent)
 }
 
-/* computador: três colunas; as etiquetas quebram de linha em vez de cortar o texto nos cards mais estreitos */
+/* as etiquetas quebram de linha em vez de cortar o texto (ou alargar a coluna) nos cards mais estreitos */
+.lib-gc .gc-tags {
+  flex-wrap: wrap;
+  row-gap: 4px
+}
+
+.lib-gc .gc-tags span {
+  overflow: visible;
+  white-space: normal
+}
+
+/* computador: três colunas */
 @media (min-width: 901px) {
   .lib.lib-gc-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr))
@@ -468,16 +479,6 @@ h2.sub {
 
   .lib-gc {
     --cw: calc((100cqw - 36px) / 3)
-  }
-
-  .lib-gc .gc-tags {
-    flex-wrap: wrap;
-    row-gap: 4px
-  }
-
-  .lib-gc .gc-tags span {
-    overflow: visible;
-    white-space: normal
   }
 }
 
@@ -1271,7 +1272,7 @@ main {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 12px;
   margin: 20px 0
 }
@@ -2044,6 +2045,18 @@ h2.sub {
     gap: 4px;
     border-radius: 17px;
     font-size: 13px
+  }
+}
+
+/* telas bem estreitas (320px): abas e botões de contato mais compactos, pra não passar da largura */
+@media (max-width: 350px) {
+  .gtabs button {
+    padding: 8px 4px;
+    font-size: 11.5px
+  }
+
+  .ct-btn {
+    padding: 11px 4px
   }
 }
 
@@ -5298,6 +5311,13 @@ h2.lib-head {
 .aj-l {
   font: italic 700 17px 'Archivo', sans-serif;
   fill: var(--text)
+}
+
+/* celular: o desenho encolhe junto com a tela, então o texto cresce pra continuar legível */
+@media (max-width: 560px) {
+  .aj-l {
+    font-size: 21px
+  }
 }
 
 .aj-fun {
