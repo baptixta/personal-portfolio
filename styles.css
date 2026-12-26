@@ -984,29 +984,25 @@ main {
 }
 
 /* ===== página de serviços: cartões, passos e formatos (render.mjs: svcCards / steps) ===== */
-.svc-grid,
-.svc-plans {
+.svc-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   margin-top: 4px
 }
 
-/* formatos: uma linha por formato, título à esquerda e texto à direita */
-.svc-plans {
-  grid-template-columns: 1fr;
-  gap: 10px
+/* formatos: um por aba, na barra segmentada (.gtabs); o texto fica num cartão embaixo */
+.svc-tabs .gtabs {
+  margin-bottom: 12px
 }
 
-.svc-plans .svc-card {
-  display: grid;
-  grid-template-columns: minmax(10.5em, 40%) 1fr;
-  gap: 18px;
-  align-items: baseline
+.svc-tabs .svc-card {
+  padding: 22px
 }
 
-.sec .svc-plans .svc-card h3 {
-  margin: 0
+.sec .svc-tabs .svc-card p {
+  font-size: 17px;
+  line-height: 1.55
 }
 
 .svc-card {
@@ -1099,13 +1095,8 @@ main {
 }
 
 @media (max-width: 560px) {
-  .svc-grid,
-  .svc-plans .svc-card {
+  .svc-grid {
     grid-template-columns: 1fr
-  }
-
-  .svc-plans .svc-card {
-    gap: 8px
   }
 
   .svc-n {
