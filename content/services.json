@@ -3,11 +3,7 @@
     "pt": "consultoria de game design",
     "en": "game design consulting"
   },
-  "gallery": {
-    "img": "assets/consultoria.svg",
-    "alt": "consultoria",
-    "width": "100%"
-  },
+  "anim": "ajuste",
   "sections": [
     {
       "title": {
