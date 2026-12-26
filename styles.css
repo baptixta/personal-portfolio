@@ -5291,3 +5291,184 @@ h2.lib-head {
     width: 90%
   }
 }
+
+/* ===== serviços: painel de ajustes animado (render.mjs: ajuste). ciclo de 9s; sem animação, mostra o painel já ajustado ===== */
+.aj {
+  margin: 22px 0 8px
+}
+
+.aj svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible
+}
+
+.aj-l {
+  font: italic 700 17px 'Archivo', sans-serif;
+  fill: var(--text)
+}
+
+.aj-fun {
+  fill: var(--accent)
+}
+
+.aj-tr {
+  fill: var(--line)
+}
+
+.aj-f {
+  fill: var(--accent);
+  transform-box: fill-box;
+  transform-origin: left center
+}
+
+.aj-k {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 4
+}
+
+.aj-b {
+  fill: var(--accent);
+  transform-box: fill-box;
+  transform-origin: center bottom
+}
+
+.aj-s {
+  fill: var(--accent);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center
+}
+
+.aj-c {
+  fill: var(--text);
+  stroke: var(--bg);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  opacity: 0
+}
+
+/* estado final (ajustado): é o que fica parado com movimento reduzido */
+.aj-k0 {
+  transform: translateX(240px)
+}
+
+.aj-k1 {
+  transform: translateX(260px)
+}
+
+.aj-k2 {
+  transform: translateX(210px)
+}
+
+.aj-f0 {
+  transform: scaleX(.55)
+}
+
+.aj-f1 {
+  transform: scaleX(.65)
+}
+
+.aj-f2 {
+  transform: scaleX(.4)
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aj-k,
+  .aj-f,
+  .aj-b,
+  .aj-s,
+  .aj-c {
+    animation: 9s ease-in-out infinite both
+  }
+
+  .aj-k0 { animation-name: aj-k0 }
+  .aj-k1 { animation-name: aj-k1 }
+  .aj-k2 { animation-name: aj-k2 }
+  .aj-f0 { animation-name: aj-f0 }
+  .aj-f1 { animation-name: aj-f1 }
+  .aj-f2 { animation-name: aj-f2 }
+  .aj-b { animation-name: aj-b }
+  .aj-s { animation-name: aj-s }
+  .aj-c { animation-name: aj-c }
+}
+
+/* pulo: começa alto demais (90%) e acerta em 55% */
+@keyframes aj-k0 {
+  0%, 14% { transform: translateX(310px) }
+  31% { transform: translateX(228px) }
+  35%, 86% { transform: translateX(240px) }
+  100% { transform: translateX(310px) }
+}
+
+@keyframes aj-f0 {
+  0%, 14% { transform: scaleX(.9) }
+  31% { transform: scaleX(.49) }
+  35%, 86% { transform: scaleX(.55) }
+  100% { transform: scaleX(.9) }
+}
+
+/* velocidade: começa lenta (15%) e acerta em 65% */
+@keyframes aj-k1 {
+  0%, 39% { transform: translateX(160px) }
+  49% { transform: translateX(272px) }
+  52%, 86% { transform: translateX(260px) }
+  100% { transform: translateX(160px) }
+}
+
+@keyframes aj-f1 {
+  0%, 39% { transform: scaleX(.15) }
+  49% { transform: scaleX(.71) }
+  52%, 86% { transform: scaleX(.65) }
+  100% { transform: scaleX(.15) }
+}
+
+/* dificuldade: começa difícil demais (95%) e acerta em 40% */
+@keyframes aj-k2 {
+  0%, 55% { transform: translateX(320px) }
+  65% { transform: translateX(200px) }
+  68%, 86% { transform: translateX(210px) }
+  100% { transform: translateX(320px) }
+}
+
+@keyframes aj-f2 {
+  0%, 55% { transform: scaleX(.95) }
+  65% { transform: scaleX(.35) }
+  68%, 86% { transform: scaleX(.4) }
+  100% { transform: scaleX(.95) }
+}
+
+/* diversão sobe um degrau a cada ajuste e passa um pouco do topo no último */
+@keyframes aj-b {
+  0%, 16% { transform: scaleY(.18) }
+  35%, 40% { transform: scaleY(.42) }
+  52%, 56% { transform: scaleY(.68) }
+  69% { transform: scaleY(1.06) }
+  73%, 86% { transform: scaleY(1) }
+  100% { transform: scaleY(.18) }
+}
+
+@keyframes aj-s {
+  0%, 68% { opacity: 0; transform: scale(.4) }
+  72% { opacity: 1; transform: scale(1.15) }
+  76%, 84% { opacity: 1; transform: scale(1) }
+  88%, 100% { opacity: 0; transform: scale(.6) }
+}
+
+/* cursor: pega cada botão e arrasta (a ponta fica no centro do botão) */
+@keyframes aj-c {
+  0% { transform: translate(380px, 0); opacity: 0 }
+  8% { opacity: 1 }
+  13% { transform: translate(312px, 48px) }
+  31% { transform: translate(230px, 48px) }
+  35% { transform: translate(242px, 48px) }
+  38% { transform: translate(162px, 108px) }
+  49% { transform: translate(274px, 108px) }
+  52% { transform: translate(262px, 108px) }
+  54% { transform: translate(322px, 168px) }
+  65% { transform: translate(202px, 168px) }
+  68% { transform: translate(212px, 168px); opacity: 1 }
+  76%, 100% { transform: translate(380px, 214px); opacity: 0 }
+}

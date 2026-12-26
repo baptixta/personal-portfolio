@@ -90,6 +90,22 @@ export function createRenderer(D, lang) {
     return g.length ? `<div class="gallery">${g.map(fig).join('')}</div>` : '';
   };
 
+  /* serviços: painel de ajustes animado (services.json → anim: "ajuste"). o cursor arruma pulo, velocidade e dificuldade,
+     um de cada vez, e as barras de diversão sobem até o pico; depois tudo volta e o ciclo recomeça (styles.css: .aj) */
+  const ajuste = () => {
+    const L = lang === 'pt' ? ['pulo', 'velocidade', 'dificuldade', 'diversão'] : ['jump', 'speed', 'difficulty', 'fun'];
+    const row = (i, y) => `<text class="aj-l" x="0" y="${y + 6}">${L[i]}</text><rect class="aj-tr" x="130" y="${y - 3}" width="200" height="6" rx="3"/>`
+      + `<rect class="aj-f aj-f${i}" x="130" y="${y - 3}" width="200" height="6" rx="3"/><circle class="aj-k aj-k${i}" cx="0" cy="${y}" r="11"/>`;
+    const bars = [.5, .66, .8, .92, 1, .86].map((h, i) => `<rect x="${396 + i * 28}" y="${176 - 140 * h}" width="18" height="${140 * h}" rx="5"/>`).join('');
+    const label = lang === 'pt' ? 'painel de ajustes: o designer mexe no pulo, na velocidade e na dificuldade até a diversão chegar no máximo'
+      : 'tuning panel: the designer adjusts jump, speed and difficulty until fun reaches its peak';
+    return `<div class="aj"><svg viewBox="0 0 560 214" role="img" aria-label="${label}">`
+      + row(0, 46) + row(1, 106) + row(2, 166)
+      + `<g class="aj-b">${bars}</g><rect class="aj-tr" x="390" y="178" width="170" height="4" rx="2"/><text class="aj-l aj-fun" x="475" y="206" text-anchor="middle">${L[3]}</text>`
+      + `<g class="aj-s"><path d="M528 18l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M402 22l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g>`
+      + `<path class="aj-c" d="M0 0V26L7 20L12 31L17 29L12 18H21Z"/></svg></div>`;
+  };
+
   /* carrossel horizontal (app.js: sliders): rola com o dedo, arrasta com o mouse, setas e pontinhos */
   const slider = (items, cls, label) => items.length ? `<div class="slider ${cls}" role="region" aria-roledescription="${lang === 'pt' ? 'carrossel' : 'carousel'}"${label ? ` aria-label="${esc(label)}"` : ''}>`
     + `<div class="sl-track" tabindex="0">${items.map(x => `<div class="sl-it">${x}</div>`).join('')}</div>`
@@ -483,7 +499,7 @@ export function createRenderer(D, lang) {
     const gameplay = !gp ? '' : /\.mp4$/i.test(gp.src)
       ? `<video class="media gameplay${gp.vertical ? ' vertical' : ''}" src="${esc(u(gp.src))}"${gp.poster ? ` poster="${esc(u(gp.poster))}"` : ''} autoplay muted loop playsinline controls preload="metadata" aria-label="${T} — gameplay"></video>`
       : `<img class="media gameplay${gp.pixel ? ' pixel' : ''}" src="${esc(u(gp.src))}" alt="${T} — gameplay" loading="lazy">`;
-    return `<div class="page">${head}${library(p.library)}${shelves(p.shelves)}${projects(p.projects)}${hand(p.cards)}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}${gameplay}
+    return `<div class="page">${head}${library(p.library)}${shelves(p.shelves)}${projects(p.projects)}${hand(p.cards)}${p.anim === 'ajuste' ? ajuste() : ''}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}${gameplay}
     ${links ? `<div class="links">${links}</div>` : ''}
     ${shots ? `<div class="shots">${shots}</div>` : ''}
     ${p.description ? `<p class="desc">${nl(p.description)}</p>` : ''}
