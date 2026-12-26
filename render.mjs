@@ -376,9 +376,20 @@ export function createRenderer(D, lang) {
 
   const shotsOf = (list, T) => arr(list).map((s, i) => `<a href="${esc(u(s))}" target="_blank" rel="noopener"><img src="${esc(u(s))}" alt="${T} — ${lang === 'pt' ? 'captura de tela' : 'screenshot'} ${i + 1}" loading="lazy"></a>`).join('');
 
-  // cartões da página de serviços: { features | plans: [{ title, text }] } (features ganham número)
+  // cartões da página de serviços: { features: [{ title, text }] } (com número)
   const svcCards = (cls, list, num) => `<div class="${cls}">${arr(list).map((c, i) =>
     `<article class="svc-card">${num ? `<span class="svc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>` : ''}<h3>${rich(c.title)}</h3><p>${nl(c.text)}</p></article>`).join('')}</div>`;
+
+  // título → id de aba ("jogos de game jam" → "jogos-de-game-jam")
+  const slug = s => String(t(s)).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  // formatos de trabalho da página de serviços: { plans: [{ title, text }] }, um por aba (mesma barra da página de jogos; app.js: tab)
+  const planTabs = list => {
+    const ps = arr(list), id = x => 'f-' + slug(x.title);
+    return `<div class="svc-tabs"><div class="gtabs" style="--n:${ps.length}" role="tablist" aria-label="${lang === 'pt' ? 'formatos de trabalho' : 'ways to work together'}">${ps.map((x, i) =>
+      `<button type="button" role="tab" id="tab-${id(x)}" aria-controls="aba-${id(x)}" aria-selected="${!i}" data-tab="${id(x)}"${i ? ' tabindex="-1"' : ''}>${rich(x.title)}</button>`).join('')}</div>`
+      + ps.map((x, i) => `<div class="aba hpanel svc-card" id="aba-${id(x)}" role="tabpanel" aria-labelledby="tab-${id(x)}"${i ? ' hidden' : ''}><p>${nl(x.text)}</p></div>`).join('') + '</div>';
+  };
 
   /* biblioteca de jogos (estilo grid da Steam): { library: [{ page, title, img, crop? }] }
      capa vertical que leva à página do jogo; crop: true recorta um print na vertical e escreve o nome por cima */
@@ -400,7 +411,7 @@ export function createRenderer(D, lang) {
   const shelves = list => {
     const ss = arr(list).filter(s => arr(s.games).length);
     if (ss.length < 2) return ss.map(s => library(s.games, s.title, s.wide)).join('');
-    const id = s => 'j-' + String(t(s.title)).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const id = s => 'j-' + slug(s.title);
     return `<section class="sec gsec"><div class="gtabs" style="--n:${ss.length}" role="tablist" aria-label="${lang === 'pt' ? 'jogos' : 'games'}">${ss.map((s, i) =>
       `<button type="button" role="tab" id="tab-${id(s)}" aria-controls="aba-${id(s)}" aria-selected="${!i}" data-tab="${id(s)}"${i ? ' tabindex="-1"' : ''}>${rich(s.title)} <small>${arr(s.games).length}</small></button>`).join('')}</div>`
       + ss.map((s, i) => `<div class="aba hpanel" id="aba-${id(s)}" role="tabpanel" aria-labelledby="tab-${id(s)}"${i ? ' hidden' : ''}>${library(s.games, s.title, s.wide, true)}</div>`).join('') + '</section>';
@@ -465,7 +476,7 @@ export function createRenderer(D, lang) {
       : b.embeds ? embeds(b.embeds)
       : b.posts ? posts(b.posts)
       : b.features ? svcCards('svc-grid', b.features, true)
-      : b.plans ? svcCards('svc-plans', b.plans)
+      : b.plans ? planTabs(b.plans)
       : b.steps ? `<div class="svc-steps" role="list">${b.steps.map((s, i) => `<div class="svc-step" role="listitem"><span class="svc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${rich(s.title)}</h3><p>${nl(s.text)}</p></div></div>`).join('')}</div>`
       : b.note ? `<p class="svc-note">${nl(b.note)}</p>`
       : b.rows ? rows(b.rows)
