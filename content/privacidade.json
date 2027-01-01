@@ -47,8 +47,8 @@
           "en": "Cloudflare counts site visits and, on forms, checks that you're not a robot. To do that it receives technical data, such as your IP address and browser type. Fonts come from Google Fonts, and some videos and posts come from YouTube and Instagram, which also receive this technical data."
         },
         {
-          "pt": "o site guarda no seu navegador só preferências, como o tema e o idioma.",
-          "en": "The site only stores preferences in your browser, such as theme and language."
+          "pt": "o site guarda no seu navegador só preferências, como o tema e o idioma, e o dia em que a animação de abertura tocou.",
+          "en": "The site only stores preferences in your browser, such as theme and language, and the day the opening animation last played."
         }
       ]
     },
