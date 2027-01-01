@@ -147,6 +147,18 @@
             "pt": "o formato, o escopo e o investimento são definidos em conjunto, de acordo com as necessidades do projeto.",
             "en": "The format, scope, and investment are agreed upon together, according to the project's needs."
           }
+        },
+        {
+          "cta": {
+            "page": "agendar",
+            "label": { "pt": "conversa inicial, 30 minutos", "en": "first conversation, 30 minutes" },
+            "title": { "pt": "bora falar do seu jogo?", "en": "let's talk about your game" },
+            "text": {
+              "pt": "me conta do projeto e do que você precisa, e a gente vê qual formato faz sentido.",
+              "en": "Tell me about the project and what you need, and we'll see which format makes sense."
+            },
+            "button": { "pt": "agendar uma chamada", "en": "book a call" }
+          }
         }
       ]
     },
