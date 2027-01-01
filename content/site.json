@@ -41,6 +41,10 @@
       "api": "https://radar-eventos.baptixtaradar.workers.dev/",
       "turnstile": "0x4AAAAAAFycYviZWiFW5Vrw"
     },
+    "agenda": {
+      "api": "",
+      "turnstile": "0x4AAAAAAFycYviZWiFW5Vrw"
+    },
     "analytics": {
       "cloudflare": "79fca017eae34ba899641d60f70d8298"
     },
@@ -207,12 +211,16 @@
         "pt": "agende uma chamada",
         "en": "book a call"
       },
-      "url": "https://calendly.com/davibaptixta"
+      "page": "agendar",
+      "cta": true
     }
   ],
   "pages": {
     "jogos": "content/jogos.json",
     "projetos": "content/projetos.json",
+    "agendar": "content/agendar.json",
+    "agendar/horario": "content/horario.json",
+    "privacidade": "content/privacidade.json",
     "pimbolas": "content/games/pimbolas.json",
     "cobra-kai-2": "content/games/cobra-kai-2.json",
     "chico-bento": "content/games/chico-bento.json",

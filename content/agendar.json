@@ -1,0 +1,106 @@
+{
+  "title": { "pt": "agende uma chamada", "en": "book a call" },
+  "seo": {
+    "title": { "pt": "Agende uma chamada | Davi Baptixta", "en": "Book a call | Davi Baptixta" },
+    "description": {
+      "pt": "Agende uma conversa de 30 minutos com Davi Baptixta: conte do seu jogo e do que você precisa, para definir o orçamento e ver se faz sentido trabalhar junto.",
+      "en": "Book a 30-minute conversation with Davi Baptixta: talk about your game and what you need, to define a quote and see if working together makes sense."
+    }
+  },
+  "call": {
+    "chat": [
+      { "pt": "tô fazendo um jogo e queria uma ajuda…", "en": "I'm making a game and could use some help…" },
+      { "pt": "boa! me conta tudo :)", "en": "nice! tell me everything :)" }
+    ],
+    "title": { "pt": "bora conversar sobre o seu jogo?", "en": "let's talk about your game" },
+    "text": {
+      "pt": "essa primeira call é pra gente se conhecer. você me conta do projeto e do que precisa, e eu vejo como posso ajudar.",
+      "en": "This first call is for us to meet. You tell me about the project and what you need, and I see how I can help."
+    },
+    "facts": [
+      { "pt": "30 minutos", "en": "30 minutes" },
+      { "pt": "por vídeo", "en": "video call" },
+      { "pt": "não precisa preparar nada", "en": "no prep needed" }
+    ],
+    "button": { "pt": "escolher um horário", "en": "pick a time" },
+    "url": "https://calendly.com/davibaptixta/30min"
+  },
+  "sections": [
+    {
+      "title": { "pt": "pra que serve essa call?", "en": "what is this call for?" },
+      "blocks": [
+        {
+          "compare": [
+            {
+              "title": { "pt": "é pra", "en": "it's for" },
+              "ok": true,
+              "items": [
+                { "pt": "você explicar o que precisa que eu faça", "en": "you to explain what you need from me" },
+                { "pt": "eu entender o trabalho e conseguir montar um orçamento", "en": "me to understand the work and put a quote together" },
+                { "pt": "a gente ver se faz sentido trabalhar junto", "en": "us to see if working together makes sense" }
+              ]
+            },
+            {
+              "title": { "pt": "ainda não é", "en": "it's not yet" },
+              "items": [
+                { "pt": "a consultoria em si", "en": "the consulting itself" },
+                { "pt": "uma análise completa do seu jogo", "en": "a full review of your game" },
+                { "pt": "um compromisso de fechar o serviço", "en": "a commitment to hire me" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "pt": "como é a conversa?", "en": "how does it go?" },
+      "blocks": [
+        {
+          "steps": [
+            {
+              "title": { "pt": "você me conta", "en": "you tell me" },
+              "text": {
+                "pt": "como é o jogo, em que fase ele está e o que te fez procurar ajuda.",
+                "en": "What the game is, what stage it's in and what made you look for help."
+              }
+            },
+            {
+              "title": { "pt": "eu pergunto", "en": "I ask" },
+              "text": {
+                "pt": "sobre o time, o prazo e os principais desafios, pra entender o tamanho do trabalho.",
+                "en": "About the team, the timeline and the main challenges, to understand the size of the work."
+              }
+            },
+            {
+              "title": { "pt": "a gente combina o próximo passo", "en": "we agree on the next step" },
+              "text": {
+                "pt": "se fizer sentido pros dois, eu preparo um orçamento com o formato e o escopo. se não fizer, eu te falo com sinceridade.",
+                "en": "If it makes sense for both of us, I prepare a quote with the format and scope. If it doesn't, I'll tell you honestly."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "pt": "se tiver, ajuda muito", "en": "helpful if you have it" },
+      "blocks": [
+        {
+          "points": [
+            { "pt": "link, build ou vídeo do jogo", "en": "a link, build or video of the game" },
+            { "pt": "o que mais te incomoda nele hoje", "en": "what bothers you most about it today" },
+            { "pt": "o prazo que você tem em mente", "en": "the timeline you have in mind" },
+            { "pt": "quem trabalha no projeto", "en": "who works on the project" }
+          ]
+        },
+        {
+          "cta": {
+            "label": { "pt": "30 minutos, por vídeo", "en": "30 minutes, video call" },
+            "title": { "pt": "pronto pra conversar?", "en": "ready to talk?" },
+            "text": { "pt": "escolha o dia e o horário que ficam melhores pra você.", "en": "Pick the day and time that work best for you." }
+          }
+        }
+      ]
+    }
+  ]
+}

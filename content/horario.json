@@ -1,0 +1,51 @@
+{
+  "title": { "pt": "escolha um horário", "en": "pick a time" },
+  "up": { "page": "agendar", "label": { "pt": "sobre a call", "en": "about the call" } },
+  "seo": {
+    "title": { "pt": "Escolha um horário | Davi Baptixta", "en": "Pick a time | Davi Baptixta" },
+    "description": {
+      "pt": "Escolha o dia e o horário da sua conversa inicial com Davi Baptixta, por vídeo.",
+      "en": "Pick the day and time for your first conversation with Davi Baptixta, by video call."
+    }
+  },
+  "agenda": {
+    "dur": { "pt": "duração da call", "en": "call length" },
+    "min": { "pt": "min", "en": "min" },
+    "prev": { "pt": "mês anterior", "en": "previous month" },
+    "next": { "pt": "próximo mês", "en": "next month" },
+    "loading": { "pt": "procurando horários livres…", "en": "looking for open times…" },
+    "none": { "pt": "nenhum horário livre nos próximos 30 dias.", "en": "no open times in the next 30 days." },
+    "down": { "pt": "não consegui carregar os horários agora.", "en": "I couldn't load the times right now." },
+    "retry": { "pt": "tentar de novo", "en": "try again" },
+    "tz": { "pt": "horários no seu fuso", "en": "times in your time zone" },
+    "other": { "pt": "nenhum horário serve?", "en": "no time works for you?" },
+    "mail": { "pt": "me manda um e-mail", "en": "send me an e-mail" },
+    "change": { "pt": "trocar horário", "en": "change time" },
+    "name": { "pt": "seu nome", "en": "your name" },
+    "email": { "pt": "seu e-mail", "en": "your e-mail" },
+    "emailHint": { "pt": "o convite com o link da call vai pra lá", "en": "the invite with the call link goes there" },
+    "link": { "pt": "link do jogo", "en": "game link" },
+    "optional": { "pt": "opcional", "en": "optional" },
+    "need": { "pt": "do que você precisa?", "en": "what do you need?" },
+    "needHint": { "pt": "conte em poucas linhas: o jogo, a fase em que ele está e no que eu posso ajudar", "en": "in a few lines: the game, what stage it's in and how I can help" },
+    "send": { "pt": "confirmar call", "en": "confirm call" },
+    "sending": { "pt": "marcando…", "en": "booking…" },
+    "privacy": {
+      "pt": "seus dados são usados só pra marcar e preparar essa conversa. eles ficam no convite do Google Agenda, e o Cloudflare Turnstile confere que você não é um robô.",
+      "en": "Your data is only used to book and prepare this conversation. It stays in the Google Calendar invite, and Cloudflare Turnstile checks that you're not a robot."
+    },
+    "policy": { "pt": "política de privacidade", "en": "privacy policy" },
+    "done": { "pt": "call marcada!", "en": "call booked!" },
+    "doneText": { "pt": "mandei o convite com o link do Google Meet pra {email}. se não achar, olha no spam.", "en": "I sent the invite with the Google Meet link to {email}. If you can't find it, check your spam." },
+    "doneSoon": { "pt": "até lá! :)", "en": "see you there! :)" },
+    "games": { "pt": "ver jogos que eu trabalhei", "en": "see games I've worked on" },
+    "errors": {
+      "ocupado": { "pt": "alguém acabou de pegar esse horário. escolha outro, por favor.", "en": "someone just took that time. please pick another one." },
+      "repetida": { "pt": "já existe uma call marcada com esse e-mail. pra remarcar, responda ao convite.", "en": "there's already a call booked with this e-mail. to reschedule, reply to the invite." },
+      "robo": { "pt": "não consegui confirmar que você não é um robô. espere a verificação terminar e tente de novo.", "en": "I couldn't confirm you're not a robot. wait for the check to finish and try again." },
+      "limite": { "pt": "muitas tentativas seguidas. espere um minuto e tente de novo.", "en": "too many attempts. wait a minute and try again." },
+      "dados": { "pt": "confira os campos e tente de novo.", "en": "check the fields and try again." },
+      "fora": { "pt": "não consegui marcar agora. tente de novo em alguns minutos ou me mande um e-mail.", "en": "I couldn't book it right now. try again in a few minutes or send me an e-mail." }
+    }
+  }
+}

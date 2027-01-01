@@ -162,8 +162,8 @@ export function createRenderer(D, lang) {
   const chevron = '<svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* ---------- estrutura fixa: cabeça (leva ao "sobre") e menu de ícones no topo ----------
-     menu: content/site.json → dock: [{ icon, label, page | url, match?: [páginas que também acendem o ícone] }]
-     com página, o ícone mostra o nome num balão ao passar o mouse; com url (agendar chamada), abre uma pílula com o nome */
+     menu: content/site.json → dock: [{ icon, label, page, match?: [páginas que também acendem o ícone], cta? }]
+     o ícone mostra o nome num balão ao passar o mouse; com cta (agendar chamada), é uma pílula com o nome */
   const dockOn = (it, key) => {
     if (it.page == null) return false;
     const root = key.split('/')[0];
@@ -174,13 +174,13 @@ export function createRenderer(D, lang) {
   const shell = key => {
     const about = lang === 'pt' ? 'sobre mim' : 'about me';
     const icon = it => `<i style="--i:url(${esc(u(it.icon))})" aria-hidden="true"></i>`;
-    const pages = arr(D.dock).filter(it => !it.url).map(it => {
+    const pages = arr(D.dock).filter(it => !it.cta).map(it => {
       const on = dockOn(it, key), label = esc(it.label);
       return `<a class="dk${on ? ' on' : ''}" href="${href(it.page)}" aria-label="${label}"${on ? ' aria-current="page"' : ''}>${icon(it)}<span class="dk-tip" aria-hidden="true">${label}</span></a>`;
     }).join('');
     // agendar: a pílula cresce para a direita por cima do espaço do link, sem empurrar os outros ícones
-    const cta = arr(D.dock).filter(it => it.url).map(it =>
-      `<a class="dk dk-cta" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.label)}"><span class="dk-pill">${icon(it)}<span class="dk-l">${esc(it.label)}</span></span></a>`).join('');
+    const cta = arr(D.dock).filter(it => it.cta).map(it =>
+      `<a class="dk dk-cta${dockOn(it, key) ? ' on' : ''}" href="${href(it.page)}" aria-label="${esc(it.label)}"${dockOn(it, key) ? ' aria-current="page"' : ''}><span class="dk-pill">${icon(it)}<span class="dk-l">${esc(it.label)}</span></span></a>`).join('');
     const menu = lang === 'pt' ? 'abrir menu' : 'open menu';
     // no celular, o "início" sai do painel e fica ao lado da cabeça (no desktop continua na fileira de ícones)
     const homeIt = arr(D.dock).find(it => it.page === '');
@@ -497,6 +497,65 @@ export function createRenderer(D, lang) {
     ${p.recs ? recs(p.recs) : ''}`;
   };
 
+  /* ---------- agendar chamada: conversa em balões, explicação curta e botão para escolher o horário ----------
+     agendar.json → call: { chat: [visitante, Davi], title, text, facts, button, url }. sem o bloco de contato: a página já é o convite */
+  // com a agenda própria ligada (site.agenda.api), o botão abre /agendar/horario/; sem ela, a url de fora
+  const ownCal = !!(site.agenda && site.agenda.api);
+  const callBtn = (C, body, cls) => `<a class="${cls}" ${ownCal ? `href="${href('agendar/horario')}"` : `href="${esc(C.url)}" target="_blank" rel="noopener"`}>${body}</a>`;
+  const callArrow = `<span aria-hidden="true">${ownCal ? '→' : '↗'}</span>`;
+  const call = C => `<header class="call">
+      <div class="call-chat" aria-hidden="true"><span class="call-me you"><span class="call-b">${rich(C.chat[0])}</span><img src="/assets/visitante.svg" alt=""></span><span class="call-me"><img src="${esc(u(site.avatar))}" alt=""><span class="call-b">${rich(C.chat[1])}</span></span></div>
+      <h2 class="call-t">${rich(C.title)}</h2>
+      <p class="call-d">${nl(C.text)}</p>
+      ${callBtn(C, `${rich(C.button)} ${callArrow}`, 'call-go')}
+      <div class="call-f" role="list">${arr(C.facts).map(x => `<span role="listitem">${rich(x)}</span>`).join('')}</div>
+    </header>`;
+
+  /* calendário e formulário de /agendar/horario/ (horario.json → agenda: textos). o agenda.js preenche e troca as telas */
+  const agenda = G => {
+    const C = site.agenda || {}, T = k => rich(G[k]);
+    const plano = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, isText(v) ? String(t(v)) : plano(v)]));
+    const cfg = { api: C.api || '', sitekey: C.turnstile || '', lang: htmlLang(lang), t: plano(G) };
+    const mail = (site.social.find(s => /^mailto:/.test(s.url)) || {}).url;
+    // semana começando no domingo, com a inicial no idioma da página
+    const sem = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(htmlLang(lang), { weekday: 'short', timeZone: 'UTC' }).format(Date.UTC(2023, 0, 1 + i)).replace('.', '').slice(0, 3));
+    const campo = (n, label, input, hint) => `<label class="ag-f"><span>${label}</span>${input}${hint ? `<small>${hint}</small>` : ''}</label>`;
+    return `<section class="ag" data-cfg="${esc(JSON.stringify(cfg))}">
+      <div data-tela="pick">
+        <div class="ag-dur" role="group" aria-label="${esc(G.dur)}">${[30, 45].map((n, i) => `<button type="button" data-dur="${n}" aria-pressed="${!i}">${n} ${T('min')}</button>`).join('')}</div>
+        <div class="ag-aviso" role="alert" hidden></div>
+        <div class="ag-status wait" role="status"><span>${T('loading')}</span><button type="button" class="ag-retry" hidden>${T('retry')}</button></div>
+        <div class="ag-cal" hidden>
+          <div class="ag-m">
+            <div class="ag-nav"><button type="button" data-mes="-1" aria-label="${esc(G.prev)}">←</button><strong class="ag-mes" aria-live="polite"></strong><button type="button" data-mes="1" aria-label="${esc(G.next)}">→</button></div>
+            <div class="ag-sem" aria-hidden="true">${sem.map(s => `<span>${esc(s)}</span>`).join('')}</div>
+            <div class="ag-dias"></div>
+          </div>
+          <div class="ag-t"><strong class="ag-dia" aria-live="polite"></strong><div class="ag-horas"></div></div>
+        </div>
+        <div class="ag-foot"><span class="ag-tz"></span>${mail ? `<span>${T('other')} <a href="${esc(mail)}">${T('mail')}</a></span>` : ''}</div>
+      </div>
+      <form data-tela="form" hidden>
+        <div class="ag-sel"><div class="ag-quando"></div><button type="button" class="ag-change">${T('change')}</button></div>
+        <div class="ag-duo">${campo('nome', T('name'), '<input name="nome" autocomplete="name" required minlength="2" maxlength="80">')}${campo('email', T('email'), '<input name="email" type="email" autocomplete="email" required maxlength="160">', T('emailHint'))}</div>
+        ${campo('assunto', T('need'), '<textarea name="assunto" rows="5" required minlength="5" maxlength="1500"></textarea>', T('needHint'))}
+        ${campo('link', `${T('link')} <i>(${T('optional')})</i>`, '<input name="link" inputmode="url" autocomplete="off" maxlength="300" placeholder="itch.io, steam, drive…">')}
+        <div class="ag-isca" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></div>
+        <div class="ag-ts"></div>
+        <div class="ag-erro" role="alert" hidden></div>
+        <button class="call-go ag-send">${T('send')}</button>
+        <small class="ag-priv">${T('privacy')} <a href="${href('privacidade')}" target="_blank">${T('policy')}</a></small>
+      </form>
+      <div data-tela="ok" class="ag-ok" hidden>
+        <img src="${esc(u(site.avatar))}" alt="">
+        <h2 class="call-t" tabindex="-1">${T('done')}</h2>
+        <div class="ag-quando"></div>
+        <div class="ag-ok-t"></div><div>${T('doneSoon')}</div>
+        <a class="up" href="${href('jogos')}">${T('games')} <span aria-hidden="true">→</span></a>
+      </div>
+    </section>`;
+  };
+
   const page = p => {
     const T = esc(p.title);
     const vid = id => id ? `<div class="video"><iframe src="${/^https?:/.test(id) ? esc(id) : 'https://www.youtube-nocookie.com/embed/' + esc(id)}" allowfullscreen loading="lazy" title="${T} — video"></iframe></div>` : '';
@@ -519,6 +578,9 @@ export function createRenderer(D, lang) {
       : b.features ? svcCards('svc-grid', b.features, true)
       : b.plans ? planTabs(b.plans)
       : b.steps ? `<div class="svc-steps" role="list">${b.steps.map((s, i) => `<div class="svc-step" role="listitem"><span class="svc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${rich(s.title)}</h3><p>${nl(s.text)}</p></div></div>`).join('')}</div>`
+      : b.compare ? `<div class="call-vs">${b.compare.map(c => `<div class="svc-card${c.ok ? ' ok' : ''}"><h3>${rich(c.title)}</h3><div role="list">${arr(c.items).map(i => `<span role="listitem">${rich(i)}</span>`).join('')}</div></div>`).join('')}</div>`
+      : b.points ? `<div class="ab-strengths" role="list">${b.points.map(i => `<span role="listitem">${rich(i)}</span>`).join('')}</div>`
+      : b.cta ? callBtn(p.call, `<span class="ab-mk-k">${rich(b.cta.label)}</span><strong class="ab-mk-t">${rich(b.cta.title)}</strong><span class="ab-mk-d">${rich(b.cta.text)}</span><span class="ab-mk-b">${rich(p.call.button)} ${callArrow}</span>`, 'ab-mk call-end')
       : b.note ? `<p class="svc-note">${nl(b.note)}</p>`
       : b.rows ? rows(b.rows)
       : b.links ? pills(b.links)
@@ -551,14 +613,14 @@ export function createRenderer(D, lang) {
     const gameplay = !gp ? '' : /\.mp4$/i.test(gp.src)
       ? `<video class="media gameplay${gp.vertical ? ' vertical' : ''}" src="${esc(u(gp.src))}"${gp.poster ? ` poster="${esc(u(gp.poster))}"` : ''} autoplay muted loop playsinline controls preload="metadata" aria-label="${T} — gameplay"></video>`
       : `<img class="media gameplay${gp.pixel ? ' pixel' : ''}" src="${esc(u(gp.src))}" alt="${T} — gameplay" loading="lazy">`;
-    return `<div class="page">${head}${library(p.library)}${shelves(p.shelves)}${projects(p.projects)}${hand(p.cards)}${p.anim === 'ajuste' ? ajuste() : ''}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}${gameplay}
+    return `<div class="page">${head}${p.call ? call(p.call) : ''}${p.agenda ? agenda(p.agenda) : ''}${library(p.library)}${shelves(p.shelves)}${projects(p.projects)}${hand(p.cards)}${p.anim === 'ajuste' ? ajuste() : ''}${gallery(p.gallery)}${logos(p.logos)}${vid(p.trailer)}${gameplay}
     ${links ? `<div class="links">${links}</div>` : ''}
     ${shots ? `<div class="shots">${shots}</div>` : ''}
     ${p.description ? `<p class="desc">${nl(p.description)}</p>` : ''}
     ${ficha}
     ${resp ? `<section class="sec"><h2 class="sub">${rich(D.ui.resp)}</h2>${p.respIntro ? `<p class="sk-intro">${rich(p.respIntro)}</p>` : ''}<div class="skills${asCards ? ' cards' : ''}">${resp}</div></section>` : ''}
     ${arr(p.sections).map(s => `<section class="sec"><h2${s.lined ? '' : ' class="sub"'}>${rich(s.title)}</h2>${arr(s.blocks).map(blk).join('')}${gallery(s.gallery)}${logos(s.logos)}${hand(s.cards || s.images)}</section>`).join('')}
-    ${contact()}</div>`;
+    ${p.call || p.agenda ? '' : contact()}</div>`;
   };
 
   /* ---------- guia do game designer (conteúdo vem do repo baptixta/guia-do-game-designer) ---------- */

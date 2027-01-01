@@ -5803,3 +5803,589 @@ h2.lib-head {
   68% { transform: translate(212px, 168px); opacity: 1 }
   76%, 100% { transform: translate(380px, 214px); opacity: 0 }
 }
+
+/* ===== agendar chamada: explicação antes de escolher o horário (render.mjs: call) ===== */
+.call {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 18px
+}
+
+.call-chat {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 420px);
+  margin-bottom: 30px
+}
+
+.call-b {
+  max-width: 290px;
+  padding: 12px 16px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--accent);
+  color: #fff;
+  font: 700 15px/1.3 'Archivo', sans-serif;
+  text-align: left
+}
+
+.call-me.you {
+  justify-self: end
+}
+
+.you .call-b {
+  border-radius: 18px 18px 4px 18px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text)
+}
+
+.call-me {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px
+}
+
+.call-me img {
+  width: 64px;
+  height: 72px;
+  object-fit: contain
+}
+
+.call-me.you img {
+  width: 54px;
+  height: 54px
+}
+
+.call-me .call-b {
+  margin-bottom: 14px
+}
+
+.page .call-t {
+  padding: 0;
+  border: 0;
+  margin-bottom: 14px;
+  font: italic 800 clamp(32px, 4.2vw, 50px)/1.02 'Archivo', sans-serif;
+  letter-spacing: -.035em;
+  color: var(--text);
+  text-wrap: balance
+}
+
+.page .call-d {
+  max-width: 470px;
+  margin-bottom: 24px;
+  font-size: 18px;
+  line-height: 1.45;
+  text-wrap: pretty
+}
+
+.call-go {
+  padding: 16px 26px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #fff;
+  font: italic 800 18px/1 'Archivo', sans-serif;
+  transition: translate .25s cubic-bezier(.34, 1.56, .64, 1)
+}
+
+.call-go:hover {
+  translate: 0 -2px
+}
+
+.call-go:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px
+}
+
+.call-f {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 8px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--muted)
+}
+
+.call-f span:not(:last-child)::after {
+  content: '·';
+  margin-left: 8px
+}
+
+/* "é pra" e "ainda não é", lado a lado */
+.call-vs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 4px
+}
+
+.call-vs [role=list] {
+  display: grid;
+  gap: 12px
+}
+
+.call-vs [role=listitem] {
+  position: relative;
+  padding-left: 26px;
+  font-size: 15.5px;
+  line-height: 1.4
+}
+
+.call-vs [role=listitem]::before {
+  content: '✕';
+  position: absolute;
+  left: 2px;
+  font-weight: 700;
+  color: var(--muted)
+}
+
+.call-vs .ok [role=listitem]::before {
+  content: '✓';
+  color: var(--accent)
+}
+
+.ab-mk.call-end {
+  margin: 48px auto 0
+}
+
+/* a página aberta acende a pílula de agendar, como os outros ícones do menu */
+.dk-cta.on .dk-pill {
+  background: var(--accent);
+  color: #fff
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .call-chat > * {
+    animation: call-in .5s cubic-bezier(.34, 1.56, .64, 1) backwards .25s
+  }
+
+  .call-chat > :last-child {
+    animation-delay: .95s
+  }
+}
+
+@keyframes call-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.94)
+  }
+}
+
+@media (max-width: 560px) {
+  .call-vs {
+    grid-template-columns: 1fr
+  }
+}
+
+/* ===== agendar: calendário, formulário e confirmação (render.mjs: agenda; agenda.js) ===== */
+.page:has(.ag) {
+  width: min(100%, max(50vw, 600px))
+}
+
+.ag [hidden] {
+  display: none
+}
+
+.ag button,
+.ag input,
+.ag textarea {
+  font-family: 'Archivo', sans-serif;
+  color: inherit
+}
+
+.ag-dur {
+  display: inline-flex;
+  gap: 4px;
+  margin: 10px 0 18px;
+  padding: 4px;
+  border: 1.5px solid var(--line);
+  border-radius: 99px
+}
+
+.ag-dur button {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  font-size: 14px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--muted)
+}
+
+.ag-dur button[aria-pressed=true] {
+  background: var(--accent);
+  color: #fff
+}
+
+.ag-cal {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  border: 2px solid var(--text);
+  border-radius: 16px;
+  background: var(--card)
+}
+
+[data-theme=dark] .ag-cal {
+  border-color: #3a3a3a
+}
+
+.ag-m,
+.ag-t {
+  padding: 22px;
+  min-width: 0
+}
+
+.ag-t {
+  border-left: 1px solid var(--line)
+}
+
+.ag-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px
+}
+
+.ag-mes,
+.ag-dia {
+  font: italic 800 18px/1.2 'Archivo', sans-serif;
+  letter-spacing: -.02em
+}
+
+.ag-dia {
+  display: block;
+  min-height: 40px;
+  margin-bottom: 16px;
+  align-content: center
+}
+
+.ag-nav button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  font-size: 16px
+}
+
+.ag-nav button:disabled {
+  opacity: .3
+}
+
+.ag-sem,
+.ag-dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center
+}
+
+.ag-sem {
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--muted)
+}
+
+.ag-d {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-height: 48px;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: var(--soft);
+  font-size: 15px;
+  font-weight: 700;
+  transition: background-color .2s, color .2s
+}
+
+.ag-d.off {
+  background: none;
+  font-weight: 400;
+  color: var(--muted);
+  opacity: .55
+}
+
+.ag-d[aria-pressed=true] {
+  background: var(--accent);
+  color: #fff
+}
+
+.ag-horas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px
+}
+
+.ag-h {
+  min-height: 40px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background-color .2s, border-color .2s, color .2s
+}
+
+@media (hover: hover) {
+  .ag-d:not(.off):hover,
+  .ag-h:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff
+  }
+
+  .ag-nav button:not(:disabled):hover,
+  .ag-change:hover,
+  .ag-retry:hover {
+    border-color: var(--accent)
+  }
+}
+
+.ag button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px
+}
+
+.ag-status {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  min-height: 380px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  text-align: center;
+  color: var(--muted)
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ag-status.wait span {
+    animation: ag-wait 1s ease-in-out infinite alternate
+  }
+}
+
+@keyframes ag-wait {
+  to {
+    opacity: .4
+  }
+}
+
+.ag-retry,
+.ag-change {
+  flex: none;
+  padding: 9px 15px;
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  background: none;
+  font-size: 14px;
+  font-weight: 700
+}
+
+.ag-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted)
+}
+
+.ag-foot a,
+.ag-priv a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px
+}
+
+.ag-aviso,
+.ag-erro {
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-size: 15px;
+  line-height: 1.35
+}
+
+.ag form {
+  display: grid;
+  gap: 20px;
+  margin-top: 10px
+}
+
+.ag-erro {
+  margin: 0
+}
+
+.ag-sel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--soft)
+}
+
+.ag-sel .ag-change {
+  border-color: currentColor
+}
+
+.ag-quando {
+  display: grid;
+  gap: 5px;
+  font-size: 15px
+}
+
+.ag-quando strong {
+  font: italic 800 20px/1.1 'Archivo', sans-serif;
+  letter-spacing: -.02em
+}
+
+.ag-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start
+}
+
+.ag-f {
+  display: grid;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 700
+}
+
+.ag-f i,
+.ag-f small {
+  font-size: 13px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.35;
+  color: var(--muted)
+}
+
+.ag-f input,
+.ag-f textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4
+}
+
+.ag-f textarea {
+  resize: vertical
+}
+
+.ag-f input:focus,
+.ag-f textarea:focus {
+  border-color: var(--accent);
+  outline: 0
+}
+
+.ag-f input::placeholder {
+  color: var(--muted)
+}
+
+.ag-isca {
+  position: absolute;
+  left: -9999px
+}
+
+.ag-ts {
+  min-height: 65px
+}
+
+.ag .ag-send {
+  justify-self: start;
+  border: 0;
+  color: #fff
+}
+
+.ag-send:disabled {
+  opacity: .6
+}
+
+.ag-priv {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted)
+}
+
+.ag-ok {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 30px 0;
+  text-align: center;
+  line-height: 1.45
+}
+
+.ag-ok img {
+  width: 110px
+}
+
+.page .ag-ok .call-t {
+  margin: 0;
+  outline: 0
+}
+
+.ag-ok .ag-quando {
+  padding: 18px 26px;
+  border-radius: 14px;
+  background: var(--soft)
+}
+
+.ag-ok-t {
+  max-width: 430px;
+  overflow-wrap: anywhere
+}
+
+.ag-ok .up {
+  margin-top: 10px
+}
+
+@media (max-width: 640px) {
+  .ag-cal,
+  .ag-duo {
+    grid-template-columns: 1fr
+  }
+
+  .ag-m,
+  .ag-t {
+    padding: 16px 14px
+  }
+
+  .ag-t {
+    border-left: 0;
+    border-top: 1px solid var(--line)
+  }
+
+  .ag-dia {
+    min-height: 0
+  }
+
+  .ag-horas {
+    grid-template-columns: repeat(3, 1fr)
+  }
+
+  .ag-h {
+    min-height: 44px
+  }
+
+  .ag .ag-send {
+    justify-self: stretch
+  }
+}

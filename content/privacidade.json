@@ -1,0 +1,69 @@
+{
+  "title": { "pt": "política de privacidade", "en": "privacy policy" },
+  "seo": {
+    "title": { "pt": "Política de privacidade | Davi Baptixta", "en": "Privacy policy | Davi Baptixta" },
+    "description": {
+      "pt": "Quais dados o site baptixta.com usa, para quê, e como pedir para apagar.",
+      "en": "What data baptixta.com uses, what for, and how to ask for it to be deleted."
+    }
+  },
+  "sections": [
+    {
+      "title": { "pt": "em resumo", "en": "in short" },
+      "blocks": [
+        {
+          "pt": "este site é meu, Davi Baptixta. eu só recebo os dados que você me manda, uso pra falar com você e não vendo nem passo pra anunciantes. última atualização: 1º de janeiro de 2027.",
+          "en": "This site is mine, Davi Baptixta. I only receive the data you send me, I use it to talk to you, and I don't sell it or pass it to advertisers. Last updated: January 1, 2027."
+        }
+      ]
+    },
+    {
+      "title": { "pt": "quando você agenda uma chamada", "en": "when you book a call" },
+      "blocks": [
+        {
+          "pt": "o formulário pede seu nome, seu e-mail, do que você precisa e, se quiser, o link do jogo. uso isso só pra marcar e preparar a conversa. os dados ficam no evento criado no meu Google Agenda, que também te manda o convite, e eu posso receber um aviso da marcação no Discord.",
+          "en": "The form asks for your name, your e-mail, what you need and, if you want, the game link. I only use this to book and prepare the conversation. The data stays in the event created in my Google Calendar, which also sends you the invite, and I may get a booking notice on Discord."
+        },
+        {
+          "pt": "quando o agendamento abre no Calendly, quem recebe os dados primeiro é o Calendly, com a política de privacidade deles.",
+          "en": "When booking opens on Calendly, Calendly receives the data first, under their own privacy policy."
+        }
+      ]
+    },
+    {
+      "title": { "pt": "dados do Google Agenda", "en": "Google Calendar data" },
+      "blocks": [
+        {
+          "pt": "o app “agenda do site” acessa somente as minhas próprias agendas: vê quando estou ocupado e cria e consulta as chamadas marcadas por aqui. ele não pede acesso à sua conta Google. quem visita o site vê só os horários livres, nunca os meus compromissos.",
+          "en": "The “agenda do site” app only accesses my own calendars: it sees when I'm busy, and creates and checks the calls booked here. It doesn't ask for access to your Google account. Visitors only see open times, never my appointments."
+        },
+        {
+          "pt": "esses dados não são vendidos, não são usados em anúncios e não treinam modelos de inteligência artificial.",
+          "en": "This data is not sold, not used for ads and not used to train artificial intelligence models."
+        }
+      ]
+    },
+    {
+      "title": { "pt": "quando você navega", "en": "when you browse" },
+      "blocks": [
+        {
+          "pt": "o Cloudflare conta as visitas do site e, nos formulários, confere que você não é um robô. pra isso ele recebe dados técnicos, como o endereço IP e o tipo de navegador. as fontes vêm do Google Fonts, e alguns vídeos e posts vêm do YouTube e do Instagram, que também recebem esses dados técnicos.",
+          "en": "Cloudflare counts site visits and, on forms, checks that you're not a robot. To do that it receives technical data, such as your IP address and browser type. Fonts come from Google Fonts, and some videos and posts come from YouTube and Instagram, which also receive this technical data."
+        },
+        {
+          "pt": "o site guarda no seu navegador só preferências, como o tema e o idioma.",
+          "en": "The site only stores preferences in your browser, such as theme and language."
+        }
+      ]
+    },
+    {
+      "title": { "pt": "seus direitos", "en": "your rights" },
+      "blocks": [
+        {
+          "pt": "você pode pedir pra ver, corrigir ou apagar os seus dados quando quiser. é só me escrever: davibaptixta@gmail.com.",
+          "en": "You can ask to see, correct or delete your data at any time. Just write to me: davibaptixta@gmail.com."
+        }
+      ]
+    }
+  ]
+}
