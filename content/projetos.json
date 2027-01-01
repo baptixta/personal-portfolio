@@ -17,7 +17,10 @@
         "en": "A free guide to learning game design level by level, with an almanac of references."
       },
       "img": "guia/images/cover.png",
-      "page": "guia-game-designer"
+      "page": "guia-game-designer",
+      "live": "guia",
+      "meta": { "pt": "{n} níveis", "en": "{n} levels" },
+      "go": { "pt": "começar a aprender", "en": "start learning" }
     },
     {
       "title": "zines",
@@ -26,7 +29,10 @@
         "en": "The carousels I make for Instagram, as digital zines to flip through."
       },
       "img": "assets/zines/gambonanza/capa.jpg",
-      "page": "zines"
+      "page": "zines",
+      "live": "zines",
+      "meta": { "pt": "{n} zines", "en": "{n} zines" },
+      "go": { "pt": "folhear", "en": "flip through" }
     },
     {
       "title": "bom dia, gedê",
@@ -35,7 +41,10 @@
         "en": "My newsletter about game design, gamedev and Brazilian games, with every issue."
       },
       "img": "assets/projetos/newsletter.jpg",
-      "page": "newsletter"
+      "page": "newsletter",
+      "live": "newsletter",
+      "meta": { "pt": "{n} edições", "en": "{n} issues" },
+      "go": { "pt": "ler as edições", "en": "read the issues" }
     },
     {
       "title": "Game Design Experience",
@@ -44,7 +53,9 @@
         "en": "My game design course, fully in Portuguese."
       },
       "img": "assets/projetos/gdx.jpg",
-      "url": "https://csjdigital.com.br/pv-gdx/"
+      "url": "https://csjdigital.com.br/pv-gdx/",
+      "meta": { "pt": "curso", "en": "course" },
+      "go": { "pt": "conhecer o curso", "en": "see the course" }
     },
     {
       "title": { "pt": "radar de eventos de games br", "en": "BR game events radar" },
@@ -53,7 +64,10 @@
         "en": "Game events all over Brazil, updated every week."
       },
       "img": "assets/projetos/radar.jpg",
-      "url": "/radar-de-eventos-games-br/"
+      "url": "/radar-de-eventos-games-br/",
+      "live": "radar",
+      "meta": { "pt": "{n} eventos", "en": "{n} events" },
+      "go": { "pt": "ver a agenda", "en": "see the calendar" }
     }
   ]
 }
