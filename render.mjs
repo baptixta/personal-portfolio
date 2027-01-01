@@ -575,7 +575,7 @@ export function createRenderer(D, lang) {
       : b.features ? svcCards('svc-grid', b.features, true)
       : b.plans ? planTabs(b.plans)
       : b.steps ? `<div class="svc-steps" role="list">${b.steps.map((s, i) => `<div class="svc-step" role="listitem"><span class="svc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${rich(s.title)}</h3><p>${nl(s.text)}</p></div></div>`).join('')}</div>`
-      : b.compare ? `<div class="call-vs">${b.compare.map(c => `<div class="svc-card${c.ok ? ' ok' : ''}"><h3>${rich(c.title)}</h3><div role="list">${arr(c.items).map(i => `<span role="listitem">${rich(i)}</span>`).join('')}</div></div>`).join('')}</div>`
+      : b.compare ? `<div class="call-vs">${b.compare.map(c => `<div class="svc-card${c.ok ? ' ok' : ''}"><div role="list" aria-label="${esc(c.title)}">${arr(c.items).map(i => `<span role="listitem">${rich(i)}</span>`).join('')}</div></div>`).join('')}</div>`
       : b.points ? `<div class="ab-strengths" role="list">${b.points.map(i => `<span role="listitem">${rich(i)}</span>`).join('')}</div>`
       : b.cta ? callBtn(`<span class="ab-mk-k">${rich(b.cta.label)}</span><strong class="ab-mk-t">${rich(b.cta.title)}</strong><span class="ab-mk-d">${rich(b.cta.text)}</span><span class="ab-mk-b">${rich(p.call.button)} <span aria-hidden="true">→</span></span>`, 'ab-mk call-end')
       : b.note ? `<p class="svc-note">${nl(b.note)}</p>`

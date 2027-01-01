@@ -21,8 +21,8 @@
       "title": { "pt": "quando você agenda uma chamada", "en": "when you book a call" },
       "blocks": [
         {
-          "pt": "o formulário pede seu nome, seu e-mail, do que você precisa e, se quiser, o link do jogo. uso isso só pra marcar e preparar a conversa. os dados ficam no evento criado no meu Google Agenda, que também te manda o convite, e eu posso receber um aviso da marcação no Discord.",
-          "en": "The form asks for your name, your e-mail, what you need and, if you want, the game link. I only use this to book and prepare the conversation. The data stays in the event created in my Google Calendar, which also sends you the invite, and I may get a booking notice on Discord."
+          "pt": "o formulário pede seu nome, seu e-mail, do que você precisa e, se quiser, o link do jogo. uso isso só pra marcar e preparar a conversa. os dados ficam no evento criado no meu Google Agenda, que também te manda o convite, e eu posso receber um aviso da marcação por e-mail.",
+          "en": "The form asks for your name, your e-mail, what you need and, if you want, the game link. I only use this to book and prepare the conversation. The data stays in the event created in my Google Calendar, which also sends you the invite, and I may get a booking notice by e-mail."
         }
       ]
     },

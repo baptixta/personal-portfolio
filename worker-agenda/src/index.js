@@ -61,6 +61,8 @@ async function marcar(req, env, ctx, cors) {
   const fila = env.FILA.get(env.FILA.idFromName('unica'));
   const r = await fila.fetch('https://fila/', { method: 'POST', body: JSON.stringify(p) });
   const d = await r.json();
+  // avisos para o Davi: se um falhar, a call continua marcada
+  if (d.ok && env.AVISO_EMAIL_URL) ctx.waitUntil(avisoEmail(env.AVISO_EMAIL_URL, p, d.meet).catch(err => console.error('aviso por e-mail', err && err.message)));
   if (d.ok && env.DISCORD_WEBHOOK) ctx.waitUntil(discord(env.DISCORD_WEBHOOK, p).catch(err => console.error('discord', err && err.message)));
   return json(d, r.status, cors);
 }
@@ -127,15 +129,34 @@ async function turnstile(token, ip, env) {
   return d.success === true;
 }
 
+const quando = ms => new Intl.DateTimeFormat('pt-BR', { timeZone: REGRAS.fuso, weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(ms);
+
+/* aviso por e-mail, enviado pelo Google Apps Script (aviso-email.gs). responder ao aviso fala com quem marcou */
+async function avisoEmail(url, p, meet) {
+  const r = await fetch(url, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(25000),
+    body: JSON.stringify({
+      email: p.email,
+      titulo: `call marcada: ${p.nome}, ${quando(p.inicio)}`,
+      texto: [
+        `quem: ${p.nome} (${p.email})`, `quando: ${quando(p.inicio)} · ${p.dur} min`, `do que precisa:\n${p.assunto}`,
+        p.link && `link do jogo: ${p.link}`, meet && `Google Meet: ${meet}`, 'para falar com a pessoa, é só responder a este e-mail.'
+      ].filter(Boolean).join('\n\n')
+    })
+  });
+  // o Apps Script responde 200 até quando falha: só vale o "ok" do script
+  const t = (await r.text()).trim();
+  if (!r.ok || t !== 'ok') throw new Error(`apps script ${r.status}`);
+}
+
 /* aviso no Discord. o texto vem de quem marcou: nada de menções (@everyone) */
 async function discord(webhook, p) {
-  const quando = new Intl.DateTimeFormat('pt-BR', { timeZone: REGRAS.fuso, weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(p.inicio);
   const r = await fetch(webhook, {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
       username: 'agenda', allowed_mentions: { parse: [] },
       embeds: [{ title: '📅 call marcada pelo site', color: 0xff2b58, description: p.assunto.slice(0, 1000), fields: [
-        { name: 'quem', value: p.nome, inline: true }, { name: 'quando', value: `${quando} · ${p.dur} min`, inline: true },
+        { name: 'quem', value: p.nome, inline: true }, { name: 'quando', value: `${quando(p.inicio)} · ${p.dur} min`, inline: true },
         ...(p.link ? [{ name: 'link', value: p.link }] : [])] }]
     })
   });
