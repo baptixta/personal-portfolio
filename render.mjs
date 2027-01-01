@@ -499,7 +499,7 @@ export function createRenderer(D, lang) {
 
   /* ---------- agendar chamada: conversa em balões, explicação curta e botão para escolher o horário ----------
      agendar.json → call: { chat: [visitante, Davi], title, text, facts, button }. sem o bloco de contato: a página já é o convite */
-  const callBtn = (body, cls) => `<a class="${cls}" href="${href('agendar/horario')}">${body}</a>`;
+  const callBtn = (body, cls, to = 'agendar/horario') => `<a class="${cls}" href="${href(to)}">${body}</a>`;
   const call = C => `<header class="call">
       <div class="call-chat" aria-hidden="true"><span class="call-me you"><span class="call-b">${rich(C.chat[0])}</span><img src="/assets/visitante.svg" alt=""></span><span class="call-me"><img src="${esc(u(site.avatar))}" alt=""><span class="call-b">${rich(C.chat[1])}</span></span></div>
       <h2 class="call-t">${rich(C.title)}</h2>
@@ -577,7 +577,7 @@ export function createRenderer(D, lang) {
       : b.steps ? `<div class="svc-steps" role="list">${b.steps.map((s, i) => `<div class="svc-step" role="listitem"><span class="svc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${rich(s.title)}</h3><p>${nl(s.text)}</p></div></div>`).join('')}</div>`
       : b.compare ? `<div class="call-vs">${b.compare.map(c => `<div class="svc-card${c.ok ? ' ok' : ''}"><div role="list" aria-label="${esc(c.title)}">${arr(c.items).map(i => `<span role="listitem">${rich(i)}</span>`).join('')}</div></div>`).join('')}</div>`
       : b.points ? `<div class="ab-strengths" role="list">${b.points.map(i => `<span role="listitem">${rich(i)}</span>`).join('')}</div>`
-      : b.cta ? callBtn(`<span class="ab-mk-k">${rich(b.cta.label)}</span><strong class="ab-mk-t">${rich(b.cta.title)}</strong><span class="ab-mk-d">${rich(b.cta.text)}</span><span class="ab-mk-b">${rich(p.call.button)} <span aria-hidden="true">→</span></span>`, 'ab-mk call-end')
+      : b.cta ? callBtn(`<span class="ab-mk-k">${rich(b.cta.label)}</span><strong class="ab-mk-t">${rich(b.cta.title)}</strong><span class="ab-mk-d">${rich(b.cta.text)}</span><span class="ab-mk-b">${rich(b.cta.button || p.call.button)} <span aria-hidden="true">→</span></span>`, 'ab-mk call-end', b.cta.page)
       : b.note ? `<p class="svc-note">${nl(b.note)}</p>`
       : b.rows ? rows(b.rows)
       : b.links ? pills(b.links)
