@@ -9,7 +9,6 @@
     }
   },
   "agenda": {
-    "dur": { "pt": "duração da call", "en": "call length" },
     "min": { "pt": "min", "en": "min" },
     "prev": { "pt": "mês anterior", "en": "previous month" },
     "next": { "pt": "próximo mês", "en": "next month" },

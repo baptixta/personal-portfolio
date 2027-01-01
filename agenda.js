@@ -14,7 +14,8 @@ export function agendaInit() {
   const fmt = (d, o) => new Intl.DateTimeFormat(lang, o).format(d);
   const hora = d => fmt(d, { hour: '2-digit', minute: '2-digit' });
   const longo = d => fmt(d, { weekday: 'long', day: 'numeric', month: 'long' });
-  let dur = 30, dias = new Map(), dia = '', mes = '', inicio = null, pedido = 0, ts = null, tsToken = '';
+  const dur = 30; // minutos; o worker-agenda só aceita as durações de horarios.mjs
+  let dias = new Map(), dia = '', mes = '', inicio = null, pedido = 0, ts = null, tsToken = '';
 
   const tela = n => box.querySelectorAll('[data-tela]').forEach(e => { e.hidden = e.dataset.tela !== n; });
   const aviso = (el, msg) => { el.textContent = msg || ''; el.hidden = !msg; };
@@ -121,12 +122,7 @@ export function agendaInit() {
   box.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.dur) {
-      if (+b.dataset.dur === dur) return;
-      dur = +b.dataset.dur;
-      box.querySelectorAll('[data-dur]').forEach(x => x.setAttribute('aria-pressed', x === b));
-      carregar(true);
-    } else if (b.dataset.mes) {
+    if (b.dataset.mes) {
       const [a, m] = mes.split('-').map(Number), d = new Date(a, m - 1 + +b.dataset.mes, 1);
       mes = mesDe(chave(d));
       dia = [...dias.keys()].find(k => mesDe(k) === mes) || '';
