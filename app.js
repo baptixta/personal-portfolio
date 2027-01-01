@@ -1,4 +1,5 @@
 import { createRenderer, parsePath, carPose } from './render.mjs';
+import { agendaInit } from './agenda.js';
 
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -262,7 +263,7 @@ if (!legacy && !redirecting) {
   async function load(k) {
     // página filha (edição da newsletter): o JSON fica na pasta "children" da página mãe
     const [root, sub] = k.split('/');
-    if (sub) {
+    if (sub && !D.pages[k]) {
       const parent = await load(root);
       if (!parent || !parent.children || !(parent.posts || []).some(e => e.slug === sub)) return null;
       if (!cache[k]) {
@@ -740,7 +741,8 @@ if (!legacy && !redirecting) {
     tabs();
     guia();
     zines();
-    fxInit();
+    agendaInit();
+  fxInit();
   }
 
   /* transição: a página atual sai para a direita e a nova entra vindo da direita */
@@ -930,5 +932,6 @@ if (!legacy && !redirecting) {
   tabs();
   guia();
   zines();
+  agendaInit();
   fxInit();
 }

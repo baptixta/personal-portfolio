@@ -1,0 +1,33 @@
+# agendar chamada: API do calendário de /agendar/horario/ (Cloudflare Worker)
+# publicar:  cd worker-agenda && npx wrangler deploy
+# segredos (nada fica no repo; os quatro primeiros são preenchidos por  node worker-agenda/autorizar.mjs):
+#   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN
+#   AGENDAS            e-mails das agendas que bloqueiam horários, separados por vírgula
+#   TURNSTILE_SECRET   npx wrangler secret put TURNSTILE_SECRET  (o mesmo do radar)
+#   DISCORD_WEBHOOK    opcional: aviso de cada call marcada num canal do Discord
+name = "agenda-calls"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+[vars]
+ORIGENS = "https://baptixta.com,https://www.baptixta.com"
+
+# uma marcação por vez: evita duas pessoas no mesmo horário
+[[durable_objects.bindings]]
+name = "FILA"
+class_name = "Fila"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Fila"]
+
+# por IP: consultas de horário e marcações por minuto
+[[ratelimits]]
+name = "LIMITE_VER"
+namespace_id = "2001"
+simple = { limit = 30, period = 60 }
+
+[[ratelimits]]
+name = "LIMITE_MARCAR"
+namespace_id = "2002"
+simple = { limit = 3, period = 60 }

@@ -23,6 +23,8 @@ const read = p => {
 
 const D = read('content/site.json');
 if (!D.site.url) { console.error('❌ falta "site.url" em content/site.json (ex.: "https://baptixta.com")'); process.exit(1); }
+// sem a agenda ligada (site.agenda.api), o calendário ainda não vai ao ar
+if (!(D.site.agenda && D.site.agenda.api)) delete D.pages['agendar/horario'];
 const pages = Object.fromEntries(Object.entries(D.pages).map(([k, p]) => [k, read(p)]));
 // fichas do almanaque ficam num JSON à parte (o app.js faz o mesmo no navegador)
 for (const p of Object.values(pages))
@@ -51,7 +53,7 @@ const base = D.site.url.replace(/\/$/, '');
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ['assets', 'content', 'styles.css', 'app.js', 'intro.js', 'render.mjs', 'CNAME'])
+for (const f of ['assets', 'content', 'styles.css', 'app.js', 'agenda.js', 'intro.js', 'render.mjs', 'CNAME'])
   if (fs.existsSync(f)) fs.cpSync(f, path.join(OUT, f), { recursive: true });
 // o app.js lê a mesma versão, já com os números
 fs.writeFileSync(path.join(OUT, D.pages.projetos), JSON.stringify(pages.projetos));
