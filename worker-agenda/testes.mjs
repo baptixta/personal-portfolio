@@ -38,7 +38,7 @@ test('dados do formulário', () => {
   const ok = { inicio: '2027-01-06T12:00:00Z', dur: 30, nome: 'Ana', email: 'Ana@x.com', assunto: 'ajuda <b>aqui</b>', link: 'x.itch.io/jogo' };
   assert.equal(limpar(ok).link, 'https://x.itch.io/jogo');
   assert.ok(!/[<>]/.test(limpar(ok).assunto));
-  for (const ruim of [{ email: 'a@b' }, { email: 'a@b.com,c@d.com' }, { dur: 60 }, { nome: '' }, { inicio: 'x' }, { link: 'javascript:alert(1)' }]) assert.equal(limpar({ ...ok, ...ruim }), null, JSON.stringify(ruim));
+  for (const ruim of [{ email: 'a@b' }, { email: 'a@b.com,c@d.com' }, { dur: 45 }, { dur: 60 }, { nome: '' }, { inicio: 'x' }, { link: 'javascript:alert(1)' }]) assert.equal(limpar({ ...ok, ...ruim }), null, JSON.stringify(ruim));
 });
 
 // ---------- API ----------

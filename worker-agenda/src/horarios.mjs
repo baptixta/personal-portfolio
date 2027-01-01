@@ -7,7 +7,7 @@ export const REGRAS = {
   abre: 9 * 60,            // em minutos do dia, no fuso acima
   fecha: 18 * 60,          // a call precisa terminar até aqui
   passo: 30,
-  duracoes: [30, 45],      // a primeira é a padrão
+  duracoes: [30],          // em minutos; a primeira é a padrão
   antecedencia: DIA,
   ate: 30 * DIA,
   intervalo: 15 * MIN,     // respiro antes e depois de cada compromisso

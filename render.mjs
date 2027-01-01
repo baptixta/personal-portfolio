@@ -470,7 +470,7 @@ export function createRenderer(D, lang) {
       const out = c.url && !c.url.startsWith('/'), n = c.live ? c.live.n : 0;
       const meta = c.meta && (n || !String(t(c.meta)).includes('{n}')) ? `<span class="gc-y">${rich(c.meta).replace('{n}', n)}</span>` : '';
       const attrs = c.page != null ? `href="${href(c.page)}"` : out ? `href="${esc(c.url)}" target="_blank" rel="noopener"` : `href="${esc(c.url)}" data-full`;
-      return `<div class="proj-i" role="listitem"><a class="proj-card gc" ${attrs} draggable="false"><span class="proj-c" aria-hidden="true">${projCover(c)}</span><span class="gc-top"><strong class="gc-t">${rich(c.title)}</strong>${meta}</span><span class="proj-d">${rich(c.text)}</span><span class="proj-go">${rich(c.go)} <span aria-hidden="true">${out ? '↗' : '→'}</span></span></a></div>`;
+      return `<div class="proj-i" role="listitem"><a class="proj-card gc" ${attrs} draggable="false"><span class="proj-c" aria-hidden="true">${projCover(c)}</span><strong class="gc-t">${rich(c.title)}</strong><span class="proj-d">${rich(c.text)}</span><span class="proj-f"><span class="proj-go">${rich(c.go)} <span aria-hidden="true">${out ? '↗' : '→'}</span></span>${meta}</span></a></div>`;
     }).join('')}</div>`;
   };
 
@@ -519,7 +519,6 @@ export function createRenderer(D, lang) {
     const campo = (n, label, input, hint) => `<label class="ag-f"><span>${label}</span>${input}${hint ? `<small>${hint}</small>` : ''}</label>`;
     return `<section class="ag" data-cfg="${esc(JSON.stringify(cfg))}">
       <div data-tela="pick">
-        <div class="ag-dur" role="group" aria-label="${esc(G.dur)}">${[30, 45].map((n, i) => `<button type="button" data-dur="${n}" aria-pressed="${!i}">${n} ${T('min')}</button>`).join('')}</div>
         <div class="ag-aviso" role="alert" hidden></div>
         <div class="ag-status wait" role="status"><span>${T('loading')}</span><button type="button" class="ag-retry" hidden>${T('retry')}</button></div>
         <div class="ag-cal" hidden>
