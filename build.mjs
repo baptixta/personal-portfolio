@@ -27,6 +27,25 @@ const pages = Object.fromEntries(Object.entries(D.pages).map(([k, p]) => [k, rea
 // fichas do almanaque ficam num JSON à parte (o app.js faz o mesmo no navegador)
 for (const p of Object.values(pages))
   if (p.almanaque && p.almanaque.file) Object.assign(p.almanaque, read(p.almanaque.file));
+
+// "coisas que eu fiz": números e capas dos projetos saem do próprio conteúdo ("live" em content/projetos.json)
+const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+const live = {
+  guia: () => ({ n: pages['guia-game-designer'].levels.length }),
+  zines: () => {
+    const zs = pages.zines.zines.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    return { n: zs.length, covers: zs.slice(0, 3).map(z => `assets/zines/${z.id}/capa.jpg`) };
+  },
+  newsletter: () => {
+    const ps = pages.newsletter.posts, { title, date } = ps[0];
+    return { n: ps.length, last: { title, date } };
+  },
+  radar: () => {
+    const es = read('radar/eventos.json').eventos.filter(e => (e.ate || e.d) >= hoje).sort((a, b) => a.d.localeCompare(b.d));
+    return { n: es.length, next: es.slice(0, 3).map(({ d, a, c, uf }) => ({ d, a, c, uf })) };
+  }
+};
+for (const c of pages.projetos.projects) if (c.live) c.live = { kind: c.live, ...live[c.live]() };
 const keys = ['', ...Object.keys(pages)];
 const base = D.site.url.replace(/\/$/, '');
 
@@ -34,6 +53,8 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of ['assets', 'content', 'styles.css', 'app.js', 'intro.js', 'render.mjs', 'CNAME'])
   if (fs.existsSync(f)) fs.cpSync(f, path.join(OUT, f), { recursive: true });
+// o app.js lê a mesma versão, já com os números
+fs.writeFileSync(path.join(OUT, D.pages.projetos), JSON.stringify(pages.projetos));
 // do guia, só os dados e as imagens (o resto do repo não vai para o site)
 for (const f of ['guia.json', 'almanaque.json', 'images/cover.png'])
   if (fs.existsSync(path.join(GUIA, f))) fs.cpSync(path.join(GUIA, f), path.join(OUT, GUIA, f), { recursive: true });

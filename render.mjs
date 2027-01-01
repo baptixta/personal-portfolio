@@ -417,19 +417,60 @@ export function createRenderer(D, lang) {
       + ss.map((s, i) => `<div class="aba hpanel" id="aba-${id(s)}" role="tabpanel" aria-labelledby="tab-${id(s)}"${i ? ' hidden' : ''}>${library(s.games, s.title, s.wide, true)}</div>`).join('') + '</section>';
   };
 
-  /* projetos ("coisas que eu fiz"): { projects: [{ title, text, img? | mark?, page | url }] }
-     sem imagem, o cartão mostra "mark" em letras grandes; url de fora abre em nova aba, "/..." é página à parte do site */
+  /* projetos ("coisas que eu fiz"): { projects: [{ title, meta?, text, go, img, live?, page | url }] }
+     mesmo visual dos cards de jogo; o primeiro ocupa a linha inteira. url de fora abre em nova aba, "/..." é página à parte do site.
+     live (preenchido pelo build.mjs) troca a imagem por uma capa feita do conteúdo; {n} em "meta" vira o total de itens */
+  // capa do guia: minimapa de HUD, com a rota do logo (largada) até a bandeira (chegada) e um marcador por nível.
+  // o mapa é desenhado reto e girado 12°; os marcadores giram de volta para ficarem em pé
+  const minimap = n => {
+    const pts = [[36, 106], [92, 106], [92, 58], [168, 58], [168, 122], [232, 122], [232, 80], [263, 80]];
+    const seg = pts.slice(1).map((p, i) => Math.abs(p[0] - pts[i][0]) + Math.abs(p[1] - pts[i][1]));
+    const at = f => {
+      let d = f * seg.reduce((a, b) => a + b), i = 0;
+      while (d > seg[i]) d -= seg[i++];
+      return pts[i].map((v, k) => v + (pts[i + 1][k] - v) * d / seg[i]);
+    };
+    const pin = ([x, y], body, cls = '') => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(12)"${cls && ` class="${cls}"`}>${body}</g>`;
+    // rota com as esquinas arredondadas
+    const r = 9, route = pts.map((p, i) => {
+      if (!i) return `M${p}`;
+      const q = pts[i + 1];
+      if (!q) return `L${p}`;
+      const to = o => p.map((v, k) => v + Math.sign(o[k] - v) * r);
+      return `L${to(pts[i - 1])}Q${p} ${to(q)}`;
+    }).join('');
+    const block = (x, y, w, h, c = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"${c && ` class="${c}"`}/>`;
+    const checks = Array.from({ length: 12 }, (_, i) => (i + (i >> 2)) % 2 ? '' : `<rect x="${i % 4 * 7}" y="${(i >> 2) * 7 - 40}" width="7" height="7"/>`).join('');
+    return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="mm-v" r=".72"><stop offset=".55" stop-color="#141414" stop-opacity="0"/><stop offset="1" stop-color="#141414" stop-opacity=".9"/></radialGradient></defs>
+      <g transform="rotate(-12 160 90)">
+        <g class="mm-roads"><path d="M-40 106H92M-40 58H360M-40 10H360M92 122H360M232 80H360M-40 166H360M36 -40V220M92 -40V220M168 -40V220M232 -40V220M292 -40V220"/></g>
+        <g class="mm-b">${block(45, 19, 38, 30)}${block(101, 19, 24, 30)}${block(131, 19, 28, 30)}${block(177, 19, 46, 30, 'park')}${block(241, 19, 42, 30)}${block(45, 67, 38, 14)}${block(45, 85, 38, 12)}${block(101, 67, 58, 46, 'park')}${block(177, 67, 20, 46)}${block(203, 67, 20, 46)}${block(241, 89, 42, 24)}${block(45, 115, 38, 42, 'park')}${block(101, 131, 26, 26)}${block(133, 131, 26, 26)}${block(177, 131, 46, 26)}${block(241, 131, 42, 26, 'park')}${block(-12, 67, 39, 30)}${block(-12, 115, 39, 42)}${block(-12, 19, 39, 30)}${block(301, 19, 40, 30)}${block(301, 89, 40, 24)}${block(301, 131, 40, 26)}${block(45, 175, 38, 30)}${block(101, 175, 58, 30)}${block(177, 175, 46, 30)}${block(177, -29, 46, 30)}${block(241, -29, 42, 30)}${block(101, -29, 58, 30)}${block(301, -29, 40, 30)}</g>
+        <path class="mm-case" d="${route}"/><path class="mm-route" d="${route}"/><path class="mm-flow" d="${route}"/>
+      </g>
+      <rect width="320" height="180" fill="url(#mm-v)"/>
+      <g transform="rotate(-12 160 90)">
+        ${Array.from({ length: n }, (_, i) => pin(at((i + 1) / (n + 1)), `<circle r="11"/><text y="4.8">${i + 1}</text>`, 'mm-lv')).join('')}
+        ${pin(pts[pts.length - 1], `<ellipse rx="11" ry="5"/><g class="mm-wave"><rect x="-1" y="-41" width="30" height="23" rx="1.5" fill="#fff"/><g fill="#191919">${checks}</g></g><path d="M0 0V-43"/>`, 'mm-end')}
+        ${pin(pts[0], `<circle class="mm-ping" r="21"/><circle class="mm-disc" r="21"/><image href="/assets/logo.svg" x="-16" y="-16" width="32" height="32"/>`)}
+      </g>
+      <g class="mm-hud"><path d="M10 24V10H24M296 10H310V24M310 156V170H296M24 170H10V156"/><path class="mm-n" d="M28 20l5 13-5-3-5 3z"/></g></svg>`;
+  };
+  const projCover = c => {
+    const V = c.live || {};
+    if (arr(V.covers).length) return `<span class="proj-m zn">${V.covers.map(x => `<img src="${esc(u(x))}" alt="" loading="lazy" draggable="false">`).join('')}</span>`;
+    if (V.last) return `<span class="proj-m nl"><span class="proj-nl-t">bom dia, gedê!</span><span class="proj-nl-l"><small>${lang === 'pt' ? 'última edição' : 'latest issue'} · ${day(V.last.date, { day: 'numeric', month: 'short' })}</small>${esc(V.last.title)}</span></span>`;
+    if (arr(V.next).length) return `<span class="proj-m rd">${V.next.map(e => `<span class="proj-ev"><span class="proj-ev-d"><b>${+e.d.slice(8)}</b>${day(e.d + 'T12:00:00Z', { month: 'short' })}</span><span class="proj-ev-n">${esc(e.a)}<small>${esc(e.c)}, ${esc(e.uf)}</small></span></span>`).join('')}</span>`;
+    if (V.kind === 'guia') return `<span class="proj-m mm">${minimap(V.n)}</span>`;
+    return `<span class="proj-m"><img src="${esc(u(c.img))}" alt="" loading="lazy" draggable="false"></span>`;
+  };
   const projects = list => {
     const ps = arr(list);
     if (!ps.length) return '';
     return `<div class="proj" role="list">${ps.map(c => {
-      const media = c.img
-        ? `<span class="proj-m"><img src="${esc(u(c.img))}" alt="" loading="lazy" draggable="false"></span>`
-        : `<span class="proj-m mark" aria-hidden="true">${esc(c.mark || c.title)}</span>`;
-      const out = c.url && !c.url.startsWith('/');
-      const body = `${media}<span class="proj-b"><strong class="proj-t">${rich(c.title)}${out ? ` <span class="proj-x">${ext}</span>` : ''}</strong><span class="proj-d">${rich(c.text)}</span></span>`;
+      const out = c.url && !c.url.startsWith('/'), n = c.live ? c.live.n : 0;
+      const meta = c.meta && (n || !String(t(c.meta)).includes('{n}')) ? `<span class="gc-y">${rich(c.meta).replace('{n}', n)}</span>` : '';
       const attrs = c.page != null ? `href="${href(c.page)}"` : out ? `href="${esc(c.url)}" target="_blank" rel="noopener"` : `href="${esc(c.url)}" data-full`;
-      return `<a class="proj-card" role="listitem" ${attrs}>${body}</a>`;
+      return `<div class="proj-i" role="listitem"><a class="proj-card gc" ${attrs} draggable="false"><span class="proj-c" aria-hidden="true">${projCover(c)}</span><span class="gc-top"><strong class="gc-t">${rich(c.title)}</strong>${meta}</span><span class="proj-d">${rich(c.text)}</span><span class="proj-go">${rich(c.go)} <span aria-hidden="true">${out ? '↗' : '→'}</span></span></a></div>`;
     }).join('')}</div>`;
   };
 
