@@ -42,7 +42,8 @@
       "turnstile": "0x4AAAAAAFycYviZWiFW5Vrw"
     },
     "agenda": {
-      "api": "",
+      "api": "https://agenda-calls.baptixtaradar.workers.dev/",
+      "ativa": false,
       "turnstile": "0x4AAAAAAFycYviZWiFW5Vrw"
     },
     "analytics": {

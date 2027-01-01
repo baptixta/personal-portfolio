@@ -1,9 +1,9 @@
 # agendar chamada: API do calendário de /agendar/horario/ (Cloudflare Worker)
-# publicar:  cd worker-agenda && npx wrangler deploy
+# publicar:  cd worker-agenda && npx wrangler@4.172.1 deploy
 # segredos (nada fica no repo; os quatro primeiros são preenchidos por  node worker-agenda/autorizar.mjs):
 #   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN
 #   AGENDAS            e-mails das agendas que bloqueiam horários, separados por vírgula
-#   TURNSTILE_SECRET   npx wrangler secret put TURNSTILE_SECRET  (o mesmo do radar)
+#   TURNSTILE_SECRET   npx wrangler@4.172.1 secret put TURNSTILE_SECRET  (o mesmo do radar)
 #   DISCORD_WEBHOOK    opcional: aviso de cada call marcada num canal do Discord
 name = "agenda-calls"
 main = "src/index.js"

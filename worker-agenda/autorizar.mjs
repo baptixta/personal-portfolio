@@ -1,5 +1,5 @@
 /* liga o worker-agenda ao Google Agenda. rode uma vez (e de novo se trocar de conta ou de agendas):
-     cd worker-agenda && npx wrangler deploy      (antes, para o Worker existir)
+     cd worker-agenda && npx wrangler@4.172.1 deploy      (antes, para o Worker existir)
      node autorizar.mjs
    pede as chaves aqui no terminal, abre o navegador para você autorizar com a conta principal, confere se todas
    as agendas podem ser lidas e guarda tudo como segredo no Cloudflare. nada é gravado no computador nem no repo. */
@@ -10,6 +10,7 @@ import { randomBytes, createHash } from 'node:crypto';
 
 // só o necessário: ver livre/ocupado e criar eventos nas agendas da própria conta
 const ESCOPOS = ['calendar.events.freebusy', 'calendar.events.owned'].map(s => 'https://www.googleapis.com/auth/' + s);
+const WRANGLER = 'wrangler@4.172.1'; // roda em Node 22.14; as mais novas pedem 22.19
 const aqui = new URL('.', import.meta.url).pathname;
 
 const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: process.stdin.isTTY });
@@ -53,7 +54,7 @@ function autoriza(id) {
 }
 
 const guarda = (nome, valor) => new Promise((ok, erro) => {
-  const p = spawn('npx', ['wrangler', 'secret', 'put', nome], { cwd: aqui, stdio: ['pipe', 'ignore', 'inherit'] });
+  const p = spawn('npx', ['--yes', WRANGLER, 'secret', 'put', nome], { cwd: aqui, stdio: ['pipe', 'ignore', 'inherit'] });
   p.on('error', erro);
   p.on('close', c => c ? erro(new Error(`o Cloudflare não aceitou ${nome}`)) : (console.log('  ✓ ' + nome), ok()));
   p.stdin.end(valor);
