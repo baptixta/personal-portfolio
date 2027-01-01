@@ -499,8 +499,8 @@ export function createRenderer(D, lang) {
 
   /* ---------- agendar chamada: conversa em balões, explicação curta e botão para escolher o horário ----------
      agendar.json → call: { chat: [visitante, Davi], title, text, facts, button, url }. sem o bloco de contato: a página já é o convite */
-  // com a agenda própria ligada (site.agenda.api), o botão abre /agendar/horario/; sem ela, a url de fora
-  const ownCal = !!(site.agenda && site.agenda.api);
+  // com a agenda própria ativa (site.agenda.ativa), o botão abre /agendar/horario/; sem ela, a url de fora
+  const ownCal = !!(site.agenda && site.agenda.api && site.agenda.ativa);
   const callBtn = (C, body, cls) => `<a class="${cls}" ${ownCal ? `href="${href('agendar/horario')}"` : `href="${esc(C.url)}" target="_blank" rel="noopener"`}>${body}</a>`;
   const callArrow = `<span aria-hidden="true">${ownCal ? '→' : '↗'}</span>`;
   const call = C => `<header class="call">
