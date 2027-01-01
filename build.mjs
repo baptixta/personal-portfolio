@@ -79,10 +79,11 @@ ${R.headHTML(key, p)}
 <script>
 /* tema inicial: escolha salva ou padrão do sistema (evita "flash") */
 try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light') } catch (e) { }
-/* intro "conecte o controle" (intro.js): toca sempre que o site é aberto; fora para movimento reduzido e robôs.
+/* intro "conecte o controle" (intro.js): toca só na primeira visita do dia (o intro.js guarda o dia em que tocou); fora para movimento reduzido e robôs.
    html.intro esconde o site até a intro cobrir a tela; se ela não montar em 4s, o site aparece mesmo assim */
 try {
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches
+  if (localStorage.getItem('intro') !== new Date().toDateString()
+    && !matchMedia('(prefers-reduced-motion:reduce)').matches
     && !navigator.webdriver && !/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) {
     document.documentElement.classList.add('intro');
     setTimeout(() => { if (!window.__intro) document.documentElement.classList.remove('intro') }, 4000);

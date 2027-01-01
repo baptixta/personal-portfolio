@@ -305,6 +305,8 @@ export function startIntro() {
   draw();
   raf = requestAnimationFrame(frameLoop);
   requestAnimationFrame(() => ov.classList.add('is-in'));
+  // apareceu: não toca mais hoje, mesmo se a pessoa pular ou recarregar (quem confere é o <head>, em build.mjs)
+  try { localStorage.setItem('intro', new Date().toDateString()); } catch (e) { }
   // com a intro já cobrindo a tela, o site é desenhado por baixo agora (e não na saída, onde travaria a animação);
   // a rolagem continua presa por html.intro-lock até o fim
   root.classList.add('intro-lock');
