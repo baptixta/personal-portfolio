@@ -43,7 +43,7 @@ test('dados do formulário', () => {
 
 // ---------- API ----------
 function ambiente() {
-  const eventos = [], g = { erro: false };
+  const eventos = [], g = { erro: false, avisos: [], espera: [], resposta: 'ok' };
   const env = { ORIGENS: 'https://baptixta.com', AGENDAS: 'outra@x.com', TURNSTILE_SECRET: 's' };
   const fila = new Fila({}, env);
   env.FILA = { idFromName: x => x, get: () => ({ fetch: (u, i) => fila.fetch(new Request(u, i)) }) };
@@ -51,6 +51,7 @@ function ambiente() {
     url = String(url);
     const R = x => new Response(JSON.stringify(x));
     if (url.includes('siteverify')) return R({ success: init.body.get('response') === 'humano' });
+    if (url.includes('script.google')) { g.avisos.push(JSON.parse(init.body)); return new Response(g.resposta); }
     if (url.includes('/token')) return R({ access_token: 't', expires_in: 3600 });
     await new Promise(r => setTimeout(r, 5));
     if (url.includes('/freeBusy')) return R({ calendars: {
@@ -59,8 +60,8 @@ function ambiente() {
     if (init.method === 'POST') { const e = { ...JSON.parse(init.body), hangoutLink: 'https://meet.google.com/abc' }; eventos.push(e); return R(e); }
     return R({ items: eventos });
   };
-  const pede = (corpo, origin = 'https://baptixta.com') => worker.fetch(new Request('https://w/?dur=30', { method: corpo ? 'POST' : 'GET', headers: { origin }, body: corpo && JSON.stringify(corpo) }), env, { waitUntil() {} });
-  return { eventos, g, pede };
+  const pede = (corpo, origin = 'https://baptixta.com') => worker.fetch(new Request('https://w/?dur=30', { method: corpo ? 'POST' : 'GET', headers: { origin }, body: corpo && JSON.stringify(corpo) }), env, { waitUntil: x => g.espera.push(x) });
+  return { eventos, g, pede, env };
 }
 const pessoa = (inicio, email = 'ana@x.com') => ({ inicio, dur: 30, nome: 'Ana', email, assunto: 'preciso de ajuda', turnstile: 'humano' });
 
@@ -92,4 +93,24 @@ test('API: robô, origem estranha, horário inventado e agenda ilegível', async
   g.erro = true;
   assert.equal((await pede()).status, 503);
   assert.equal(eventos.length, 0);
+});
+
+test('aviso por e-mail: vai só quando a call é marcada, e uma falha nele não desfaz a marcação', async () => {
+  const { pede, g, env, eventos } = ambiente();
+  env.AVISO_EMAIL_URL = 'https://script.google.com/macros/s/x/exec';
+  const h = (await (await pede()).json()).horarios;
+  await pede({ ...pessoa(h[0]), turnstile: 'x' });
+  assert.equal(g.avisos.length, 0);
+  await pede(pessoa(h[0]));
+  await Promise.all(g.espera);
+  assert.equal(g.avisos.length, 1);
+  assert.equal(g.avisos[0].email, 'ana@x.com');
+  for (const x of ['Ana (ana@x.com)', 'preciso de ajuda', 'https://meet.google.com/abc']) assert.ok(g.avisos[0].texto.includes(x), x);
+  const erros = []; console.error = (...a) => erros.push(a.join(' '));
+  g.resposta = '<html>erro</html>';
+  const r = await (await pede(pessoa(h[8], 'b@x.com'))).json();
+  await Promise.all(g.espera);
+  assert.equal(r.ok, true);
+  assert.equal(eventos.length, 2);
+  assert.ok(erros.some(e => e.includes('aviso por e-mail')));
 });

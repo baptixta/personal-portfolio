@@ -498,16 +498,13 @@ export function createRenderer(D, lang) {
   };
 
   /* ---------- agendar chamada: conversa em balões, explicação curta e botão para escolher o horário ----------
-     agendar.json → call: { chat: [visitante, Davi], title, text, facts, button, url }. sem o bloco de contato: a página já é o convite */
-  // com a agenda própria ativa (site.agenda.ativa), o botão abre /agendar/horario/; sem ela, a url de fora
-  const ownCal = !!(site.agenda && site.agenda.api && site.agenda.ativa);
-  const callBtn = (C, body, cls) => `<a class="${cls}" ${ownCal ? `href="${href('agendar/horario')}"` : `href="${esc(C.url)}" target="_blank" rel="noopener"`}>${body}</a>`;
-  const callArrow = `<span aria-hidden="true">${ownCal ? '→' : '↗'}</span>`;
+     agendar.json → call: { chat: [visitante, Davi], title, text, facts, button }. sem o bloco de contato: a página já é o convite */
+  const callBtn = (body, cls) => `<a class="${cls}" href="${href('agendar/horario')}">${body}</a>`;
   const call = C => `<header class="call">
       <div class="call-chat" aria-hidden="true"><span class="call-me you"><span class="call-b">${rich(C.chat[0])}</span><img src="/assets/visitante.svg" alt=""></span><span class="call-me"><img src="${esc(u(site.avatar))}" alt=""><span class="call-b">${rich(C.chat[1])}</span></span></div>
       <h2 class="call-t">${rich(C.title)}</h2>
       <p class="call-d">${nl(C.text)}</p>
-      ${callBtn(C, `${rich(C.button)} ${callArrow}`, 'call-go')}
+      ${callBtn(`${rich(C.button)} <span aria-hidden="true">→</span>`, 'call-go')}
       <div class="call-f" role="list">${arr(C.facts).map(x => `<span role="listitem">${rich(x)}</span>`).join('')}</div>
     </header>`;
 
@@ -578,9 +575,9 @@ export function createRenderer(D, lang) {
       : b.features ? svcCards('svc-grid', b.features, true)
       : b.plans ? planTabs(b.plans)
       : b.steps ? `<div class="svc-steps" role="list">${b.steps.map((s, i) => `<div class="svc-step" role="listitem"><span class="svc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${rich(s.title)}</h3><p>${nl(s.text)}</p></div></div>`).join('')}</div>`
-      : b.compare ? `<div class="call-vs">${b.compare.map(c => `<div class="svc-card${c.ok ? ' ok' : ''}"><h3>${rich(c.title)}</h3><div role="list">${arr(c.items).map(i => `<span role="listitem">${rich(i)}</span>`).join('')}</div></div>`).join('')}</div>`
+      : b.compare ? `<div class="call-vs">${b.compare.map(c => `<div class="svc-card${c.ok ? ' ok' : ''}"><div role="list" aria-label="${esc(c.title)}">${arr(c.items).map(i => `<span role="listitem">${rich(i)}</span>`).join('')}</div></div>`).join('')}</div>`
       : b.points ? `<div class="ab-strengths" role="list">${b.points.map(i => `<span role="listitem">${rich(i)}</span>`).join('')}</div>`
-      : b.cta ? callBtn(p.call, `<span class="ab-mk-k">${rich(b.cta.label)}</span><strong class="ab-mk-t">${rich(b.cta.title)}</strong><span class="ab-mk-d">${rich(b.cta.text)}</span><span class="ab-mk-b">${rich(p.call.button)} ${callArrow}</span>`, 'ab-mk call-end')
+      : b.cta ? callBtn(`<span class="ab-mk-k">${rich(b.cta.label)}</span><strong class="ab-mk-t">${rich(b.cta.title)}</strong><span class="ab-mk-d">${rich(b.cta.text)}</span><span class="ab-mk-b">${rich(p.call.button)} <span aria-hidden="true">→</span></span>`, 'ab-mk call-end')
       : b.note ? `<p class="svc-note">${nl(b.note)}</p>`
       : b.rows ? rows(b.rows)
       : b.links ? pills(b.links)
