@@ -22,8 +22,7 @@
       { "pt": "por vídeo", "en": "video call" },
       { "pt": "não precisa preparar nada", "en": "no prep needed" }
     ],
-    "button": { "pt": "escolher um horário", "en": "pick a time" },
-    "url": "https://calendly.com/davibaptixta/30min"
+    "button": { "pt": "escolher um horário", "en": "pick a time" }
   },
   "sections": [
     {

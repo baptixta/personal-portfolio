@@ -23,8 +23,6 @@ const read = p => {
 
 const D = read('content/site.json');
 if (!D.site.url) { console.error('❌ falta "site.url" em content/site.json (ex.: "https://baptixta.com")'); process.exit(1); }
-// sem a agenda ligada (site.agenda.api), o calendário ainda não vai ao ar
-if (!(D.site.agenda && D.site.agenda.api)) delete D.pages['agendar/horario'];
 const pages = Object.fromEntries(Object.entries(D.pages).map(([k, p]) => [k, read(p)]));
 // fichas do almanaque ficam num JSON à parte (o app.js faz o mesmo no navegador)
 for (const p of Object.values(pages))

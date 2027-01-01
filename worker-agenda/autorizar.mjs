@@ -65,7 +65,7 @@ try {
   const secret = await pergunta('Client secret do Google (não aparece ao colar): ', true);
   if (!/\.apps\.googleusercontent\.com$/.test(id) || !secret) sai('o Client ID termina em .apps.googleusercontent.com, e o secret não pode ficar vazio.');
   const agendas = (await pergunta('e-mails das OUTRAS contas que bloqueiam horários, separados por vírgula: ')).split(',').map(s => s.trim()).filter(Boolean);
-  const turnstile = await pergunta('Secret key do Turnstile (não aparece; Enter para pular): ', true);
+  const turnstile = await pergunta('Secret key do Turnstile (não aparece; Enter só se ela já estiver guardada no Worker): ', true);
 
   const { code, verif, volta } = await autoriza(id);
   const t = await (await fetch('https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({ client_id: id, client_secret: secret, code, code_verifier: verif, grant_type: 'authorization_code', redirect_uri: volta }) })).json();
@@ -89,6 +89,6 @@ try {
   console.log('\nguardando no Cloudflare:');
   const segredos = { GOOGLE_CLIENT_ID: id, GOOGLE_CLIENT_SECRET: secret, GOOGLE_REFRESH_TOKEN: t.refresh_token, ...(agendas.length && { AGENDAS: agendas.join(',') }), ...(turnstile && { TURNSTILE_SECRET: turnstile }) };
   for (const [n, v] of Object.entries(segredos)) await guarda(n, v);
-  console.log('\n✓ tudo ligado.');
+  console.log(turnstile ? '\n✓ tudo ligado.' : '\n✓ Google ligado. sem a TURNSTILE_SECRET no Worker, ninguém consegue marcar: confira com  npx wrangler@4.172.1 secret list');
   process.exit(0);
 } catch (err) { sai(err.message); }
